@@ -96,3 +96,15 @@ Problema: Gustavo pediu muitas imagens dos RSS para as pessoas olharem e entende
 **Implementação.** Barra de seções rolável (Últimas/Temas/Imagens/Histórico/Proteger/O CD/7.000 línguas/Contrato); grade front hero+sidebar ≥920px (sidebar sticky com alerta de SMS, Em alta com hashtags para os temas, Mais lidas numerada da curadoria), empilhado no Android; cards curated/live em 2 colunas ≥760px com a primeira manchete ocupando a largura toda; newsletter honesta sem cadastro e sem servidor (não fingimos assinatura: alerta Google News + copiar link com clipboard e fallback mostrando a URL); rodapé em 4 colunas. IDs e JS existentes preservados (briefs, chips, mosaico, música, tradução). Cache SW 1.11.0.
 **Testes.** ci-local com checagens NEWSROOM, contrato do feed exit 0, JS inline compilado.
 **Limites.** Não é o arquivo do template — é o visual completo reescrito; reteste Android pendente.
+
+## 09/12/2026 — contrato do feed, versão 20:00 (1.12.0)
+
+**Pedido.** Gustavo mandou a versão nova da página do contrato do feed (20:00), com tabela de aquisição e checklist de publicação, coordenando com o agente do template NEWSROOM (1.11.0, publicado antes desta rodada; por isso esta entra como 1.12.0 e o index não foi tocado aqui).
+
+**Problema/decisão.** A seção Arquitetura virou Aquisição: tabela por pauta (carro do golpe, IMSI catcher, Defcon, terrorismo notícia/defesa, cibersegurança, golpes SMS/banco) com onde busca (worker com cron no build), CORS no navegador declarado hipótese por fonte (nenhum feed sondado — não fingir medição), sem CORS no CI e só JSON da mesma origem pro aparelho; 6 cards de arquitetura mantidos. Checklist de Publicação 0/4 com marcadores só no aparelho (arquivo na raiz, link no rodapé, worker com cron commitando feeds.json, Android em modo avião), copiar snippet do rodapé e baixar a página com estado; manchetes e tons por pauta no primeiro paint; localStorage v2; relatório/JSON incluem publicação e CORS-hipótese.
+
+**Adaptações registradas.** Fontes jsdelivr removidas de novo → fontes do sistema + CSP restritiva própria (connect-src só mesma origem); código do teste segue carregado de tools/feed-contract.mjs da mesma origem, sem cópia embutida que diverge; nome real contrato-feed.html (não feed-contract.html) no checklist/snippet/download; rodapé aponta LICENSE e o repo carrodogolpe.com (agpl.html não existe neste site; link era do Tradutor); selo v1.12.0 e cache SW 1.12.0.
+
+**Testes.** JS inline compilado (node --check), ids sem duplicata, contrato do feed exit 0, ci-local com checagens da aquisição/publicação.
+
+**Limites.** Não prova Android/fps/CORS; worker com cron e reteste em modo avião seguem pendentes no checklist; template exato segue sem copiar arquivos do repo.

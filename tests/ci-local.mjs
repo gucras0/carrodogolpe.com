@@ -36,7 +36,7 @@ for (const x of ["hero.svg","thumb-fallback.svg","media:content","media:thumbnai
 ok((html.match(/img:"https/g)||[]).length>=8, "curadoria com thumbs da fonte");
 ok(existsSync(join(root,"contrato-feed.html")), "contrato-feed.html existe");
 const cf = readFileSync(join(root,"contrato-feed.html"),"utf8");
-for (const x of ["Contrato do feed","schema fechado","tools/feed-contract.mjs","feed-caps.json","Validador ao vivo","Critério de pronto","Limites honestos","v1.10.0"]) ok(cf.includes(x), "contrato-feed: "+x);
+for (const x of ["Contrato do feed","schema fechado","tools/feed-contract.mjs","feed-caps.json","Validador ao vivo","Critério de pronto","Limites honestos","v1.12.0","Aquisição: build, não runtime","hipótese: sem ACAO","Publicação","pubCount","copySnippet","dlPage"]) ok(cf.includes(x), "contrato-feed: "+x);
 ok(!cf.includes("cdn.jsdelivr.net"), "contrato-feed sem fonte CDN (CSP)");
 ok(html.includes('href="contrato-feed.html"'), "rodapé linka contrato-feed");
 ok(existsSync(join(root,"fixtures/feed-caps.json")), "feed-caps.json existe");

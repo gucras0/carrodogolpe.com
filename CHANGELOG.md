@@ -1,3 +1,7 @@
+## 1.12.0 — 09/12/2026
+
+- contrato-feed.html atualizado com a versão do Gustavo das 20:00: seção Aquisição (tabela pauta × onde busca × CORS hipótese por fonte × build CI × JSON mesma origem, no lugar de Arquitetura), checklist de Publicação 0/4 com marcadores locais (arquivo na raiz, link no rodapé, worker com cron, Android modo avião), copiar snippet do rodapé, baixar esta página, manchetes/tons por pauta no primeiro paint, estado v2. Adaptada: CSP restritiva e fontes do sistema mantidas (sem CDN jsdelivr), teste real de tools/feed-contract.mjs mesma origem, rodapé LICENSE + código-fonte do carrodogolpe (sem agpl.html inexistente), selo v1.12.0, cache SW 1.12.0.
+
 ## 1.11.0 — 09/12/2026
 
 - NEWSROOM completo com código próprio (sem copiar arquivos do repo do template; aprovação explícita do Gustavo para copiar não dada): barra de seções, hero + sidebar (alerta, Em alta/trending, Mais lidas) lado a lado no desktop e empilhado no Android, cards de notícia em grade 2 colunas com manchete principal larga, bloco newsletter honesto sem cadastro/servidor (alerta Google News + copiar link), rodapé em colunas (seções/defesa/código aberto). Mantidos ticker, masthead, RSS, mosaico, música, 7.000 línguas, AGPL e contrato do feed.

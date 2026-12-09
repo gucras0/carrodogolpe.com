@@ -96,6 +96,7 @@ footer{border-top:1px solid var(--red);padding:26px 18px 38px;text-align:center;
 footer .fl{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bottom:11px}footer a{color:var(--red2);text-decoration:none}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(14px);z-index:90;background:var(--overlay);border:1px solid var(--red2);border-radius:13px;padding:11px 17px;font-size:12.5px;opacity:0;pointer-events:none;transition:.28s;max-width:92vw;text-align:center;font-family:var(--mono)}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.tablewrap{border:1px solid var(--line);border-radius:16px;overflow:auto;background:rgba(17,21,31,.72)}table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}th{color:var(--faint);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;background:rgba(5,7,12,.5)}tr:last-child td{border-bottom:none}tbody tr:hover{background:rgba(232,54,47,.06)}.tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}.tag.a{color:var(--amber);border-color:rgba(244,197,66,.4)}.tag.b{color:var(--blue);border-color:rgba(121,192,255,.4)}.tag.g{color:var(--green);border-color:rgba(126,231,135,.4)}
 @media(max-width:980px){.hero,.result-grid{grid-template-columns:1fr}.work{grid-template-columns:1fr}.controls{position:static;max-height:none}.grid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.brand .txt{display:none}}
 @media(max-width:560px){.grid,.news-grid{grid-template-columns:1fr}.nav .btn{padding:7px 10px;font-size:11.5px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -104,9 +105,9 @@ footer .fl{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bo
 <body>
 <div class="bg"></div><div id="prog"></div>
 <header class="nav">
-  <div class="brand"><span class="live"></span><span class="txt">carrodogolpe@feed:~$</span><span class="ver">v1.10.0</span></div>
+  <div class="brand"><span class="live"></span><span class="txt">carrodogolpe@feed:~$</span><span class="ver">v1.12.0</span></div>
   <nav id="nav">
-    <a href="#contrato" class="active">Contrato</a><a href="#validar">Validar</a><a href="#teste">Teste</a><a href="#resultado">Resultado</a><a href="#pronto">Pronto</a><a href="#arquitetura">Arquitetura</a><a href="#limites">Limites</a>
+    <a href="#contrato" class="active">Contrato</a><a href="#validar">Validar</a><a href="#aquisicao">Aquisição</a><a href="#teste">Teste</a><a href="#resultado">Resultado</a><a href="#pronto">Pronto</a><a href="#limites">Limites</a>
   </nav>
   <div class="spacer"></div>
   <button class="btn primary" id="dlTestTop">⬇ Baixar teste</button>
@@ -127,7 +128,7 @@ footer .fl{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bo
     </aside>
   </div>
   <h2 class="sec"><span class="bar"></span>O que o contrato fixa</h2>
-  <p class="sec-sub">Cada invariante é afirmada antes de aceitar o golden. As âncoras apontam para código lido (1.1.63) onde o padrão já existe e é provado.</p>
+  <p class="sec-sub">Cada invariante é afirmada antes de aceitar o golden. As âncoras apontam para código lido (Tradutor 1.1.63) onde o padrão já existe e é provado.</p>
   <div class="grid">
     <div class="card reveal"><span class="ico">🔒</span><b>Schema fechado</b><span>Chave fora da lista reprova, no topo, na fonte e no item. Corpo HTML não tem campo por onde entrar.</span><span class="anchor">mesma forma de LOG_FIELDS · terminal.js L100–101</span></div>
     <div class="card reveal"><span class="ico">📏</span><b>Teto de payload</b><span>Itens, fontes, título, resumo, URL e bytes do JSON. Orçamento escolhido, não medição.</span><span class="anchor">tetos já escritos · basico.js L918–919</span></div>
@@ -192,6 +193,32 @@ footer .fl{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bo
   </div>
 </section>
 
+<section id="aquisicao">
+  <h2 class="sec"><span class="bar"></span>Aquisição: build, não runtime</h2>
+  <p class="sec-sub">O caminho sem servidor é buscar no build e commitar o JSON. A coluna de CORS abaixo é <b>hipótese por fonte</b> — não li o index do carrodogolpe nem sonduei nenhum feed. O teste de aquisição resolve uma linha por vez, com o status real na mão.</p>
+  <div class="tablewrap reveal">
+    <table id="acqTable">
+      <thead><tr><th>Pauta</th><th>Onde busca</th><th>CORS no navegador</th><th>No build (CI)</th><th>Sai pro aparelho</th></tr></thead>
+      <tbody>
+        <tr><td>carro do golpe</td><td><span class="tag b">worker com cron</span></td><td><span class="tag a">hipótese: sem ACAO</span></td><td><span class="tag g">sem CORS</span></td><td>só o JSON da mesma origem</td></tr>
+        <tr><td>IMSI catcher</td><td><span class="tag b">worker com cron</span></td><td><span class="tag a">hipótese: sem ACAO</span></td><td><span class="tag g">sem CORS</span></td><td>só o JSON da mesma origem</td></tr>
+        <tr><td>Defcon</td><td><span class="tag b">worker com cron</span></td><td><span class="tag a">hipótese: sem ACAO</span></td><td><span class="tag g">sem CORS</span></td><td>só o JSON da mesma origem</td></tr>
+        <tr><td>terrorismo (notícia/defesa)</td><td><span class="tag b">worker com cron</span></td><td><span class="tag a">hipótese: sem ACAO</span></td><td><span class="tag g">sem CORS</span></td><td>só o JSON da mesma origem</td></tr>
+        <tr><td>cibersegurança</td><td><span class="tag b">worker com cron</span></td><td><span class="tag a">hipótese: sem ACAO</span></td><td><span class="tag g">sem CORS</span></td><td>só o JSON da mesma origem</td></tr>
+        <tr><td>golpes SMS / banco</td><td><span class="tag b">worker com cron</span></td><td><span class="tag a">hipótese: sem ACAO</span></td><td><span class="tag g">sem CORS</span></td><td>só o JSON da mesma origem</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card reveal"><span class="ico">📦</span><b>Artefato committed</b><span>GitHub Pages serve bytes. O cron do CI é trabalhador de build, não servidor em runtime. O leitor nunca fala com proxy de terceiro.</span><span class="anchor">catálogo committed lazy · basico.js L1717–1718</span></div>
+    <div class="card reveal"><span class="ico">▶️</span><b>Play em destaque = gesto</b><span>O player nasce no toque. No Tradutor a música nasce no requestIdleCallback com padrão ligado — para notícia, inverter.</span><span class="anchor">basico.js L3167 / L3180 · CSP nocookie index L5</span></div>
+    <div class="card reveal"><span class="ico">🌐</span><b>7 mil línguas por índice</b><span>Catálogo sob demanda, indexado por primeiro grafema. Lista inteira no boot contraria decisão já escrita no código.</span><span class="anchor">api.js L715–717 · buildGlossaryIndex L505–531</span></div>
+    <div class="card reveal"><span class="ico">🔁</span><b>i18n sem 60fps</b><span>MutationObserver sobre lista longa só com guarda de atribuição idêntica e rAF — o próprio código nomeia essa armadilha.</span><span class="anchor">idioma.js L163 / L276–279</span></div>
+    <div class="card reveal"><span class="ico">💾</span><b>Cache da edição com teto</b><span>Guarda o JSON da última edição, não as imagens. Teto, cota conferida, escrita espaçada — abre offline.</span><span class="anchor">basico.js L918–919 / L1467 / L1581–1599</span></div>
+    <div class="card reveal"><span class="ico">🫀</span><b>Instrumento é o último suspiro</b><span>Registro fechado ~300 B com heapMB/vis, injetável, sobrevive a LMK. É a medição on-device sem servidor no reteste Android.</span><span class="anchor">terminal.js L148–227 · basico.js L1327–1332</span></div>
+  </div>
+</section>
+
 <section id="teste">
   <h2 class="sec"><span class="bar"></span>O teste</h2>
   <p class="sec-sub">Um arquivo novo, nenhuma linha de produção alterada. Ele lê <code>fixtures/feeds.sample.json</code> e <code>fixtures/feed-caps.json</code> — os dois arquivos que esta página exporta. Se o fixture não existir, usa amostra embutida e diz.</p>
@@ -223,26 +250,24 @@ footer .fl{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bo
   <h2 class="sec"><span class="bar"></span>Critério de pronto</h2>
   <p class="sec-sub">Binário e verificável. Os itens que a saída colada prova são marcados sozinhos; o resto é seu. Marcadores ficam só neste aparelho.</p>
   <div class="pub reveal">
-    <div class="pub-head"><b>aceite</b><span class="pill green" id="doneCount">0/8</span></div>
+    <div class="pub-head"><b>aceite do contrato</b><span class="pill green" id="doneCount">0/8</span></div>
     <div id="criteria"></div>
     <div class="progress"><i id="doneBar" style="width:0%"></i></div>
     <div class="export-row"><button class="btn small" id="markProved">Marcar o que a saída provou</button><button class="btn small ghost" id="resetCriteria">Desmarcar tudo</button></div>
   </div>
-</section>
 
-<section id="arquitetura">
-  <h2 class="sec"><span class="bar"></span>Android rápido sem servidor</h2>
-  <p class="sec-sub">Decisões de arquitetura com âncora em código lido. Onde não li, está dito como hipótese — não como fato verificado.</p>
-  <div class="grid">
-    <div class="card reveal"><span class="ico">📦</span><b>Feed é artefato committed</b><span>Build com cron busca o RSS e commita o JSON. O aparelho lê só a mesma origem: sem CORS de terceiro, sem proxy, sem IP do leitor saindo pra intermediário.</span><span class="anchor">catálogo committed lazy · basico.js L1717–1718</span></div>
-    <div class="card reveal"><span class="ico">▶️</span><b>Play em destaque = gesto</b><span>O player nasce no toque, nunca no idle. Hoje a música do Tradutor nasce no requestIdleCallback com padrão ligado — para notícia, inverter.</span><span class="anchor">basico.js L3167 / L3180 · CSP frame nocookie index L5</span></div>
-    <div class="card reveal"><span class="ico">🪟</span><b>Lista em janela</b><span>Dobra fixa, resto por paginação com reciclagem. Scroll infinito sem janela é o caminho pro LMK.</span><span class="anchor">respiro por tempo · api.js L1126–1128</span></div>
-    <div class="card reveal"><span class="ico">🌐</span><b>7 mil línguas por índice</b><span>Catálogo sob demanda, indexado por primeiro grafema. A lista inteira no boot contraria decisão já escrita no código.</span><span class="anchor">api.js L715–717 · buildGlossaryIndex L505–531</span></div>
-    <div class="card reveal"><span class="ico">🔁</span><b>i18n sem 60fps</b><span>MutationObserver sobre lista longa só com guarda de atribuição idêntica e coalescimento por rAF — o próprio código nomeia essa armadilha.</span><span class="anchor">idioma.js L163 / L276–279</span></div>
-    <div class="card reveal"><span class="ico">💾</span><b>Cache da edição com teto</b><span>Guarda o JSON da última edição, não as imagens. Teto de bytes, cota conferida, escrita espaçada — abre offline sem reescrever a cada rolagem.</span><span class="anchor">basico.js L918–919 / L1467 / L1581–1599</span></div>
-    <div class="card reveal"><span class="ico">🫀</span><b>Instrumento é o último suspiro</b><span>Registro fechado ~300 B com heapMB/vis, injetável e testável, sobrevive a LMK. É a medição on-device sem servidor no reteste Android.</span><span class="anchor">terminal.js L148–227 · basico.js L1327–1332</span></div>
-    <div class="card reveal"><span class="ico">🧱</span><b>Imagem nunca cheia</b><span>Amostra direto pro teto, canvas nasce no teto e zera no finally, mesma imagem codificada uma vez. É o padrão anti-OOM já provado.</span><span class="anchor">api.js L1355–1377 / L1405–1428 / L1047</span></div>
-    <div class="card reveal"><span class="ico">❓</span><b>CORS dos feeds: hipótese</b><span>Não li o index do carrodogolpe nem a lista de feeds, então não sei como o RSS é adquirido hoje. O teste torna a aquisição explícita em vez de implícita.</span><span class="anchor">não li · tratar como desenho</span></div>
+  <h2 class="sec" style="margin-top:34px"><span class="bar"></span>Publicação</h2>
+  <p class="sec-sub">O que entra no ar e o que ainda é hipótese. Marcadores locais: nada é enviado, o estado real é o do repositório.</p>
+  <div class="pub reveal">
+    <div class="pub-head"><b>ida ao ar</b><span class="pill amber" id="pubCount">0/4</span></div>
+    <div class="pubrow" data-pub="arquivo"><input type="checkbox" id="pub-arquivo" checked><span class="lbl"><b>contrato-feed.html na raiz do site</b><small>esta página · autocontida, abre offline</small></span><span class="pill green">publicando</span></div>
+    <div class="pubrow" data-pub="rodape"><input type="checkbox" id="pub-rodape"><span class="lbl"><b>Link no rodapé, junto de AGPL e Termos</b><small>snippet abaixo</small></span><span class="pill amber">aplicar</span></div>
+    <div class="pubrow" data-pub="cron"><input type="checkbox" id="pub-cron"><span class="lbl"><b>Worker com cron commitando feeds.json</b><small>aquisição no build, não em runtime</small></span><span class="pill amber">ligar</span></div>
+    <div class="pubrow" data-pub="aviao"><input type="checkbox" id="pub-aviao"><span class="lbl"><b>Android em modo avião abre a edição committed</b><small>aí sim é medição, com o último suspiro</small></span><span class="pill magenta">reteste pendente</span></div>
+    <div class="export-row">
+      <button class="btn small" id="copySnippet">Copiar snippet do rodapé</button>
+      <button class="btn small ghost" id="dlPage">⬇ Baixar esta página</button>
+    </div>
   </div>
 </section>
 
@@ -254,15 +279,15 @@ footer .fl{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bo
     <div class="entry"><span class="when">prova</span><span><b>Determinismo</b> do primeiro paint por sha256 igual em duas execuções — quando você rodar o Node e colar a saída.</span></div>
     <div class="entry"><span class="when">não prova</span><span>fps, LMK, heap real, tempo de primeiro paint, nada em Android. Nada disso foi executado aqui.</span></div>
     <div class="entry"><span class="when">não prova</span><span>Que os feeds respondem com CORS, nem que as 7 mil línguas estão lazy no carrodogolpe — não li.</span></div>
-    <div class="entry"><span class="when">não li</span><span>carrodogolpe.com (index, lista de feeds, player, catálogo), Tradutor 1.1.64/1.1.65/1.1.66, o harness, ci-local.mjs, tests/, musica.js, cdn.js, manga.js, sw.js, qualidade.js, multilingue.js e os demais módulos fora das 87 partes. A base citada com linha é 1.1.63.</span></div>
-    <div class="entry"><span class="when">ordem</span><span>Contrato do feed → ler o que falta → navegador/Android em modo avião → template CNN → publicação. Layout sobre feed indefinido é retrabalho.</span></div>
+    <div class="entry"><span class="when">não li</span><span>carrodogolpe.com (index, lista de feeds, player, catálogo), Tradutor 1.1.64/1.1.65/1.1.66, o harness, ci-local.mjs, tests/, musica.js, cdn.js, manga.js, sw.js, qualidade.js, multilingue.js e os demais módulos fora das 87 partes. A base citada com linha é Tradutor 1.1.63.</span></div>
+    <div class="entry"><span class="when">ordem</span><span>Contrato do feed → ler o que falta → worker com cron → Android em modo avião → template CNN. Layout sobre feed indefinido é retrabalho.</span></div>
   </div>
   <div class="naoli" id="naoli"></div>
   <div class="export-row"><button class="btn primary" id="expMd">⬇ Relatório .md</button><button class="btn" id="expJson">⬇ Estado .json</button><button class="btn ghost" id="copyMd">Copiar relatório</button></div>
 </section>
 </main>
 <footer>
-  <div class="fl"><a href="index.html">carrodogolpe</a><a href="#contrato">Contrato</a><a href="#validar">Validar</a><a href="#teste">Teste</a><a href="#resultado">Resultado</a><a href="#pronto">Pronto</a><a href="#arquitetura">Arquitetura</a><a href="#limites">Limites</a></div>
+  <div class="fl"><a href="#contrato">Contrato</a><a href="#validar">Validar</a><a href="#aquisicao">Aquisição</a><a href="#teste">Teste</a><a href="#pronto">Pronto</a><a href="index.html">carrodogolpe</a><a href="LICENSE">Licença AGPL</a><a href="https://github.com/gucras0/carrodogolpe.com" target="_blank" rel="noopener">Código-fonte</a></div>
   <div>contrato do feed · schema fechado · sem servidor, sem proxy, sem token · nada sai deste aparelho</div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -271,7 +296,7 @@ footer .fl{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bo
 "use strict";
 var $=function(s){return document.querySelector(s);};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
-var STORE='carrodogolpe-feed-contract-v1';
+var STORE='carrodogolpe-feed-contract-v2';
 var DEFAULT_CAPS={items:60,sources:24,title:160,summary:240,url:300,bytes:96000,fold:12,nodesPerItem:6};
 var CAP_KEYS=['items','sources','title','summary','url','bytes','fold','nodesPerItem'];
 var CTL_MAP={items:'items',sources:'sources',fold:'fold',title:'title',summary:'summary',url:'url',bytes:'bytes',nodes:'nodesPerItem'};
@@ -323,11 +348,14 @@ function auditMarkup(markup,c){
     {label:'nós <= '+c.fold*c.nodesPerItem,pass:nodes<=c.fold*c.nodesPerItem}
   ]};
 }
+var TOPIC_HUE={golpes:'#e8362f',seguranca:'#2ea043',imsi:'#79c0ff',defcon:'#d2a8ff',ciberseguranca:'#39d2c0',terrorismo:'#f4c542'};
+var TOPICS=['golpes','seguranca','imsi','defcon','ciberseguranca','terrorismo'];
+var HEADLINES={golpes:'Golpe por SMS imita banco e pede codigo de uso unico',seguranca:'Falsa antena de celular: force 4G/5G e desligue 2G',imsi:'IMSI catcher em area urbana: o que o aparelho consegue ver',defcon:'Defcon publica trilha de defesa de rede celular',ciberseguranca:'Boletim de ciberseguranca: atualize o firmware do roteador',terrorismo:'Noticia e defesa: como comunidades documentam ataques a civis'};
 function mkFeed(n,mutate){
   var items=[];
   for(var i=0;i<n;i++){
-    var minute=(i*9)%60,hour=8+Math.floor((i*9)/60);
-    items.push({id:'i'+String(n-i),source:'s1',title:'Alerta de golpe por SMS imita banco e pede codigo de uso unico',url:'https://exemplo-a.com/n/'+(n-i),published:'2026-12-10T'+String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')+':00.000Z',summary:'Resumo curto em texto puro: o link leva a pagina falsa de login; o banco nunca pede codigo por mensagem.',thumb:'https://exemplo-a.com/t/'+(n-i)+'.jpg',topic:'golpes',lang:'pt'});
+    var minute=(i*9)%60,hour=8+Math.floor((i*9)/60),topic=TOPICS[i%TOPICS.length];
+    items.push({id:'i'+String(n-i),source:'s1',title:HEADLINES[topic],url:'https://exemplo-a.com/n/'+(n-i),published:'2026-12-10T'+String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')+':00.000Z',summary:'Resumo curto em texto puro: o link leva a pagina falsa de login; o banco nunca pede codigo por mensagem.',thumb:'https://exemplo-a.com/t/'+(n-i)+'.jpg',topic:topic,lang:'pt'});
   }
   items.sort(function(a,b){return Date.parse(b.published)-Date.parse(a.published)||(a.id<b.id?-1:1);});
   var f={v:1,edition:'2026-12-10T09:00:00.000Z',sources:[{id:'s1',title:'Fonte A',url:'https://exemplo-a.com/rss',lang:'pt'}],items:items};
@@ -355,11 +383,12 @@ var CRITERIA=[
  {id:'noprod',t:'Nenhuma linha de código de produção alterada',s:'o passo é fixar o contrato, não refazer o site',auto:null}
 ];
 var NAO_LI=['carrodogolpe index','lista de feeds','player do carrodogolpe','catálogo de 7 mil línguas','1.1.64','1.1.65','1.1.66','harness','ci-local.mjs','tests/','musica.js','cdn.js','manga.js','sw.js','qualidade.js','multilingue.js','local-ia.js','layout.js','exportar.js','zip.js'];
-var state={caps:Object.assign({},DEFAULT_CAPS),strict:true,feedText:'',nodeOut:'',marks:{},preset:'valido'};
+var PUB=[{id:'arquivo',t:'contrato-feed.html na raiz'},{id:'rodape',t:'link no rodapé'},{id:'cron',t:'worker com cron'},{id:'aviao',t:'Android em modo avião'}];
+var state={caps:Object.assign({},DEFAULT_CAPS),strict:true,feedText:'',nodeOut:'',marks:{},pub:{arquivo:true,rodape:false,cron:false,aviao:false},preset:'valido'};
 try{var raw=localStorage.getItem(STORE);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){
   if(p.caps)CAP_KEYS.forEach(function(k){if(Number.isFinite(Number(p.caps[k])))state.caps[k]=Number(p.caps[k]);});
   state.strict=p.strict!==false;state.feedText=typeof p.feedText==='string'?p.feedText:'';state.nodeOut=typeof p.nodeOut==='string'?p.nodeOut:'';
-  state.marks=p.marks&&typeof p.marks==='object'?p.marks:{};state.preset=typeof p.preset==='string'?p.preset:'valido';
+  state.marks=p.marks&&typeof p.marks==='object'?p.marks:{};if(p.pub&&typeof p.pub==='object')PUB.forEach(function(x){state.pub[x.id]=!!p.pub[x.id];});state.preset=typeof p.preset==='string'?p.preset:'valido';
 }}}catch(e){}
 if(!state.feedText)state.feedText=JSON.stringify(mkFeed(6),null,2);
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
@@ -375,6 +404,17 @@ function dlTest(){if(TEST_FILE){download('feed-contract.mjs',TEST_FILE,'text/jav
 $('#dlTest').addEventListener('click',dlTest);$('#dlTestTop').addEventListener('click',dlTest);
 $('#copyTest').addEventListener('click',function(){copyText(TEST_FILE).then(function(ok){toast(ok?'teste copiado':'não consegui copiar aqui');});});
 $('#copyRun').addEventListener('click',function(){copyText('node tools/feed-contract.mjs').then(function(ok){toast(ok?'comando copiado':'não consegui copiar aqui');});});
+$('#copySnippet').addEventListener('click',function(){copyText('<a href="contrato-feed.html">Contrato do feed</a>').then(function(ok){toast(ok?'snippet do rodapé copiado':'não consegui copiar aqui');});});
+$('#dlPage').addEventListener('click',function(){var clone=document.documentElement.cloneNode(true);
+  var fi=clone.querySelector('#feedIn');if(fi)fi.textContent=state.feedText;
+  var no=clone.querySelector('#nodeOut');if(no)no.textContent=state.nodeOut;
+  var tt=clone.querySelector('#toast');if(tt)tt.classList.remove('on');
+  Object.keys(CTL_MAP).forEach(function(short){var el=clone.querySelector('#c-'+short);if(el)el.setAttribute('value',String(state.caps[CTL_MAP[short]]));});
+  $$('.pubrow[data-pub] input').forEach(function(box){var c=clone.querySelector('#'+box.id);if(c){if(box.checked)c.setAttribute('checked','');else c.removeAttribute('checked');}});
+  download('contrato-feed.html','<!doctype html>\n'+clone.outerHTML,'text/html;charset=utf-8');toast('contrato-feed.html baixada');});
+function paintPub(){$$('.pubrow[data-pub]').forEach(function(row){var k=row.getAttribute('data-pub'),box=row.querySelector('input');box.checked=!!state.pub[k];row.classList.toggle('done',!!state.pub[k]);});
+  var n=PUB.filter(function(x){return state.pub[x.id];}).length;var chip=$('#pubCount');chip.textContent=n+'/'+PUB.length;chip.className='pill '+(n===PUB.length?'green':'amber');}
+$$('.pubrow[data-pub] input').forEach(function(box){box.addEventListener('change',function(){state.pub[box.closest('.pubrow').getAttribute('data-pub')]=box.checked;persist();paintPub();toast(box.checked?'etapa marcada neste aparelho':'etapa desmarcada');});});
 
 function paintControls(){
   Object.keys(CTL_MAP).forEach(function(short){var key=CTL_MAP[short],v=state.caps[key],n=$('#c-'+short),r=$('#r-'+short),lab=$('#v-'+short);
@@ -435,7 +475,7 @@ function run(){
   if(!fold.length){empty.hidden=false;}else{empty.hidden=true;
     fold.forEach(function(it){
       var art=document.createElement('article');art.className='ncard';
-      if(it.thumb){var th=document.createElement('span');th.className='thumb';var lbl=document.createElement('span');lbl.textContent='320×180 · lazy · async';th.append(lbl);art.append(th);}
+      if(it.thumb){var hue=TOPIC_HUE[it.topic]||'#c9412f';var th=document.createElement('span');th.className='thumb';th.style.background='linear-gradient(135deg,'+hue+',#f4c542 58%,#2ea043)';var lbl=document.createElement('span');lbl.textContent='320×180 · lazy · async';th.append(lbl);art.append(th);}
       var body=document.createElement('div');body.className='body';
       var h=document.createElement('h4');h.textContent=String(it.title||'(sem título)');
       var p=document.createElement('p');p.textContent=String(it.summary||'');
@@ -517,13 +557,13 @@ $('#markProved').addEventListener('click',function(){
 $('#resetCriteria').addEventListener('click',function(){state.marks={};persist();paintCriteria();toast('critério desmarcado');});
 (function(){var box=$('#naoli');NAO_LI.forEach(function(n){var s=document.createElement('span');s.className='pill red';s.textContent='não li · '+n;box.append(s);});})();
 function report(){
-  var p=lastParse||parseOut(state.nodeOut),n=CRITERIA.filter(function(c){return state.marks[c.id];}).length;
+  var p=lastParse||parseOut(state.nodeOut),n=CRITERIA.filter(function(c){return state.marks[c.id];}).length,pub=PUB.filter(function(x){return state.pub[x.id];}).length;
   var feed=null,err='';try{feed=JSON.parse(state.feedText);}catch(e){err=String(e.message||e);}
   var issues=feed?validateFeed(feed,state.caps,state.strict):['JSON inválido: '+err];
   var md='# Contrato do feed — carrodogolpe\n\n';
   md+='- Artefato: `fixtures/feeds.sample.json` + `fixtures/feed-caps.json` → `node tools/feed-contract.mjs`.\n';
   md+='- Tetos (orçamento escolhido, não medição): `'+JSON.stringify(state.caps)+'` · ordem estrita: '+state.strict+'.\n';
-  md+='- Base citada com linha: **1.1.63** (87 partes lidas). carrodogolpe: não li.\n';
+  md+='- Base citada com linha: **Tradutor 1.1.63** (87 partes lidas). carrodogolpe: não li.\n';
   md+='- Nada foi executado por esta página além do validador local; o resultado Node abaixo é o stdout colado por você.\n\n';
   md+='## Validação local desta edição\n\n';
   md+=issues.length?issues.slice(0,20).map(function(t){return '- '+t;}).join('\n')+'\n':'- sem problema de schema/teto/ordem.\n';
@@ -531,12 +571,14 @@ function report(){
   md+=p.any?('- veredito: **'+(p.verdict==='pass'&&!p.fixtureWarn?'contrato do feed ok':'falhou')+'**\n- ok: '+p.okN+' · falhas: '+p.badN+'\n'+(p.sha?'- sha256(primeiro paint): `'+p.sha+'`\n':'')):'- nenhuma saída colada ainda.\n';
   md+='\n## Critério de pronto ('+n+'/'+CRITERIA.length+')\n\n';
   CRITERIA.forEach(function(c){md+='- ['+(state.marks[c.id]?'x':' ')+'] '+c.t+' — '+c.s+'\n';});
-  md+='\n## Limites\n\n- Não prova fps, LMK, heap real, tempo de primeiro paint, nada em Android.\n- Não prova CORS dos feeds nem que as 7 mil línguas estão lazy: não li.\n- Não li: '+NAO_LI.join(', ')+'.\n';
+  md+='\n## Publicação ('+pub+'/'+PUB.length+' marcado neste aparelho)\n\n';
+  PUB.forEach(function(x){md+='- ['+(state.pub[x.id]?'x':' ')+'] '+x.t+'\n';});
+  md+='\n## Limites\n\n- Não prova fps, LMK, heap real, tempo de primeiro paint, nada em Android.\n- CORS por fonte é hipótese: não sonduei nenhum feed.\n- Não li: '+NAO_LI.join(', ')+'.\n';
   return md;
 }
 $('#expMd').addEventListener('click',function(){download('contrato-feed.md',report(),'text/markdown;charset=utf-8');toast('relatório .md baixado');});
 $('#expJson').addEventListener('click',function(){var p=lastParse||parseOut(state.nodeOut);
-  download('contrato-feed.json',JSON.stringify({artefato:['tools/feed-contract.mjs','fixtures/feeds.sample.json','fixtures/feed-caps.json'],caps:state.caps,strictOrder:state.strict,baseCitada:'1.1.63',executado_por_esta_pagina:false,saida:{veredito:p.verdict||null,ok:p.okN,falhas:p.badN,sha256:p.sha||null,fixtureAusente:p.fixtureWarn},criterio:CRITERIA.map(function(c){return{id:c.id,texto:c.t,feito:!!state.marks[c.id]};}),nao_li:NAO_LI},null,2),'application/json;charset=utf-8');
+  download('contrato-feed.json',JSON.stringify({artefato:['tools/feed-contract.mjs','fixtures/feeds.sample.json','fixtures/feed-caps.json'],caps:state.caps,strictOrder:state.strict,baseCitada:'Tradutor 1.1.63',executado_por_esta_pagina:false,saida:{veredito:p.verdict||null,ok:p.okN,falhas:p.badN,sha256:p.sha||null,fixtureAusente:p.fixtureWarn},criterio:CRITERIA.map(function(c){return{id:c.id,texto:c.t,feito:!!state.marks[c.id]};}),publicacao:PUB.map(function(x){return{id:x.id,texto:x.t,feito:!!state.pub[x.id]};}),cors:'hipotese por fonte, nenhum feed sondado',nao_li:NAO_LI},null,2),'application/json;charset=utf-8');
   toast('estado .json baixado');});
 $('#copyMd').addEventListener('click',function(){copyText(report()).then(function(ok){toast(ok?'relatório copiado':'não consegui copiar aqui');});});
 if('IntersectionObserver' in window){
@@ -553,7 +595,7 @@ addEventListener('scroll',function(){if(ticking)return;ticking=true;
     $('#prog').style.width=Math.min(100,Math.max(0,y/max*100))+'%';ticking=false;});
 },{passive:true});
 $('#feedIn').value=state.feedText;$('#nodeOut').value=state.nodeOut;
-bindControls();paintControls();paintPresets();run();paintResult();
+bindControls();paintControls();paintPresets();run();paintResult();paintPub();
 })();
 </script>
 </body>
