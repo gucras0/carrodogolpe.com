@@ -66,3 +66,6 @@ Problema: Gustavo pediu procurar template software livre de notícias. Avaliaç�
 
 ## 09/12/2026 — NEWSROOM escolhido (1.7.0)
 Gustavo escolheu news-portal/NEWSROOM uiuxlabz MIT. Padrões leves adaptados, atribuição THIRD-PARTY, ci-local.
+
+## 09/12/2026 — contrato do feed (Qwen)
+Problema: template rápido depende do artefato feed, não só do layout. Decisão: `tools/feed-contract.mjs` Node sem rede — schema fechado, tetos (60 itens, JSON 96 KB, dobra 12), dedupe, ordem determinística, primeiro paint sem script/iframe/handler, imagem lazy/async/medida. Fixture real `fixtures/feeds.sample.json` gerada da curadoria verificada do index (10 notícias, 6 fontes, 4.737 bytes; TecMundo mês/ano virou dia 01 declarado). Testes: exit 0 duas vezes, sha256 primeiro paint 677d4fa4…486d, 40 nós. Limites: não prova Android/fps/CORS; aquisição RSS em runtime segue como está, feed committed é próximo passo.
