@@ -54,3 +54,9 @@
 **Implementação.** Ticker vermelho URGENTE (respeita reduced-motion), masthead com manchete gigante, dek forte, botão Play verde em destaque ligando a música da banda, notícias em cards com primeira manchete maior, títulos de seção com barra vermelha. Mantidos KISS/leve/RSS 9 temas/7.000 línguas/AGPL/Android primeiro. Corrigida vírgula faltante no array NEWS que quebrava o JS.
 **Testes.** JS node --check, ci-local.
 **Limites.** Reteste visual no Android pendente.
+
+## 09/12/2026 19:45 — tipo CNN, mais rápido no Android (1.5.0)
+
+**Pedido.** CNN-like, melhor/mais rápido, RSS, template Android eficiente de verdade.
+**Implementação.** Template móvel: bottom nav fixa no alcance do polegar (Últimas/Temas/Play/Traduzir/Proteger, safe-area), chips de tema sticky com rolagem horizontal, content-visibility para pintura rápida, música preguiçosa (YouTube só carrega no Play — economia de dados/bateria), RSS preguiçoso por IntersectionObserver e desligado automático com Save-Data, PWA manifest+ícone+service worker (cache do shell, rede primeiro, offline de reserva). Mantidos ticker/masthead/cards/RSS/7.000 línguas/AGPL.
+**Limites.** SW/PWA só em HTTPS; reteste Android pendente; RSS depende de proxy.

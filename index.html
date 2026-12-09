@@ -7,6 +7,7 @@
 <meta name="description" content="Cibersegurança em português: notícias do carro do golpe, IMSI catcher, Defcon, antena falsa e golpes de SMS/banco digital. Como funciona, como se proteger e o que fazer se recebeu o SMS.">
 <meta name="keywords" content="cibersegurança, carro do golpe, IMSI catcher, Defcon, ERB fake, antena falsa, golpe SMS, banco digital, stingray, segurança digital">
 <meta name="robots" content="index,follow">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#cc0000"><link rel="icon" href="icon.svg">
 <link rel="canonical" href="https://gucras0.github.io/carrodogolpe.com/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="carrodogolpe.com — cibersegurança, carro do golpe e IMSI catcher">
@@ -69,6 +70,17 @@ h2{font-size:clamp(24px,6vw,34px);letter-spacing:-.02em;border-left:8px solid #c
 .card{border-radius:16px}
 .chip{font-weight:700}
 button{min-height:48px}
+
+/* CNN-like faster Android template v1.5.0 */
+section,.card{content-visibility:auto;contain-intrinsic-size:auto 500px}
+.chips{position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}.chip{flex:none}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,10,10,.96);border-top:3px solid #c00;padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav a,.bottomnav button{color:#fff;text-decoration:none;text-align:center;font-size:12px;font-weight:800;padding:10px 2px;min-height:56px;background:none;border:none;border-radius:0}
+.bottomnav .play{color:var(--gr);font-size:15px}
+#musicBox{bottom:72px;width:160px;height:160px}#musicBox iframe{width:160px;height:160px}
+main{padding-bottom:300px}
+@media(min-width:900px){.bottomnav{left:auto;right:16px;bottom:16px;width:520px;border:1px solid var(--line);border-radius:16px;overflow:hidden}}
 </style>
 </head>
 <body>
@@ -90,7 +102,7 @@ button{min-height:48px}
 <input id="langKey" type="password" placeholder="Chave da sua IA (opcional)" aria-label="Chave da sua IA, opcional" autocomplete="off"></div>
 <button id="langBtn" type="button">Traduzir página</button> <button id="langBack" type="button" class="ghost">Voltar ao português</button>
 <p class="meta" id="langStatus">Sem chave: tenta o tradutor embutido do navegador, se ele tiver. Com sua chave Gemini/OpenAI: ela vai só do seu aparelho direto ao provedor, não é guardada nem passa por servidor nosso. Qualidade varia por língua; sem revisão de falante é experimental.</p></details>
-<h2>Notícias (curadoria verificada)</h2>
+<h2 id="ultimas">Últimas notícias</h2>
 <div class="filters">
 <input id="q" type="search" placeholder="Buscar nas notícias…" aria-label="Buscar nas notícias">
 <select id="src" aria-label="Filtrar por fonte"><option value="">Todas as fontes</option></select>
@@ -99,7 +111,7 @@ button{min-height:48px}
 <ul class="news" id="curated"></ul>
 <p class="meta" id="count"></p>
 
-<h2>Notícias ao vivo por tema</h2>
+<h2 id="temas">Notícias ao vivo por tema</h2>
 <p>Temas acompanhados automaticamente por RSS: carro do golpe, IMSI catcher, Defcon, terrorismo ligado a antena falsa, cibersegurança, golpes SMS/banco, Rauls/Tropa do Raul, São Paulo golpes/central móvel e SP crime eletrônico/cibernético — só notícia e defesa, nada de instrução, sem glorificar golpista.</p>
 <div class="chips" id="chips"></div>
 <p id="liveStatus">Buscando…</p>
@@ -140,7 +152,7 @@ button{min-height:48px}
 <p><b>Eu, você, desenvolvedores web, a comunidade do software livre e ativistas de direitos humanos não podemos fazer isso.</b> Quem monta antena falsa vira o criminoso da notícia: intercepta comunicação alheia, frauda inocentes e destrói a confiança que o software livre e os direitos humanos levam anos para construir. Nosso lado é o outro: <b>detectar, proteger, noticiar, educar e denunciar</b> — agregador de notícias, explicação de defesa e código aberto para o bem. Pesquisa defensiva sim; operar IMSI catcher contra pessoas, nunca.</p>
 </div>
 
-<h2>Como se proteger</h2>
+<h2 id="proteger">Como se proteger</h2>
 <div class="card"><ul>
 <li><b>Desligue o 2G</b> se o aparelho permite: Android recente tem “Permitir serviço 2G” em Configurações → Rede móvel (Samsung One UI, Motorola e outros). Fecha o caminho principal da antena falsa. Em área rural pode reduzir cobertura.</li>
 <li><b>Nunca clique em link de SMS</b> de banco, operadora ou pontos. Confira sempre no app oficial.</li>
@@ -169,6 +181,7 @@ button{min-height:48px}
 <p>carrodogolpe.com — projeto aberto sob <a href="LICENSE">GNU AGPL-3.0</a>. Código-fonte: <a href="https://github.com/gucras0/carrodogolpe.com" target="_blank" rel="noopener">github.com/gucras0/carrodogolpe.com</a>. Sem garantia. As notícias são dos veículos citados; este site só agrega links.</p>
 <p>Créditos: Gustavo (guca0) · Rubik's Cube Human Rights. Obrigado às IAs que ajudaram a revisar: Muse (Meta), Gemini (Google), Claude (Anthropic), ChatGPT (OpenAI), Qwen (Alibaba).</p>
 </footer>
+<nav class="bottomnav" aria-label="Navegação rápida"><a href="#ultimas">⚡<br>Últimas</a><a href="#temas">◉<br>Temas</a><button class="play" id="playNav" type="button">▶<br>Play</button><a href="#tradBox">🌍<br>Traduzir</a><a href="#proteger">🛡<br>Proteger</a></nav>
 </main>
 <script>
 "use strict";
@@ -269,7 +282,11 @@ function refreshLive(){
  });
 }
 $("liveBtn").addEventListener("click",refreshLive);
-renderChips();refreshLive();setInterval(refreshLive,15*60*1000);
+renderChips();
+var SAVE_DATA=!!(navigator.connection&&navigator.connection.saveData);
+if(SAVE_DATA){$("liveStatus").textContent="Economia de dados ligada: RSS ao vivo só quando tocar em Atualizar agora.";}
+else if("IntersectionObserver" in window){var liveSeen=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!liveSeen){liveSeen=true;refreshLive();setInterval(refreshLive,15*60*1000);}},{rootMargin:"600px"}).observe($("temas"));}
+else{refreshLive();setInterval(refreshLive,15*60*1000);}
 /* ===== Música: um CD por vez, como no Tradutor ===== */
 var CDS=[
  "OLAK5uy_mXbMQyDNyUSP-72ESQAX5FAA2FlO5fBEo",
@@ -298,8 +315,11 @@ $("musicOn").addEventListener("change",function(e){
  if(e.target.checked){loadMusic();if(ytReady)ytPlayer.playVideo();}
  else if(ytReady)ytPlayer.pauseVideo();
 });
-$("playBtn").addEventListener("click",function(){var c=$("musicOn");c.checked=true;$("musicBox").style.display="";loadMusic();soundOn=true;if(ytReady&&ytPlayer){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.playVideo();}this.textContent="♪ Tocando — Rubik's Cube Human Rights";});
-loadMusic();
+function startPlay(btn){var c=$("musicOn");c.checked=true;$("musicBox").style.display="";loadMusic();soundOn=true;if(ytReady&&ytPlayer){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.playVideo();}btn.textContent="♪ Tocando";}
+$("playBtn").addEventListener("click",function(){startPlay(this)});
+$("playNav").addEventListener("click",function(){startPlay(this)});
+if(false)$("playBtn").addEventListener("click",function(){var c=$("musicOn");c.checked=true;$("musicBox").style.display="";loadMusic();soundOn=true;if(ytReady&&ytPlayer){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.playVideo();}this.textContent="♪ Tocando — Rubik's Cube Human Rights";});
+/* música preguiçosa: só carrega no Play (economia Android) */
 /* ===== Traduzir no aparelho: 37 + 386 + ~7.000 ISO 639-3 livre ===== */
 var origTexts=null,langLoaded=false;
 function loadLinguas(){if(langLoaded)return;langLoaded=true;var s=document.createElement("script");s.src="linguas.js";s.onload=function(){
@@ -360,6 +380,7 @@ $("langBtn").addEventListener("click",async function(){
   $("langStatus").textContent="Não traduziu: "+e.message+". Sem chave e sem tradutor embutido neste navegador, cole sua chave Gemini/OpenAI (fica só nesta aba) e tente de novo. Nada foi fingido.";
  }
 });
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
 </html>

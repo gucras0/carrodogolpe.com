@@ -1,3 +1,7 @@
+## 1.5.0 — 09/12/2026
+
+- Tipo CNN, mais rápido no Android: bottom nav no polegar, chips sticky, pintura rápida (content-visibility), música e RSS preguiçosos, Save-Data respeitado, PWA (manifest/ícone/service worker offline).
+
 ## 1.4.0 — 09/12/2026
 
 - Visual millennial de site de notícia: ticker URGENTE, masthead/manchete gigante, botão Play da banda em destaque, notícias em cards, primeira manchete maior.
