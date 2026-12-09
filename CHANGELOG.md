@@ -1,4 +1,8 @@
 
+## 1.7.0 — 09/12/2026
+
+- Template escolhido pelo Gustavo: NEWSROOM news-portal (uiuxlabz MIT). Barra sticky data/busca, denúncia segura, print CSS. Sem copiar peso.
+
 ## 1.6.0 — 09/12/2026
 
 - Template livre avaliado: uiuxlabz (MIT); MERIDIAN (3 páginas, mais leve) venceu NEWS24/NEWSROOM/NEWSMAG/NEWSERS (4). Padrões adaptados sem copiar peso: rail "Mais lidas" numerada da curadoria, atribuição no rodapé + THIRD-PARTY.md. RSS/música/7.000 línguas/AGPL mantidos.

@@ -63,3 +63,6 @@
 
 ## 09/12/2026 — template livre uiuxlabz (1.6.0)
 Problema: Gustavo pediu procurar template software livre de notícias. Avaliação: uiuxlabz MIT, 120 templates; notícias MERIDIAN 3 páginas, NEWS24/NEWSROOM/NEWSMAG/NEWSERS 4. Decisão: MERIDIAN mais leve; adaptar padrões (briefs/mais lidas numeradas) reescritos, sem copiar arquivos/imagens/fontes (peso). Atribuição rodapé + THIRD-PARTY.md. Testes: ci-local verde. Limites: reteste Android pendente.
+
+## 09/12/2026 — NEWSROOM escolhido (1.7.0)
+Gustavo escolheu news-portal/NEWSROOM uiuxlabz MIT. Padrões leves adaptados, atribuição THIRD-PARTY, ci-local.
