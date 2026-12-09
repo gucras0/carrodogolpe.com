@@ -92,6 +92,12 @@ main{padding-bottom:300px}
 .heroimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;margin:14px 0}
 .thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#111}
 figure{margin:0 0 12px}figcaption{color:var(--mut);font-size:12px;margin-top:5px}
+.mosaic{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:700px){.mosaic{grid-template-columns:repeat(3,1fr)}}
+.mosaic a{color:#fff;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:block}
+.mosaic figure{margin:0}.mosaic .thumb{border-radius:0}
+.mosaic figcaption{padding:8px 10px;line-height:1.35}
+.mosaic figcaption b{display:block;color:#fff;font-size:13px}
 </style>
 </head>
 <body>
@@ -132,6 +138,11 @@ figure{margin:0 0 12px}figcaption{color:var(--mut);font-size:12px;margin-top:5px
 <a id="gnLink" href="https://news.google.com/search?q=%22carro%20do%20golpe%22%20SMS&hl=pt-BR&gl=BR&ceid=BR:pt-419" target="_blank" rel="noopener"><button class="ghost" type="button">Google News</button></a>
 <a href="https://www.bing.com/news/search?q=%22carro+do+golpe%22+SMS" target="_blank" rel="noopener"><button class="ghost" type="button">Bing Notícias</button></a>
 <ul class="news" id="live"></ul>
+
+<h2 id="mosaico">Mosaico — o carro do golpe em imagens</h2>
+<p>Um monte de imagem das próprias notícias para olhar e entender: antena falsa, carro apreendido, SMS falso, operação da Anatel e da polícia. Miniaturas puxadas dos RSS (media/og:image da matéria), preguiçosas, com crédito e link para a fonte — jornalismo, não enfeite. Sem imagem da fonte, entra arte própria.</p>
+<div class="mosaic" id="mosaic" aria-label="Mosaico de imagens das notícias"></div>
+<p class="meta" id="mosaicCount"></p>
 
 <h2>Histórico — linha do tempo</h2>
 <p>Todas as notícias verificadas da curadoria, da mais antiga à mais nova: carro do golpe, ERB fake em São Paulo e a cultura dos Rauls. Histórico completo é meta — o RSS acima traz o que sair de novo.</p>
@@ -184,6 +195,11 @@ figure{margin:0 0 12px}figcaption{color:var(--mut);font-size:12px;margin-top:5px
 </ol></div>
 
 <h2>Denúncia segura</h2><div class="card"><p>Viu antena falsa ou recebeu o SMS? Não confronte ninguém. Guarde print com data/hora, faça boletim de ocorrência e avise a Anatel e sua operadora — é assim que as ERBs fake são encontradas. Este site não coleta denúncia nem dado seu.</p></div>
+<h2>Por que isso está no meu CD?</h2>
+<div class="card">
+<p>Porque o carro do golpe é o vilão da época — e a banda canta o que está acontecendo. O CD <b>Carnaval 2027</b>, da <b>Rubik's Cube Human Rights</b>, traz o carro <b>Defcon Stingray</b> na capa: Stingray é o nome famoso do IMSI catcher, a antena falsa que finge ser a operadora. No carnaval de verdade, esse carro não desfila: ele roda a cidade sequestrando celular e fingindo ser banco.</p>
+<p>É ruim porque ataca todo mundo ao mesmo tempo, sem escolher vítima: idoso, trabalhador, quem está esperando código do banco. Por isso a música toca de fundo neste site — um CD por vez, com play em destaque — enquanto o jornalismo mostra as imagens, o histórico e como se proteger. Arte para chamar atenção; notícia para ninguém cair.</p>
+</div>
 <h2>Música</h2>
 <div class="card">
 <label class="music"><input type="checkbox" id="musicOn" checked> Música de fundo: um CD da Rubik's Cube Human Rights por vez (Carnaval 2027), player visível no canto, texto legível por cima</label>
@@ -259,11 +275,12 @@ function fetchTopic(t){
   var doc=new DOMParser().parseFromString(txt,"text/xml"),out=[];
   doc.querySelectorAll("item").forEach(function(it){
    var ti=it.querySelector("title"),l=it.querySelector("link"),p=it.querySelector("pubDate"),s=it.querySelector("source"),desc=it.querySelector("description");
-   var media=it.getElementsByTagName("media:content")[0]||it.getElementsByTagName("media:thumbnail")[0]||it.querySelector("enclosure");
-   var img=media?(media.getAttribute("url")||""):"";
-   if(!img&&desc){var m=desc.textContent.match(/<img[^>]+src=["']([^"']+)/i);if(m)img=m[1];}
-   if(img&&!/^https:\/\//.test(img))img="";
-   if(ti&&l)out.push({t:ti.textContent,u:l.textContent,img:img,topic:t.id,topicNome:t.nome,s:s?s.textContent:"",d:p?new Date(p.textContent):null});
+   var imgs=[];
+   ["media:content","media:thumbnail"].forEach(function(tag){Array.prototype.forEach.call(it.getElementsByTagName(tag),function(m){var u=m.getAttribute("url");if(u)imgs.push(u)})});
+   it.querySelectorAll("enclosure").forEach(function(m){var u=m.getAttribute("url"),ty=m.getAttribute("type")||"";if(u&&(!ty||ty.indexOf("image")===0))imgs.push(u)});
+   if(desc){var re=/<img[^>]+src=["']([^"']+)/gi,m;while((m=re.exec(desc.textContent)))imgs.push(m[1]);}
+   imgs=imgs.filter(function(u,i){return /^https:\/\//.test(u)&&imgs.indexOf(u)===i}).slice(0,4);
+   if(ti&&l)out.push({t:ti.textContent,u:l.textContent,img:imgs[0]||"",imgs:imgs,topic:t.id,topicNome:t.nome,s:s?s.textContent:"",d:p?new Date(p.textContent):null});
   });
   return out;
  });
@@ -288,6 +305,17 @@ function renderLive(){
   return '<li>'+thumbHtml(x)+'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a><div class="meta"><span class="tag">'+esc(x.topicNome)+'</span>'+esc(x.s)+(x.d?" · "+x.d.toLocaleDateString("pt-BR"):"")+'</div></li>';
  }).join("")||'<li>Nada ao vivo neste tema agora — veja a curadoria acima.</li>';
 }
+function renderMosaic(){
+ var seen={},tiles=[];
+ function add(img,title,url,src){if(!img||seen[img])return;seen[img]=1;tiles.push({img:img,t:title,u:url,s:src})}
+ NEWS.forEach(function(x){add(x.img,x.t,x.u,x.s)});
+ liveItems.forEach(function(x){(x.imgs&&x.imgs.length?x.imgs:[x.img]).forEach(function(im){add(im,x.t,x.u,x.s||x.topicNome)})});
+ tiles=tiles.slice(0,24);
+ $("mosaic").innerHTML=tiles.map(function(x){
+  return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener"><figure><img class="thumb" src="'+esc(x.img)+'" width="640" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.src=\'thumb-fallback.svg\'"><figcaption><b>'+esc(x.t)+'</b>Foto: '+esc(x.s)+'</figcaption></figure></a>';
+ }).join("");
+ $("mosaicCount").textContent=tiles.length+" imagens das notícias (curadoria + RSS ao vivo), cada uma com crédito e link. Atualiza junto com o RSS.";
+}
 function refreshLive(){
  $("liveStatus").textContent="Buscando os temas no Google News…";
  Promise.allSettled(TOPICS.map(fetchTopic)).then(function(res){
@@ -299,11 +327,11 @@ function refreshLive(){
   liveItems=dedupe([].concat.apply([],ok.map(function(r){return r.value})));
   lastOk=new Date();
   $("liveStatus").textContent="Ao vivo do Google News, atualizado às "+lastOk.toLocaleTimeString("pt-BR")+" ("+liveItems.length+" notícias, "+ok.length+"/"+TOPICS.length+" temas responderam; repete a cada 15 min). Confira sempre na fonte.";
-  renderLive();
+  renderLive();renderMosaic();
  });
 }
 $("liveBtn").addEventListener("click",refreshLive);
-renderChips();
+renderChips();renderMosaic();
 var SAVE_DATA=!!(navigator.connection&&navigator.connection.saveData);
 if(SAVE_DATA){$("liveStatus").textContent="Economia de dados ligada: RSS ao vivo só quando tocar em Atualizar agora.";}
 else if("IntersectionObserver" in window){var liveSeen=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!liveSeen){liveSeen=true;refreshLive();setInterval(refreshLive,15*60*1000);}},{rootMargin:"600px"}).observe($("temas"));}

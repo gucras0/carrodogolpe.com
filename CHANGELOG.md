@@ -1,4 +1,9 @@
 
+## 1.9.0 — 09/12/2026
+
+- Mosaico de imagens das notícias: até 24 miniaturas da curadoria + RSS ao vivo (todas as media:content/media:thumbnail/enclosure/img da descrição por item, até 4/item), lazy 640×360, crédito Foto: fonte, link, fallback arte própria, dedupe por URL.
+- Explicador: por que o carro do golpe é ruim e por que está no CD Carnaval 2027 (Defcon Stingray, Rubik's Cube Human Rights, música de fundo).
+
 ## 1.8.0 — 09/12/2026
 
 - Imagens: hero próprio SVG, thumbs da própria notícia (og:image curadoria 8/10; RSS media:content/media:thumbnail/enclosure/img da descrição ao vivo), lazy 640×360, crédito Foto: fonte, fallback arte própria, sem galeria/foto de imprensa copiada.

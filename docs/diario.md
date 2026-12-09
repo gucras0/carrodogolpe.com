@@ -74,3 +74,7 @@ Problema: template rápido depende do artefato feed, não só do layout. Decisã
 ## 09/12/2026 — imagens das notícias (1.8.0)
 Pedido: falta imagens; imagens dos itens, thumb RSS/media/enclosure/og:image, lazy, atribuição, fallback arte própria, sem copiar galeria.
 Implementação: hero.svg/thumb-fallback.svg arte própria AGPL; curadoria og:image extraído das matérias (Anatel/Agência SP/Viva/Tecnoblog 8/10; TecMundo/UOL sem acesso ao og:image → fallback, sem inventar); RSS ao vivo extrai media:content/media:thumbnail/enclosure/img da descrição, só https; img lazy/decoding async/640×360/referrerpolicy no-referrer/onerror fallback, legenda Foto: fonte; CSP img-src https; og:image próprio. Fixture feed thumbs atualizada, contrato ok 2x. Limites: thumb hotlink da fonte pode quebrar/bloquear (fallback cobre); direitos da foto são da fonte, uso só miniatura com crédito/link.
+
+## 09/12/2026 — mosaico + CD (1.9.0)
+
+Problema: Gustavo pediu muitas imagens dos RSS para as pessoas olharem e entenderem o carro do golpe, e a ligação com o CD. Decisão: mosaico 2/3 colunas reaproveitando thumbs og/media já extraídas, agora todas as imagens por item do RSS; teto 24, lazy, crédito/link, fallback. Sem copiar galeria de imprensa. Seção nova explica Defcon Stingray no Carnaval 2027 e a música de fundo. Template exato segue pendente de aprovação — nenhum arquivo do repo do template copiado.
