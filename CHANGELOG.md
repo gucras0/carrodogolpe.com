@@ -1,0 +1,32 @@
+## 1.3.0 — 09/12/2026
+
+- Histórico: linha do tempo da curadoria verificada (antiga→nova) + 3 entradas verificadas novas (UOL RAULS 09/12/2026, Anatel SP 24/02/2026 e 23/05/2025).
+- RSS automático novos temas/chips: Rauls/Tropa do Raul, São Paulo golpes/central móvel, SP crime eletrônico/cibernético (9 temas, região São Paulo, todos crimes eletrônicos/cibernéticos).
+- Comentários na internet: links de busca pública Reddit/YouTube/Google News, sem raspar privado, sem spam, comentário não é notícia.
+- Mantidos: 7.000 línguas no aparelho, música dos CDs, AGPL, sem glorificação, jornalismo defensivo.
+
+# Changelog
+
+## 1.1.1 — 09/12/2026
+
+- Temas RSS novos: Cibersegurança e Golpes SMS/banco digital (6 temas).
+- SEO Google: título/meta/keywords, OpenGraph/Twitter, canonical, JSON-LD, robots.txt, sitemap.xml, aria.
+- Leveza medida: index.html ~20 KB (~8,2 KB gzip no GitHub Pages); não é 3 KB — curadoria+explicador+música moram na página, sem servidor.
+
+## 1.0.0 — 09/12/2026
+
+- Nascimento do carrodogolpe.com: agregador de notícias sobre o carro do golpe / ERB fake.
+- Curadoria verificada (Agência SP, Anatel, TecMundo, Viva, Tecnoblog) com busca e filtro por fonte/ano.
+- Busca ao vivo Google News RSS com aviso honesto de falha e links de reserva.
+- Como funciona, como se proteger (desligar 2G) e o que fazer se recebeu o SMS.
+- Música Rubik's Cube Human Rights opcional, desligada por padrão.
+- AGPL-3.0, README pt/en, diário de desenvolvimento, ci-local.
+
+## 1.1.0 — 09/12/2026
+
+- Música dos CDs como no Tradutor: um CD Carnaval 2027 por vez, player visível, ON/OFF.
+- Agregador multi-tema RSS (carro do golpe / IMSI catcher / Defcon / terrorismo), dedupe, chips, auto-refresh 15 min, template reutilizável documentado.
+
+## 1.2.0 — 09/12/2026
+
+- Traduzir esta página no aparelho: 37 línguas do projeto (pt, gn, en…), catálogo preguiçoso de 386 (`linguas.js`, só carrega ao abrir), qualquer das ~7.000 línguas ISO 639-3 por nome/código livre. Sem servidor, nada pré-traduzido: tradutor embutido do navegador ou chave Gemini/OpenAI da pessoa, direto ao provedor, sem guardar a chave. Cache da tradução no aparelho, voltar ao português, RTL hebraico/árabe/persa.

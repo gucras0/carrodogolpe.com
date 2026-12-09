@@ -1,0 +1,36 @@
+import { readFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+let fail = 0;
+const ok = (cond, msg) => { console.log((cond ? "ok  " : "FAIL") + " " + msg); if (!cond) fail++; };
+for (const f of ["index.html","README.md","README.en.md","LICENSE","CHANGELOG.md","docs/diario.md",".nojekyll"])
+  ok(existsSync(join(root,f)), "existe " + f);
+ok(!existsSync(join(root,"CNAME")), "sem CNAME (domínio não verificado)");
+const html = readFileSync(join(root,"index.html"),"utf8");
+ok(html.includes("<title>carrodogolpe.com"), "título carrodogolpe.com");
+ok(html.includes("GNU AGPL-3.0") || html.includes("AGPL-3.0"), "AGPL citada");
+ok(readFileSync(join(root,"LICENSE"),"utf8").includes("GNU AFFERO GENERAL PUBLIC LICENSE"), "LICENSE AGPL integral");
+const urls = [...html.matchAll(/u:"(https:\/\/[^"]+)"/g)].map(m=>m[1]);
+ok(urls.length >= 7, "curadoria com >=7 notícias ("+urls.length+")");
+ok(urls.every(u=>u.startsWith("https://")), "todas as URLs https");
+for (const host of ["agenciasp.sp.gov.br","apostas.tecmundo.com.br","viva.com.br","gov.br/anatel","tecnoblog.net"])
+  ok(urls.some(u=>u.includes(host)), "fonte presente: "+host);
+ok((html.match(/d:"20\d\d-\d\d/g)||[]).length === urls.length, "toda notícia tem data");
+ok(html.includes('id="musicOn" checked'), "música ligada por padrão com ON/OFF (como Tradutor)");
+for (const tema of ["Carro do golpe","IMSI catcher","Defcon","Terrorismo","Cibersegurança","Golpes SMS/banco digital","Rauls / Tropa do Raul","São Paulo golpes/central móvel","SP crime eletrônico/cibernético"]) ok(html.includes(tema), "tema RSS: "+tema);
+ok(html.includes("dedupe") && html.includes("15*60*1000"), "dedupe + auto-refresh 15min");
+ok(html.includes("OLAK5uy_"), "CDs da banda (playlists Carnaval 2027)");
+ok(html.includes("sem fingir") || html.includes("Sem fingir"), "aviso honesto de falha da busca ao vivo");
+ok(html.includes("news.google.com/rss/search"), "busca ao vivo Google News RSS");
+ok(!/openbts|osmocom|hackrf|limesdr/i.test(html), "sem instrução de montar ERB falsa");
+for (const f of ["robots.txt","sitemap.xml"]) ok(existsSync(join(root,f)), "SEO existe "+f);
+for (const x of ["canonical","og:title","twitter:card","application/ld+json","cibersegurança"]) ok(html.includes(x), "SEO: "+x);
+for (const x of ["7.000 línguas","linguas.js","ISO 639-3","tradutor embutido","Voltar ao português"]) ok(html.includes(x), "tradução: "+x);
+ok(existsSync(join(root,"linguas.js")), "catálogo linguas.js existe");
+const ling=readFileSync(join(root,"linguas.js"),"utf8");
+ok(ling.includes("pt-BR|português") && ling.indexOf("gn|guarani")<ling.indexOf("en|inglês"), "37 do projeto pt>gn>en primeiro");
+ok((ling.match(/\|/g)||[]).length>=700, "catálogo 386 línguas");
+for (const x of ["Histórico — linha do tempo",'id="timeline"',"Comentários na internet","reddit.com/search","youtube.com/results","sem raspar comentário privado","UOL Splash"]) ok(html.includes(x), "histórico/comentários: "+x);
+console.log(fail ? "\n"+fail+" falha(s)" : "\nci-local verde");
+process.exit(fail ? 1 : 0);

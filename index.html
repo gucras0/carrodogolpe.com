@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>carrodogolpe.com — cibersegurança, carro do golpe, IMSI catcher e Defcon</title>
+<meta name="description" content="Cibersegurança em português: notícias do carro do golpe, IMSI catcher, Defcon, antena falsa e golpes de SMS/banco digital. Como funciona, como se proteger e o que fazer se recebeu o SMS.">
+<meta name="keywords" content="cibersegurança, carro do golpe, IMSI catcher, Defcon, ERB fake, antena falsa, golpe SMS, banco digital, stingray, segurança digital">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gucras0.github.io/carrodogolpe.com/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="carrodogolpe.com — cibersegurança, carro do golpe e IMSI catcher">
+<meta property="og:description" content="Notícias de cibersegurança: carro do golpe, IMSI catcher, Defcon, golpes de SMS e banco digital. Como funciona e como se proteger.">
+<meta property="og:url" content="https://gucras0.github.io/carrodogolpe.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="carrodogolpe.com — cibersegurança e carro do golpe">
+<meta name="twitter:description" content="Agregador RSS de cibersegurança: IMSI catcher, Defcon, golpe SMS. Processado no seu aparelho, leve, código aberto AGPL.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"carrodogolpe.com","url":"https://gucras0.github.io/carrodogolpe.com/","inLanguage":"pt-BR","description":"Agregador aberto de notícias de cibersegurança sobre carro do golpe, IMSI catcher e Defcon.","publisher":{"@type":"Organization","name":"Rubik's Cube Human Rights"}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; script-src 'self' 'unsafe-inline' https://www.youtube.com; object-src 'none'; base-uri 'self'">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#9da7b3;--ac:#f4c542;--gr:#7ee787;--rd:#f85149}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(28px,7vw,44px);margin:8px 0 4px}h1 .ac{color:var(--ac)}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.alert{border-color:var(--rd)}.alert b{color:var(--rd)}
+h2{font-size:21px;margin:26px 0 8px}
+a{color:var(--gr)}
+.news{list-style:none;padding:0;margin:0}
+.news li{border-top:1px solid var(--line);padding:12px 2px}
+.news li:first-child{border-top:none}
+.news a{font-weight:650;text-decoration:none;font-size:16px}
+.news a:hover{text-decoration:underline}
+.meta{color:var(--mut);font-size:13px;margin-top:2px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12px;color:var(--ac);margin-right:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filters input,.filters select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;min-height:44px}
+.filters input{flex:1;min-width:180px}
+button{background:var(--ac);color:#111;border:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+#liveStatus{color:var(--mut);font-size:14px}
+ol,ul{padding-left:22px}li{margin:6px 0}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:34px;padding-top:16px}
+label.music{display:flex;gap:10px;align-items:center;min-height:44px}
+iframe{width:100%;height:152px;border:0;border-radius:12px;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px}.chip.on{background:var(--ac);color:#111;font-weight:700}
+#musicBox{position:fixed;right:10px;bottom:10px;width:200px;height:200px;z-index:5;border-radius:12px;overflow:hidden;opacity:.92;box-shadow:0 4px 24px rgba(0,0,0,.6)}#musicBox iframe{width:200px;height:200px;margin:0}
+main{padding-bottom:230px}
+</style>
+</head>
+<body>
+<main aria-label="Notícias de cibersegurança e carro do golpe">
+<p class="tag">agregador de notícias · utilidade pública</p>
+<h1>carro<span class="ac">do</span>golpe.com</h1>
+<p class="sub">Todas as notícias sobre o <b>carro do golpe</b>: o veículo com antena falsa de celular (ERB fake) que dispara SMS fraudulentos fingindo ser banco. Curadoria com fonte e data, mais busca ao vivo quando a rede deixa.</p>
+
+<div class="card alert"><b>Recebeu SMS de banco com link ou telefone de “central”?</b> Não clique, não ligue para o número da mensagem. Abra o app do seu banco ou ligue para o número atrás do cartão. Banco não pede senha nem código por SMS.</div>
+
+<details class="card" id="tradBox"><summary><b>🌍 Traduzir esta página — 7.000 línguas, no seu aparelho</b></summary>
+<p>Como no Tradutor: 37 línguas do projeto primeiro (português, guarani, inglês…), catálogo buscável com 386, e <b>qualquer uma das ~7.000 línguas do ISO 639-3 pelo nome ou código livre</b> (ex.: <code>nav</code>, <code>yor</code>, navajo). Nada vem pré-traduzido e não há servidor nosso: a tradução roda aqui, no seu computador/celular.</p>
+<div class="filters"><input id="langQ" list="langList" placeholder="Buscar língua ou código ISO…" aria-label="Buscar língua"><datalist id="langList"></datalist>
+<input id="langKey" type="password" placeholder="Chave da sua IA (opcional)" aria-label="Chave da sua IA, opcional" autocomplete="off"></div>
+<button id="langBtn" type="button">Traduzir página</button> <button id="langBack" type="button" class="ghost">Voltar ao português</button>
+<p class="meta" id="langStatus">Sem chave: tenta o tradutor embutido do navegador, se ele tiver. Com sua chave Gemini/OpenAI: ela vai só do seu aparelho direto ao provedor, não é guardada nem passa por servidor nosso. Qualidade varia por língua; sem revisão de falante é experimental.</p></details>
+<h2>Notícias (curadoria verificada)</h2>
+<div class="filters">
+<input id="q" type="search" placeholder="Buscar nas notícias…" aria-label="Buscar nas notícias">
+<select id="src" aria-label="Filtrar por fonte"><option value="">Todas as fontes</option></select>
+<select id="yr" aria-label="Filtrar por ano"><option value="">Todos os anos</option></select>
+</div>
+<ul class="news" id="curated"></ul>
+<p class="meta" id="count"></p>
+
+<h2>Notícias ao vivo por tema</h2>
+<p>Temas acompanhados automaticamente por RSS: carro do golpe, IMSI catcher, Defcon, terrorismo ligado a antena falsa, cibersegurança, golpes SMS/banco, Rauls/Tropa do Raul, São Paulo golpes/central móvel e SP crime eletrônico/cibernético — só notícia e defesa, nada de instrução, sem glorificar golpista.</p>
+<div class="chips" id="chips"></div>
+<p id="liveStatus">Buscando…</p>
+<button id="liveBtn">Atualizar agora</button>
+<a id="gnLink" href="https://news.google.com/search?q=%22carro%20do%20golpe%22%20SMS&hl=pt-BR&gl=BR&ceid=BR:pt-419" target="_blank" rel="noopener"><button class="ghost" type="button">Google News</button></a>
+<a href="https://www.bing.com/news/search?q=%22carro+do+golpe%22+SMS" target="_blank" rel="noopener"><button class="ghost" type="button">Bing Notícias</button></a>
+<ul class="news" id="live"></ul>
+
+<h2>Histórico — linha do tempo</h2>
+<p>Todas as notícias verificadas da curadoria, da mais antiga à mais nova: carro do golpe, ERB fake em São Paulo e a cultura dos Rauls. Histórico completo é meta — o RSS acima traz o que sair de novo.</p>
+<div class="card"><ol id="timeline"></ol></div>
+
+<h2>Comentários na internet</h2>
+<div class="card">
+<p>O que a internet está comentando — só links para discussões públicas, sem raspar comentário privado, sem spam e sem fingir que comentário é notícia. Confira na fonte e não clique em golpe disfarçado de ajuda.</p>
+<ul>
+<li><a href="https://www.reddit.com/search/?q=carro%20do%20golpe%20SMS" target="_blank" rel="noopener">Reddit: carro do golpe SMS</a> · <a href="https://www.reddit.com/search/?q=Rauls%20Netflix%20golpe" target="_blank" rel="noopener">Reddit: Rauls Netflix</a></li>
+<li><a href="https://www.youtube.com/results?search_query=carro+do+golpe+SMS+ERB+fake" target="_blank" rel="noopener">YouTube: carro do golpe / ERB fake</a> · <a href="https://www.youtube.com/results?search_query=Rauls+Netflix+Tropa+dos+7" target="_blank" rel="noopener">YouTube: Rauls / Tropa dos 7</a></li>
+<li><a href="https://news.google.com/search?q=%22carro%20do%20golpe%22%20OR%20%22ERB%20fake%22%20S%C3%A3o%20Paulo&hl=pt-BR&gl=BR&ceid=BR:pt-419" target="_blank" rel="noopener">Google News: comentários e repercussão em SP</a></li>
+</ul>
+<p class="meta">Comentário de internet pode ser boato. Para fato, vale a curadoria com fonte e data acima.</p>
+</div>
+
+<h2>Como funciona</h2>
+<div class="card">
+<ol>
+<li>Os golpistas montam uma <b>antena falsa (ERB fake)</b> num carro ou apartamento: transmissor + antena + notebook/celular de controle.</li>
+<li>A antena falsa interfere no sinal verdadeiro e força os celulares próximos a cair para a rede <b>2G</b>, antiga e sem autenticação da torre — o celular aceita a antena falsa como se fosse da operadora.</li>
+<li>Conectado, o celular recebe <b>SMS fingindo ser banco</b>: compra falsa no cartão, pontos vencendo, prêmio. Num caso em SP eram cerca de <b>40 mil mensagens por hora</b>, num raio de até 2 km.</li>
+<li>O SMS traz link falso ou telefone de “central” falsa. Quem clica ou liga entrega dados e senha — e o dinheiro some.</li>
+</ol>
+<p class="meta">Resumo educacional a partir das fontes acima (Agência SP, Anatel, TecMundo, Tecnoblog). Este site não ensina a montar antena falsa: isso é crime.</p>
+</div>
+
+<h2>Por que isso é terrorismo — e por que nós não fazemos isso</h2>
+<div class="card">
+<p>O carro do golpe não ataca uma pessoa: ele <b>sequestra o celular de todo mundo num raio de até 2 km</b>, finge ser a operadora e o banco, e dispara dezenas de milhares de mensagens falsas por hora. É ataque indiscriminado contra a população, com pânico, prejuízo em massa e risco de atrapalhar comunicação de emergência. Por isso tratamos aqui como terrorismo contra civis — a classificação jurídica final é das autoridades e da Justiça, e os crimes citados nas operações são associação criminosa, invasão de dispositivo informático e estelionato eletrônico.</p>
+<p><b>Eu, você, desenvolvedores web, a comunidade do software livre e ativistas de direitos humanos não podemos fazer isso.</b> Quem monta antena falsa vira o criminoso da notícia: intercepta comunicação alheia, frauda inocentes e destrói a confiança que o software livre e os direitos humanos levam anos para construir. Nosso lado é o outro: <b>detectar, proteger, noticiar, educar e denunciar</b> — agregador de notícias, explicação de defesa e código aberto para o bem. Pesquisa defensiva sim; operar IMSI catcher contra pessoas, nunca.</p>
+</div>
+
+<h2>Como se proteger</h2>
+<div class="card"><ul>
+<li><b>Desligue o 2G</b> se o aparelho permite: Android recente tem “Permitir serviço 2G” em Configurações → Rede móvel (Samsung One UI, Motorola e outros). Fecha o caminho principal da antena falsa. Em área rural pode reduzir cobertura.</li>
+<li><b>Nunca clique em link de SMS</b> de banco, operadora ou pontos. Confira sempre no app oficial.</li>
+<li><b>Nunca ligue</b> para o telefone que veio no SMS. Use o número atrás do cartão.</li>
+<li>Sinal caiu do nada e chegou SMS de banco? <b>Desconfie em dobro.</b></li>
+<li>Mantenha o celular atualizado.</li>
+</ul></div>
+
+<h2>Recebi o SMS. E agora?</h2>
+<div class="card"><ol>
+<li>Não clique, não ligue, não passe código nenhum.</li>
+<li>Confira a conta no app oficial do banco.</li>
+<li>Se clicou ou passou dados: ligue já para o banco pelo número do cartão, peça bloqueio e troque senhas de outro aparelho.</li>
+<li>Faça boletim de ocorrência (delegacia eletrônica do seu estado) e guarde print do SMS com data e hora.</li>
+<li>Avise a Anatel e sua operadora sobre sinal estranho + SMS suspeito na região: é assim que as antenas falsas são encontradas.</li>
+</ol></div>
+
+<h2>Música</h2>
+<div class="card">
+<label class="music"><input type="checkbox" id="musicOn" checked> Música de fundo: um CD da Rubik's Cube Human Rights por vez (Carnaval 2027), player visível no canto, texto legível por cima</label>
+<p class="meta">Começa muda (regra do navegador); o primeiro toque na página liga o som. <a href="https://open.spotify.com/playlist/4FcsvqnYYddP4p4T5T4K4C" target="_blank" rel="noopener">Playlist no Spotify</a> · <a href="https://www.patreon.com/c/rubikscubehumanrights" target="_blank" rel="noopener">Patreon</a></p>
+</div>
+<div id="musicBox" role="complementary" aria-label="Música de fundo Rubik's Cube Human Rights" title="Rubik's Cube Human Rights — música de fundo"></div>
+
+<footer>
+<p>carrodogolpe.com — projeto aberto sob <a href="LICENSE">GNU AGPL-3.0</a>. Código-fonte: <a href="https://github.com/gucras0/carrodogolpe.com" target="_blank" rel="noopener">github.com/gucras0/carrodogolpe.com</a>. Sem garantia. As notícias são dos veículos citados; este site só agrega links.</p>
+<p>Créditos: Gustavo (guca0) · Rubik's Cube Human Rights. Obrigado às IAs que ajudaram a revisar: Muse (Meta), Gemini (Google), Claude (Anthropic), ChatGPT (OpenAI), Qwen (Alibaba).</p>
+</footer>
+</main>
+<script>
+"use strict";
+var NEWS=[
+{t:"Anatel desarticula ERB fake em São Paulo",s:"Anatel (gov.br)",d:"2026-06-01",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-erb-fake-em-sao-paulo",r:"Terceira apreensão de 2026 em SP, em Moema: nove no estado e duas no Rio em dois anos."},
+{t:"Multa de até R$ 60 mil: Anatel aperta o cerco contra quem opera redes de celular piratas",s:"Tecnoblog",d:"2026-03-31",u:"https://tecnoblog.net/especiais/multa-de-ate-r-60-mil-anatel-aperta-o-cerco-contra-quem-opera-redes-de-celular-piratas/",r:"Oito ocorrências em 2025 (SP e Rio), multas e como desativar o 2G."},
+{t:"Polícia desativa central móvel do ‘golpe do sms’ e prende motorista na zona leste de SP",s:"Agência SP / SSP-SP",d:"2025-09-10",u:"https://www.agenciasp.sp.gov.br/seguranca-publica/central-movel-do-golpe-do-sms/",r:"O carro do golpe de Itaquera: duas antenas, ~40 mil SMS/hora, raio de 2 km, Muralha Paulista."},
+{t:"Polícia desativa “carro do SMS” que envia mensagens falsas; como funciona o golpe?",s:"TecMundo",d:"2025-09",u:"https://apostas.tecmundo.com.br/seguranca/406975-policia-desativa-carro-do-sms-que-envia-mensagens-falsas-como-funciona-o-golpe.htm",r:"Explica o carro do golpe passo a passo a partir da operação do 42º DP."},
+{t:"Polícia desativa “carro do golpe de SMS” que funcionava para fraudes",s:"Viva",d:"2025-09-12",u:"https://viva.com.br/noticias/policia-desativa-carro-do-golpe-de-sms-que-funcionava-para-fraudes.html",r:"Motorista preso na zona leste; falsa central pegava dados bancários das vítimas."},
+{t:"Anatel desativa quinta “ERB Fake” em São Paulo/SP",s:"Anatel (gov.br)",d:"2025-07-15",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desativa-quinta-erb-fake-em-sao-paulo-sp",r:"Antena no 13º andar perto de Congonhas; quinta desativação do ano na capital."},
+{t:"Anatel desativa mais uma antena falsa usada para golpes via SMS",s:"Tecnoblog",d:"2025-07-15",u:"https://tecnoblog.net/noticias/anatel-desativa-mais-uma-antena-falsa-usada-para-golpes-via-sms/",r:"Caso Congonhas e o histórico: em jul/2024 um Jeep Renegade com ERB clandestina foi preso."}
+{t:"'Rauls': série da Netflix expõe a cultura do golpe digital no Brasil",s:"UOL Splash",d:"2026-12-09",u:"https://www.uol.com.br/splash/noticias/2026/12/09/rauls-serie-da-netflix-expoe-a-cultura-do-golpe-digital-no-brasil.htm",r:"Estreia de RAULS (8 episódios): Tropa dos 7, periferia de SP, golpes digitais — cultura, sem glorificar; contexto educacional."},
+{t:"Anatel desarticula mais uma estação clandestina de ERB Fake em São Paulo",s:"Anatel (gov.br)",d:"2026-02-24",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-mais-uma-estacao-clandestina-de-erb-fake-em-sao-paulo",r:"Vila Mariana/Rua Vergueiro, prisão em flagrante; primeira apreensão de 2026 em SP, após sete em 2025."},
+{t:"Anatel apreende, em São Paulo, equipamento clandestino de envio de SMS (ERB Fake)",s:"Anatel (gov.br)",d:"2025-05-23",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-apreende-em-sao-paulo-equipamento-clandestino-de-envio-de-sms-erb-fake-utilizado-para-aplicar-golpes",r:"Edifício perto da estação Paraíso do Metrô; terceira apreensão na Grande SP em 2025."},
+];
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtDate(d){var p=d.split("-");if(p.length===3)return p[2]+"/"+p[1]+"/"+p[0];return p[1]+"/"+p[0]}
+function render(){
+ var q=$("q").value.toLowerCase(),src=$("src").value,yr=$("yr").value,n=0,html="";
+ NEWS.forEach(function(x){
+  if(src&&x.s!==src)return; if(yr&&x.d.slice(0,4)!==yr)return;
+  if(q&&(x.t+" "+x.s+" "+x.r).toLowerCase().indexOf(q)<0)return;
+  n++;html+='<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a><div class="meta"><span class="tag">'+esc(x.s)+'</span>'+fmtDate(x.d)+' — '+esc(x.r)+'</div></li>';
+ });
+ $("curated").innerHTML=html||'<li>Nenhuma notícia com esse filtro.</li>';
+ $("count").textContent=n+" de "+NEWS.length+" notícias na curadoria.";
+}
+(function(){
+ var sources={},years={};
+ NEWS.forEach(function(x){sources[x.s]=1;years[x.d.slice(0,4)]=1});
+ Object.keys(sources).sort().forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;$("src").appendChild(o)});
+ Object.keys(years).sort().reverse().forEach(function(y){var o=document.createElement("option");o.value=y;o.textContent=y;$("yr").appendChild(o)});
+ ["q","src","yr"].forEach(function(id){$(id).addEventListener("input",render)});
+ render();
+ $("timeline").innerHTML=NEWS.slice().sort(function(a,b){return a.d<b.d?-1:1}).map(function(x){return '<li><b>'+fmtDate(x.d)+'</b> — <a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a> <span class="meta">('+esc(x.s)+')</span></li>'}).join("");
+})();
+/* ===== Template agregador RSS reutilizável =====
+   Para reusar em outro site: troque TOPICS (nome + consulta),
+   mantenha fetchTopic/dedupe/renderLive e o aviso honesto.
+   Música: troque CDS pelas playlists do CD da vez. */
+var TOPICS=[
+ {id:"carro",nome:"Carro do golpe",q:'"carro do golpe" OR "ERB fake" SMS'},
+ {id:"imsi",nome:"IMSI catcher",q:'"IMSI catcher" OR "antena falsa" celular'},
+ {id:"defcon",nome:"Defcon",q:'DEFCON stingray OR "IMSI catcher" conferência'},
+ {id:"terror",nome:"Terrorismo",q:'terrorismo "IMSI catcher" OR terrorismo "antena falsa" OR terrorismo "base station" falsa'},
+ {id:"ciber",nome:"Cibersegurança",q:'cibersegurança golpe celular OR segurança digital Brasil'},
+ {id:"sms",nome:"Golpes SMS/banco digital",q:'golpe SMS banco OR fraude banco digital celular'},
+ {id:"rauls",nome:"Rauls / Tropa do Raul",q:'"Rauls" Netflix OR "Tropa dos 7" OR raul golpe digital São Paulo'},
+ {id:"sp",nome:"São Paulo golpes/central móvel",q:'"São Paulo" "central móvel" golpe OR "São Paulo" "ERB fake" OR "São Paulo" golpe SMS'},
+ {id:"spcrime",nome:"SP crime eletrônico/cibernético",q:'"São Paulo" crime eletrônico OR "São Paulo" crime cibernético OR "São Paulo" estelionato eletrônico OR "São Paulo" fraude eletrônica polícia'}
+];
+var topicAtivo="todos",liveItems=[],lastOk=null;
+function rssUrl(q){return "https://news.google.com/rss/search?q="+encodeURIComponent(q)+"&hl=pt-BR&gl=BR&ceid=BR:pt-419"}
+function fetchTopic(t){
+ var url="https://api.allorigins.win/raw?url="+encodeURIComponent(rssUrl(t.q));
+ return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(txt){
+  var doc=new DOMParser().parseFromString(txt,"text/xml"),out=[];
+  doc.querySelectorAll("item").forEach(function(it){
+   var ti=it.querySelector("title"),l=it.querySelector("link"),p=it.querySelector("pubDate"),s=it.querySelector("source");
+   if(ti&&l)out.push({t:ti.textContent,u:l.textContent,topic:t.id,topicNome:t.nome,s:s?s.textContent:"",d:p?new Date(p.textContent):null});
+  });
+  return out;
+ });
+}
+function dedupe(items){
+ var seen={},out=[];
+ items.forEach(function(x){
+  var k=x.t.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g," ").trim().slice(0,90);
+  if(seen[k])return;seen[k]=1;out.push(x);
+ });
+ return out.sort(function(a,b){return (b.d||0)-(a.d||0)});
+}
+function renderChips(){
+ var html='<button class="chip'+(topicAtivo==="todos"?" on":"")+'" data-topic="todos">Todos</button>';
+ TOPICS.forEach(function(t){html+='<button class="chip'+(topicAtivo===t.id?" on":"")+'" data-topic="'+t.id+'">'+esc(t.nome)+'</button>'});
+ $("chips").innerHTML=html;
+ $("chips").querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){topicAtivo=c.dataset.topic;renderChips();renderLive();render();})});
+}
+function renderLive(){
+ var items=liveItems.filter(function(x){return topicAtivo==="todos"||x.topic===topicAtivo}).slice(0,30);
+ $("live").innerHTML=items.map(function(x){
+  return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a><div class="meta"><span class="tag">'+esc(x.topicNome)+'</span>'+esc(x.s)+(x.d?" · "+x.d.toLocaleDateString("pt-BR"):"")+'</div></li>';
+ }).join("")||'<li>Nada ao vivo neste tema agora — veja a curadoria acima.</li>';
+}
+function refreshLive(){
+ $("liveStatus").textContent="Buscando os temas no Google News…";
+ Promise.allSettled(TOPICS.map(fetchTopic)).then(function(res){
+  var ok=res.filter(function(r){return r.status==="fulfilled"});
+  if(!ok.length){
+   $("liveStatus").textContent="A busca ao vivo falhou neste aparelho/rede (CORS ou sem internet). Sem fingir: use a curadoria acima ou os botões Google News / Bing."+(lastOk?" Última busca boa: "+lastOk.toLocaleTimeString("pt-BR")+".":"");
+   return;
+  }
+  liveItems=dedupe([].concat.apply([],ok.map(function(r){return r.value})));
+  lastOk=new Date();
+  $("liveStatus").textContent="Ao vivo do Google News, atualizado às "+lastOk.toLocaleTimeString("pt-BR")+" ("+liveItems.length+" notícias, "+ok.length+"/"+TOPICS.length+" temas responderam; repete a cada 15 min). Confira sempre na fonte.";
+  renderLive();
+ });
+}
+$("liveBtn").addEventListener("click",refreshLive);
+renderChips();refreshLive();setInterval(refreshLive,15*60*1000);
+/* ===== Música: um CD por vez, como no Tradutor ===== */
+var CDS=[
+ "OLAK5uy_mXbMQyDNyUSP-72ESQAX5FAA2FlO5fBEo",
+ "OLAK5uy_mVBM5zKXIdI09c7vXqo_Rowvt45oLJoSI",
+ "OLAK5uy_k28qjCC4zFdS9VVwLF751aZ5HzD_COLC8"
+];
+var ytPlayer=null,ytReady=false,soundOn=false;
+function loadMusic(){
+ if(ytPlayer||window.__ytLoading)return;window.__ytLoading=true;
+ var cd=CDS[Math.floor(Math.random()*CDS.length)];
+ var holder=document.createElement("div");holder.id="yt-player";$("musicBox").appendChild(holder);
+ window.onYouTubeIframeAPIReady=function(){
+  ytPlayer=new YT.Player("yt-player",{host:"https://www.youtube-nocookie.com",width:200,height:200,
+   playerVars:{listType:"playlist",list:cd,autoplay:1,mute:1,playsinline:1,rel:0,controls:0,disablekb:1},
+   events:{onReady:function(e){ytReady=true;e.target.setShuffle(true);e.target.setLoop(true);e.target.mute();e.target.playVideo();},
+    onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING&&soundOn){ytPlayer.unMute();ytPlayer.setVolume(100);}
+     var d=ytPlayer.getDuration?ytPlayer.getDuration():0;
+     if(e.data===YT.PlayerState.PLAYING&&d>0&&d<120)ytPlayer.nextVideo();}}});
+ };
+ var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);
+}
+function firstTouch(){soundOn=true;if(ytReady&&ytPlayer){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.playVideo();}}
+["pointerdown","keydown","click"].forEach(function(ev){window.addEventListener(ev,firstTouch,{capture:true,passive:true})});
+$("musicOn").addEventListener("change",function(e){
+ $("musicBox").style.display=e.target.checked?"":"none";
+ if(e.target.checked){loadMusic();if(ytReady)ytPlayer.playVideo();}
+ else if(ytReady)ytPlayer.pauseVideo();
+});
+loadMusic();
+/* ===== Traduzir no aparelho: 37 + 386 + ~7.000 ISO 639-3 livre ===== */
+var origTexts=null,langLoaded=false;
+function loadLinguas(){if(langLoaded)return;langLoaded=true;var s=document.createElement("script");s.src="linguas.js";s.onload=function(){
+ $("langList").innerHTML=(window.LINGUAS||[]).map(function(r){var a=r.split("|");return '<option value="'+esc(a[1])+' ('+esc(a[0])+')">'+esc(a[2])+'</option>'}).join("");
+ $("langStatus").textContent="Catálogo carregado: "+(window.LINGUAS||[]).length+" línguas (37 do projeto primeiro). Fora da lista? Escreva nome ou código ISO 639-3 livre.";
+};document.head.appendChild(s);}
+$("tradBox").addEventListener("toggle",function(){if(this.open)loadLinguas()});
+function pageTexts(){
+ var nodes=[],walker=document.createTreeWalker(document.querySelector("main"),NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+  var p=n.parentElement;if(!p||p.closest("#tradBox,script,style,#musicBox"))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT}});
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ if(!origTexts)origTexts=nodes.map(function(n){return n.nodeValue});
+ return nodes;
+}
+function applyTexts(nodes,texts,code){
+ nodes.forEach(function(n,i){if(texts[i])n.nodeValue=texts[i]});
+ document.documentElement.lang=code||"pt-BR";
+ document.documentElement.dir=/^(he|ar|fa|ur|yi|dv|ps|sd|ug|ckb)/.test(code||"")?"rtl":"ltr";
+}
+$("langBack").addEventListener("click",function(){if(origTexts)applyTexts(pageTexts(),origTexts,"pt-BR");$("langStatus").textContent="Português original restaurado."});
+async function viaBrowser(texts,code){
+ var T=window.Translator||(window.translation&&window.translation.createTranslator);
+ if(!T)throw new Error("sem tradutor embutido");
+ var tr=await (T.create?T.create({sourceLanguage:"pt",targetLanguage:code}):T({sourceLanguage:"pt",targetLanguage:code}));
+ var out=[];for(var i=0;i<texts.length;i++)out.push(await tr.translate(texts[i]));
+ return out;
+}
+async function viaKey(texts,lang,key){
+ var prompt="Traduza cada item do JSON para "+lang+". Responda só JSON array de strings, mesma ordem e tamanho, sem inventar fato, mantendo nomes/links. Itens:\n"+JSON.stringify(texts);
+ var url,body,headers={"Content-Type":"application/json"};
+ if(/^(AIza|AQ\.)/.test(key)){url="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key="+encodeURIComponent(key);
+  body={contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}};}
+ else{url="https://api.openai.com/v1/chat/completions";headers.Authorization="Bearer "+key;
+  body={model:"gpt-4o-mini",messages:[{role:"user",content:prompt}],response_format:{type:"json_object"}};}
+ var r=await fetch(url,{method:"POST",headers:headers,body:JSON.stringify(body)});
+ if(!r.ok)throw new Error("provedor respondeu "+r.status);
+ var j=await r.json();
+ var txt=j.candidates?j.candidates[0].content.parts.map(function(x){return x.text}).join(""):j.choices[0].message.content;
+ var arr=JSON.parse(txt);if(!Array.isArray(arr))arr=arr.items||arr.traducoes||Object.values(arr)[0];
+ if(!Array.isArray(arr)||arr.length!==texts.length)throw new Error("resposta fora do formato");
+ return arr;
+}
+$("langBtn").addEventListener("click",async function(){
+ var raw=$("langQ").value.trim();if(!raw){$("langStatus").textContent="Escolha ou escreva uma língua primeiro.";return}
+ var m=raw.match(/\(([a-zA-Z-]{2,8})\)\s*$/),code=m?m[1]:(/^[a-z]{3}$/i.test(raw)?raw.toLowerCase():"und"),lang=raw;
+ var nodes=pageTexts(),texts=origTexts.slice(),key=$("langKey").value.trim();
+ var cacheKey="cdg-trad-"+code+"-"+texts.length+"-"+texts.join("").length;
+ try{var cached=localStorage.getItem(cacheKey);if(cached){applyTexts(nodes,JSON.parse(cached),code);$("langStatus").textContent="Tradução guardada neste aparelho aplicada ("+lang+").";return}}catch(e){}
+ $("langStatus").textContent="Traduzindo no seu aparelho para "+lang+"…";
+ try{
+  var out=key?await viaKey(texts,lang,key):await viaBrowser(texts,code);
+  applyTexts(nodes,out,code);
+  try{localStorage.setItem(cacheKey,JSON.stringify(out))}catch(e){}
+  $("langStatus").textContent="Traduzido para "+lang+" ("+(key?"sua chave, direto ao provedor":"tradutor embutido do navegador")+"). Experimental sem revisão de falante.";
+ }catch(e){
+  $("langStatus").textContent="Não traduziu: "+e.message+". Sem chave e sem tradutor embutido neste navegador, cole sua chave Gemini/OpenAI (fica só nesta aba) e tente de novo. Nada foi fingido.";
+ }
+});
+</script>
+</body>
+</html>

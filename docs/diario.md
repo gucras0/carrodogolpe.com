@@ -1,0 +1,49 @@
+# Diário de desenvolvimento — carrodogolpe.com
+
+## 09/12/2026 — v1.0.0, nascimento do site
+
+**Problema.** Gustavo pediu: "faz um site no GitHub escrito carro do golpe ponto com com agregador de notícias e todas as notícias sobre o carro do golpe e coloca no GitHub".
+
+**Decisão.** Site estático de uma página no GitHub Pages (modalidade jovem: AGPL-3.0, sem servidor, Android primeiro, KISS), repositório `gucras0/carrodogolpe.com`. Título carrodogolpe.com, **sem registrar domínio e sem CNAME** — propriedade do domínio não verificada; endereço real é `gucras0.github.io/carrodogolpe.com/`. Alternativa descartada: registrar/comprar domínio (custo e titularidade não autorizados).
+
+**Conteúdo.** Curadoria só com URL conferida ao vivo na data: Agência SP/SSP-SP (10/09/2025, carro de Itaquera, ~40 mil SMS/hora), TecMundo (set/2025, sem data exata na página conferida — registrado como mês/ano, sem inventar dia), Viva (12/09/2025), Anatel (15/07/2025 e 01/06/2026), Tecnoblog (15/07/2025 e 31/03/2026). Busca por g1/Folha/UOL/Agência Brasil não retornou URL direta conferível nesta rodada — ficaram fora em vez de inventar link; entram quando houver URL verificada. Explicador defensivo: como funciona (ERB fake + queda para 2G sem autenticação), proteção (desligar 2G), conduta ao receber SMS. Nada de instrução para montar antena falsa.
+
+**Implementação.** `index.html` único (CSS/JS embutidos, CSP restritiva, sem fonte externa), filtro busca/fonte/ano sobre a curadoria, busca ao vivo via RSS do Google News com proxy CORS público (allorigins) e estado honesto de falha + botões Google News/Bing. Música da Rubik's Cube Human Rights opcional, desligada por padrão, embed do Spotify só carrega ao ligar (padrão dos outros sites, sem quebrar a página). README pt/en, LICENSE AGPL-3.0 integral, CHANGELOG, teste local.
+
+**Testes.** `node tests/ci-local.mjs`: presença dos arquivos, título, URLs da curadoria com https e fonte/data, ausência de CNAME, música desligada por padrão, aviso honesto de falha da busca ao vivo.
+
+**Limites.** Busca ao vivo depende de proxy CORS de terceiro e da rede do aparelho — pode falhar, e a página diz isso. Curadoria é manual e datada; "todas as notícias" é meta, não fato: a busca ao vivo cobre o resto. Reteste no Android do Gustavo pendente.
+
+**Próximo.** Conferir no Android; adicionar notícias g1/UOL/Folha quando houver URL verificada; ticket de sugestão de notícia via Issues.
+
+## 09/12/2026 19:09 — música dos CDs + agregador multi-tema
+
+**Pedido.** Música de fundo = CDs dele como no Tradutor (um CD por vez, player visível, ON/OFF, texto legível); agregador sempre atualizando: carro do golpe, IMSI catcher, Defcon, terrorismo ligado a IMSI catcher/antena falsa (defensivo); esquema RSS reutilizável como template para outros sites com a música dele.
+
+**Implementação.** Reaproveitado o padrão de `assets/musica.js` do Tradutor: playlists Carnaval 2027 (3 CDs, um sorteado por visita), YouTube nocookie, player visível 200×200 no canto, autoplay mudo, primeiro toque desmuta, shuffle/loop, faixa <2min pulada, ON/OFF. Agregador: `TOPICS` com 4 consultas Google News RSS, fetch paralelo via proxy CORS, dedupe por título normalizado, chips por tema, botão Atualizar, auto-refresh 15 min, carimbo "atualizado às HH:MM", falha honesta com curadoria de reserva. Template documentado no README pt/en.
+
+**Limites.** Proxy CORS de terceiro pode falhar; temas Defcon/terrorismo dependem do que o Google News indexar — sem notícia, a página diz que não há, não inventa.
+
+## 09/12/2026 19:11 — cibersegurança + SEO + leveza
+
+**Pedido.** Mais notícias de cibersegurança, aparecer no Google (cibersegurança/Defcon), tudo GitHub, processado no aparelho, leve ~3 KB.
+
+**Implementação.** 2 temas RSS novos (cibersegurança; golpes SMS/banco digital); SEO completo pt-BR; robots/sitemap; JSON-LD WebSite honesto (sem fingir veículo de imprensa). **Medido:** index.html 20.162 bytes, ~8.248 gzip — acima dos 3 KB sonhados porque curadoria verificada, explicador e música estão embutidos; shell de 3 KB exigiria carregar conteúdo depois e prejudicaria SEO/leitura sem JS. Decisão: manter honesto e leve o bastante, sem servidor.
+
+**Limites.** Aparecer no Google depende de publicar, indexação e tempo — SEO prepara, não garante posição. Repo ainda não criado pelo Gustavo.
+
+## 09/12/2026 19:16 — 7.000 línguas no aparelho
+
+**Pedido.** Não símbolo ISO 7000: pegar as sete mil línguas e traduzir o site hospedado/processado no computador da pessoa, como no Tradutor.
+
+**Implementação.** Catálogo reaproveitado do Tradutor (`multilingue.js`): 37 do projeto primeiro (pt, gn, en), 386 buscáveis em `linguas.js` preguiçoso (10.371 bytes, só ao abrir o painel — abertura não pesa), campo livre aceita qualquer nome/código ISO 639-3 (~7.000 línguas; lista inteira embutida pesaria sem uso, mesmo desenho do Tradutor). Tradução dos textos visíveis no aparelho: tradutor embutido do navegador quando existe, ou chave Gemini/OpenAI da pessoa direto ao provedor (chave só na aba, nunca guardada/enviada a servidor nosso — não há servidor). Cache local por língua, restaurar português, `dir=rtl` para he/ar/fa. Corrigido carimbo 4→6 temas RSS.
+
+**Limites honestos.** Não são 7.000 traduções prontas: é alcance por código livre + IA/navegador da pessoa; língua rara pode traduzir mal ou o provedor recusar — página diz experimental, sem revisão de falante. Sem chave e sem tradutor embutido, não traduz e avisa. Notícias ao vivo que chegarem depois não são retraduzidas automaticamente. Reteste Android pendente; repo ainda não criado.
+
+## 09/12/2026 19:17 — histórico, Rauls, São Paulo, comentários
+
+**Pedido.** Agregador com histórico de todas as notícias do carro do golpe, dos Rauls/tropa do Raul e de tudo em São Paulo; região SP, todos os crimes eletrônicos/cibernéticos no RSS automático; seção de comentários da internet.
+
+**Implementação.** Linha do tempo gerada da curadoria verificada; entradas novas só com URL conferida (UOL Splash RAULS estreia 09/12/2026 — série Netflix, Tropa dos 7, periferia SP, contexto educacional sem glorificar; Anatel Vila Mariana 24/02/2026; Anatel Paraíso 23/05/2025). Chips RSS: Rauls/Tropa do Raul, São Paulo golpes/central móvel, SP crime eletrônico/cibernético — 9 temas, dedupe/auto-refresh mantidos. Comentários: links de busca pública Reddit/YouTube/Google News, sem scraping privado nem spam, aviso boato≠notícia. Mantidos 7.000 línguas e música.
+
+**Limites.** Histórico completo é meta (curadoria datada + RSS cobre o novo); comentários são links de busca, não conteúdo raspado; reteste Android e criação do repo pendentes.
