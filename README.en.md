@@ -1,4 +1,4 @@
-# carrodogolpe.com
+# Rubik's Cube Human Rights News — carrodogolpe.com
 
 News aggregator about Brazil's **"carro do golpe"** (scam car): a vehicle fitted with a rogue cell base station (fake ERB) that blasts fraudulent SMS messages impersonating banks.
 

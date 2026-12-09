@@ -8,7 +8,8 @@ for (const f of ["index.html","README.md","README.en.md","LICENSE","CHANGELOG.md
   ok(existsSync(join(root,f)), "existe " + f);
 ok(!existsSync(join(root,"CNAME")), "sem CNAME (domínio não verificado)");
 const html = readFileSync(join(root,"index.html"),"utf8");
-ok(html.includes("<title>carrodogolpe.com"), "título carrodogolpe.com");
+ok(html.includes("<title>Rubik's Cube Human Rights News"), "título Rubik's Cube Human Rights News");
+for (const x of ["Rubik's Cube Human Rights News","carrodogolpe.com","og:site_name","alternateName"]) ok(html.includes(x), "marca: "+x);
 ok(html.includes("GNU AGPL-3.0") || html.includes("AGPL-3.0"), "AGPL citada");
 ok(readFileSync(join(root,"LICENSE"),"utf8").includes("GNU AFFERO GENERAL PUBLIC LICENSE"), "LICENSE AGPL integral");
 const urls = [...html.matchAll(/u:"(https:\/\/[^"]+)"/g)].map(m=>m[1]);
@@ -36,7 +37,7 @@ for (const x of ["hero.svg","thumb-fallback.svg","media:content","media:thumbnai
 ok((html.match(/img:"https/g)||[]).length>=8, "curadoria com thumbs da fonte");
 ok(existsSync(join(root,"contrato-feed.html")), "contrato-feed.html existe");
 const cf = readFileSync(join(root,"contrato-feed.html"),"utf8");
-for (const x of ["Contrato do feed","schema fechado","tools/feed-contract.mjs","feed-caps.json","Validador ao vivo","Critério de pronto","Limites honestos","v1.15.0","Aquisição: build, não runtime","hipótese: sem ACAO","Publicação","pubCount","copySnippet","dlPage"]) ok(cf.includes(x), "contrato-feed: "+x);
+for (const x of ["Contrato do feed","schema fechado","tools/feed-contract.mjs","feed-caps.json","Validador ao vivo","Critério de pronto","Limites honestos","v1.17.0","Aquisição: build, não runtime","hipótese: sem ACAO","Publicação","pubCount","copySnippet","dlPage"]) ok(cf.includes(x), "contrato-feed: "+x);
 ok(!cf.includes("cdn.jsdelivr.net"), "contrato-feed sem fonte CDN (CSP)");
 ok(html.includes('href="contrato-feed.html"'), "rodapé linka contrato-feed");
 ok(existsSync(join(root,"fixtures/feed-caps.json")), "feed-caps.json existe");
@@ -52,8 +53,9 @@ if (existsSync(join(root,".github/workflows/feed.yml"))) { const wf=readFileSync
   ok(wf.includes("cron:") && wf.indexOf("build-feed") < wf.indexOf("git commit"), "cron com gate antes do commit"); }
 ok(existsSync(join(root,"lote-0.html")), "lote-0.html existe");
 const l0 = readFileSync(join(root,"lote-0.html"),"utf8");
-for (const x of ["Lote 0","quatro contratos","cron gate","hedging","AGPL-13","corpus-v2","rodador ao vivo","os 4 testes","critério de pronto","Limites honestos","v1.15.0"]) ok(l0.includes(x), "lote-0: "+x);
+for (const x of ["Lote 0","quatro contratos","cron gate","hedging","AGPL-13","corpus-v2","rodador ao vivo","os 4 testes","critério de pronto","Limites honestos","v1.17.0"]) ok(l0.includes(x), "lote-0: "+x);
 ok(!l0.includes("cdn.jsdelivr.net"), "lote-0 sem fonte CDN (CSP)");
 ok(html.includes('href="lote-0.html"'), "rodapé linka lote-0");
+for (const tema of ["Principais (Google News)","Brasil · ciber","Mundo · ciber","Negócios · ciber","Tecnologia · ciber","Ciência · ciber","Saúde · ciber","Esporte · ciber","Entretenimento · ciber","Ransomware","Vazamento de dados","Phishing","Malware","Golpe do Pix","Golpe WhatsApp","Deepfake / IA","loadedTopics","tiles.slice(0,48)"]) ok(html.includes(tema), "tema Google News/galeria: "+tema);
 console.log(fail ? "\n"+fail+" falha(s)" : "\nci-local verde");
 process.exit(fail ? 1 : 0);

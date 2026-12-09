@@ -1,4 +1,4 @@
-# carrodogolpe.com
+# Rubik's Cube Human Rights News — carrodogolpe.com
 
 Agregador de notícias sobre o **carro do golpe**: veículo com antena falsa de celular (ERB fake) que dispara SMS fraudulentos fingindo ser banco, no Brasil.
 

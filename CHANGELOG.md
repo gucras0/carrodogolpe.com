@@ -1,3 +1,11 @@
+## 1.17.0 — 09/12/2026
+
+- Todos os temas do Google News com foco em cibersegurança: Principais, Brasil, Mundo, Negócios, Tecnologia, Ciência, Saúde, Esporte e Entretenimento pelo ângulo ciber/golpe + subtemas ransomware, vazamento, phishing, malware, vulnerabilidades, privacidade/LGPD, Pix, WhatsApp, deepfake/IA, nuvem, IoT, 5G/telecom, criptomoedas e desinformação (32 chips). Os 9 centrais carregam sozinhos; os demais ao tocar no chip (cache por tema), para não pesar no Android. Galeria/mosaico ampliada para até 48 imagens lazy com crédito.
+
+## 1.16.0 — 09/12/2026
+
+- Marca do site: **Rubik's Cube Human Rights News** (pedido do Gustavo, 20:13) — masthead, título, OG/Twitter, JSON-LD (alternateName carrodogolpe.com), topbar, rodapé e manifest/PWA. Tema e endereço mantidos: editoria carrodogolpe.com, carro do golpe/IMSI/Defcon, mesmo repo/Pages, sem CNAME. Cache SW 1.16.0, selos das páginas internas atualizados.
+
 ## 1.15.0 — 09/12/2026
 
 - Página lote-0.html (Gustavo, 20:10, truncada no chat — reconstruída fiel ao trecho): quatro contratos na ordem (feed committed/gate do cron, hedging opt-in com stub, teleName AGPL-13, corpus-v2), rodadores ao vivo com presets de defeito, testes Node copiáveis/baixáveis (os 4 num arquivo), conferência de stdout colado, critério de pronto por faixa, pacote .md/.json e limites honestos. Adaptada: CSP restritiva, fontes do sistema (sem jsdelivr), link no rodapé/secnav, sitemap e shell offline (cache 1.15.0).
