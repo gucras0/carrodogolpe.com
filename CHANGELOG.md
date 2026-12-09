@@ -1,3 +1,7 @@
+## 1.14.0 — 09/12/2026
+
+- Feed committed com gate (Qwen ordem 1): `feeds.json` na raiz (edição da curadoria verificada), `tools/build-feed.mjs` busca RSS no build/CI e só substitui `feeds.json` se `tools/feed-contract.mjs` passar no candidato (inválido/vazio/teto = exit 1, arquivo intacto, sem commit); workflow `.github/workflows/feed.yml` cron 3h + manual, gate antes do commit. Contrato aceita caminho e reprova edição vazia. Teste `tests/feed-gate.test.mjs`. Limite: cron ainda não executado no GitHub nesta rodada; runtime segue RSS ao vivo + curadoria.
+
 ## 1.13.0 — 09/12/2026
 
 - Escolhas da IA: sistema de seleção de notícias no aparelho (`selecao.js`, sem servidor/sem chave) — relevância por palavras-chave da pauta, recência com decaimento, fonte oficial/curadoria verificada, imagem, dedupe e penalidade de diversidade (fonte/tema repetidos); modos relevância/recentes/máxima diversidade; cada card mostra pontos e por que foi escolhido. Opcional: chave Gemini/OpenAI da pessoa reordena e resume os 12 melhores candidatos (direto aparelho→provedor, chave só na aba, índices validados, motivo em cada card). Recalcula quando o RSS ao vivo chega.
