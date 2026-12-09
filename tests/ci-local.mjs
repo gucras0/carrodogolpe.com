@@ -40,5 +40,6 @@ for (const x of ["Contrato do feed","schema fechado","tools/feed-contract.mjs","
 ok(!cf.includes("cdn.jsdelivr.net"), "contrato-feed sem fonte CDN (CSP)");
 ok(html.includes('href="contrato-feed.html"'), "rodapé linka contrato-feed");
 ok(existsSync(join(root,"fixtures/feed-caps.json")), "feed-caps.json existe");
+for (const x of ["secnav",'class="front"','class="side"',"Em alta","Mais lidas","newsletter","sem cadastro, sem servidor","footgrid",'id="copySite"','id="historico"','id="cd"']) ok(html.includes(x), "NEWSROOM completo: "+x);
 console.log(fail ? "\n"+fail+" falha(s)" : "\nci-local verde");
 process.exit(fail ? 1 : 0);

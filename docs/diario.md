@@ -88,3 +88,11 @@ Problema: Gustavo pediu muitas imagens dos RSS para as pessoas olharem e entende
 **Testes.** JS inline compilado, contrato do feed exit 0, ci-local com checagens da página nova.
 
 **Limites.** Não prova Android/fps/CORS; feed committed em runtime segue próximo passo; reteste no aparelho pendente.
+
+## 09/12/2026 — NEWSROOM completo (1.11.0)
+
+**Pedido.** Gustavo: completar o template com o carrodogolpe.com. Limite registrado: ele não aprovou explicitamente copiar arquivos do repo uiuxlabz/news-portal-html-template após o aviso de segurança — então nada foi copiado; o layout de portal foi completado com código próprio nosso.
+**Problema.** Faltavam peças do portal: hero sem sidebar, notícias em lista de 1 coluna, sem trending, sem newsletter, rodapé simples, sem barra de seções.
+**Implementação.** Barra de seções rolável (Últimas/Temas/Imagens/Histórico/Proteger/O CD/7.000 línguas/Contrato); grade front hero+sidebar ≥920px (sidebar sticky com alerta de SMS, Em alta com hashtags para os temas, Mais lidas numerada da curadoria), empilhado no Android; cards curated/live em 2 colunas ≥760px com a primeira manchete ocupando a largura toda; newsletter honesta sem cadastro e sem servidor (não fingimos assinatura: alerta Google News + copiar link com clipboard e fallback mostrando a URL); rodapé em 4 colunas. IDs e JS existentes preservados (briefs, chips, mosaico, música, tradução). Cache SW 1.11.0.
+**Testes.** ci-local com checagens NEWSROOM, contrato do feed exit 0, JS inline compilado.
+**Limites.** Não é o arquivo do template — é o visual completo reescrito; reteste Android pendente.

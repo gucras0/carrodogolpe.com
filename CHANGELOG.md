@@ -1,3 +1,7 @@
+## 1.11.0 — 09/12/2026
+
+- NEWSROOM completo com código próprio (sem copiar arquivos do repo do template; aprovação explícita do Gustavo para copiar não dada): barra de seções, hero + sidebar (alerta, Em alta/trending, Mais lidas) lado a lado no desktop e empilhado no Android, cards de notícia em grade 2 colunas com manchete principal larga, bloco newsletter honesto sem cadastro/servidor (alerta Google News + copiar link), rodapé em colunas (seções/defesa/código aberto). Mantidos ticker, masthead, RSS, mosaico, música, 7.000 línguas, AGPL e contrato do feed.
+
 ## 1.10.0 — 09/12/2026
 
 - Página contrato-feed.html (Gustavo, 19:54): validador ao vivo do contrato do feed — tetos ajustáveis, presets de defeito, primeiro paint, conferência de stdout do Node, critério de pronto, arquitetura e limites. Adaptada: CSP restritiva própria, fontes do sistema (sem CDN), teste real carregado de tools/feed-contract.mjs (mesma origem), link no rodapé, sitemap e shell offline.
