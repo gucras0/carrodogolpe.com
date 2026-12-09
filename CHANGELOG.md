@@ -1,3 +1,7 @@
+## 1.13.0 — 09/12/2026
+
+- Escolhas da IA: sistema de seleção de notícias no aparelho (`selecao.js`, sem servidor/sem chave) — relevância por palavras-chave da pauta, recência com decaimento, fonte oficial/curadoria verificada, imagem, dedupe e penalidade de diversidade (fonte/tema repetidos); modos relevância/recentes/máxima diversidade; cada card mostra pontos e por que foi escolhido. Opcional: chave Gemini/OpenAI da pessoa reordena e resume os 12 melhores candidatos (direto aparelho→provedor, chave só na aba, índices validados, motivo em cada card). Recalcula quando o RSS ao vivo chega.
+
 ## 1.12.0 — 09/12/2026
 
 - contrato-feed.html atualizado com a versão do Gustavo das 20:00: seção Aquisição (tabela pauta × onde busca × CORS hipótese por fonte × build CI × JSON mesma origem, no lugar de Arquitetura), checklist de Publicação 0/4 com marcadores locais (arquivo na raiz, link no rodapé, worker com cron, Android modo avião), copiar snippet do rodapé, baixar esta página, manchetes/tons por pauta no primeiro paint, estado v2. Adaptada: CSP restritiva e fontes do sistema mantidas (sem CDN jsdelivr), teste real de tools/feed-contract.mjs mesma origem, rodapé LICENSE + código-fonte do carrodogolpe (sem agpl.html inexistente), selo v1.12.0, cache SW 1.12.0.

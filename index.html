@@ -125,7 +125,7 @@ main{max-width:1180px}
 <body>
 <div class="topbar"><span id="today"></span><span>carrodogolpe.com</span><a href="#ultimas">🔎 Buscar</a></div>
 <div class="ticker" aria-label="Últimas"><span>URGENTE · carro do golpe · ERB fake · IMSI catcher · Defcon · cibersegurança · São Paulo · Rauls · não clique em SMS de banco · desligue o 2G ·</span></div>
-<nav class="secnav" aria-label="Seções"><a href="#ultimas">Últimas</a><a href="#temas">Temas ao vivo</a><a href="#mosaico">Imagens</a><a href="#historico">Histórico</a><a href="#proteger">Proteger</a><a href="#cd">O CD</a><a href="#tradBox">7.000 línguas</a><a href="contrato-feed.html">Contrato do feed</a></nav>
+<nav class="secnav" aria-label="Seções"><a href="#escolhas">Escolhas da IA</a><a href="#ultimas">Últimas</a><a href="#temas">Temas ao vivo</a><a href="#mosaico">Imagens</a><a href="#historico">Histórico</a><a href="#proteger">Proteger</a><a href="#cd">O CD</a><a href="#tradBox">7.000 línguas</a><a href="contrato-feed.html">Contrato do feed</a></nav>
 <main aria-label="Notícias de cibersegurança e carro do golpe">
 <div class="front">
 <header class="mast">
@@ -147,6 +147,19 @@ main{max-width:1180px}
 <input id="langKey" type="password" placeholder="Chave da sua IA (opcional)" aria-label="Chave da sua IA, opcional" autocomplete="off"></div>
 <button id="langBtn" type="button">Traduzir página</button> <button id="langBack" type="button" class="ghost">Voltar ao português</button>
 <p class="meta" id="langStatus">Sem chave: tenta o tradutor embutido do navegador, se ele tiver. Com sua chave Gemini/OpenAI: ela vai só do seu aparelho direto ao provedor, não é guardada nem passa por servidor nosso. Qualidade varia por língua; sem revisão de falante é experimental.</p></details>
+<h2 id="escolhas">🤖 Escolhas da IA — selecionadas no seu aparelho</h2>
+<div class="card">
+<p>Um sistema de seleção roda <b>aqui, sem servidor e sem chave</b>: pontua relevância da pauta (carro do golpe, ERB fake, IMSI…), recência, fonte oficial/curadoria e imagem, tira duplicata e penaliza fonte/tema repetidos para diversificar. Cada escolha mostra <b>por que foi escolhida</b> — nada de caixa-preta. Se quiser, a <b>sua</b> IA reordena e resume com sua chave (só nesta aba, direto ao provedor).</p>
+<div class="filters">
+<select id="pickMode" aria-label="Modo de seleção"><option value="relevancia">Relevância + diversidade</option><option value="recentes">Mais recentes</option><option value="diversidade">Máxima diversidade de fontes</option></select>
+<input id="pickKey" type="password" placeholder="Chave da sua IA (opcional)" aria-label="Chave da sua IA para reordenar, opcional" autocomplete="off">
+</div>
+<button id="pickBtn" type="button" class="ghost">Recalcular no aparelho</button>
+<button id="pickAiBtn" type="button">Minha IA reordena e resume</button>
+<p class="meta" id="pickStatus" role="status">Selecionando da curadoria verificada; quando o RSS ao vivo chegar, recalcula com tudo.</p>
+</div>
+<ul class="news" id="picks"></ul>
+
 <h2 id="ultimas">Últimas notícias</h2>
 <div class="filters">
 <input id="q" type="search" placeholder="Buscar nas notícias…" aria-label="Buscar nas notícias">
@@ -249,6 +262,7 @@ main{max-width:1180px}
 </footer>
 <nav class="bottomnav" aria-label="Navegação rápida"><a href="#ultimas">⚡<br>Últimas</a><a href="#temas">◉<br>Temas</a><button class="play" id="playNav" type="button">▶<br>Play</button><a href="#tradBox">🌍<br>Traduzir</a><a href="#proteger">🛡<br>Proteger</a></nav>
 </main>
+<script src="selecao.js"></script>
 <script>
 "use strict";
 var NEWS=[
@@ -335,6 +349,51 @@ function renderChips(){
  $("chips").innerHTML=html;
  $("chips").querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){topicAtivo=c.dataset.topic;renderChips();renderLive();render();})});
 }
+var pickMode="relevancia";
+function pickPool(){
+ var cur=NEWS.map(function(x){return{t:x.t,s:x.s,d:x.d,u:x.u,img:x.img,r:x.r,curated:true,topicNome:""}});
+ return cur.concat(liveItems);
+}
+function pickHtml(p,extra){
+ var x=p.item;
+ return '<li>'+thumbHtml(x)+'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'
+  +(extra&&extra.summary?'<div>'+esc(extra.summary)+'</div>':"")
+  +'<div class="meta"><span class="tag">'+esc(x.s||x.topicNome||"")+'</span>'
+  +(extra?"🤖 sua IA":"pontos "+p.score)+" · por quê: "+esc(extra?extra.why:p.why.join(" · "))+'</div></li>';
+}
+function renderPicks(){
+ if(!window.SelecaoIA)return;
+ var picks=SelecaoIA.rank(pickPool(),{limit:6,mode:pickMode});
+ $("picks").innerHTML=picks.map(function(p){return pickHtml(p)}).join("")||"<li>Nada para selecionar ainda.</li>";
+ $("pickStatus").textContent="Selecionadas no seu aparelho de "+pickPool().length+" notícias ("+(liveItems.length?"curadoria + RSS ao vivo":"só curadoria por enquanto")+"), sem servidor e sem chave. Pontos e motivos em cada card.";
+}
+async function aiRerank(){
+ var key=$("pickKey").value.trim();
+ if(!key){$("pickStatus").textContent="Cole sua chave Gemini/OpenAI para a sua IA reordenar. Sem chave, a seleção do aparelho acima já funciona — nada fingido.";return}
+ var cands=SelecaoIA.rank(pickPool(),{limit:12,mode:pickMode});
+ var list=cands.map(function(p,i){return{i:i,t:p.item.t,s:p.item.s,d:p.item.d instanceof Date?p.item.d.toISOString().slice(0,10):p.item.d}});
+ var prompt="Você é editor de jornalismo defensivo sobre carro do golpe/IMSI catcher. Escolha até 6 destas notícias, diversificando fontes, sem inventar fato. Responda só JSON array [{\"i\":número,\"why\":\"motivo curto\",\"summary\":\"resumo de 1 frase só do título\"}]. Notícias:\n"+JSON.stringify(list);
+ $("pickStatus").textContent="Sua IA está reordenando (direto do seu aparelho ao provedor)…";
+ try{
+  var url,body,headers={"Content-Type":"application/json"};
+  if(/^(AIza|AQ\.)/.test(key)){url="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key="+encodeURIComponent(key);body={contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}};}
+  else{url="https://api.openai.com/v1/chat/completions";headers.Authorization="Bearer "+key;body={model:"gpt-4o-mini",messages:[{role:"user",content:prompt}],response_format:{type:"json_object"}};}
+  var r=await fetch(url,{method:"POST",headers:headers,body:JSON.stringify(body)});
+  if(!r.ok)throw new Error("provedor respondeu "+r.status);
+  var j=await r.json();
+  var txt=j.candidates?j.candidates[0].content.parts.map(function(x){return x.text}).join(""):j.choices[0].message.content;
+  var arr=JSON.parse(txt);if(!Array.isArray(arr))arr=arr.items||arr.escolhas||Object.values(arr)[0];
+  if(!Array.isArray(arr))throw new Error("resposta fora do formato");
+  var seen={},html="";
+  arr.slice(0,6).forEach(function(e){var i=Number(e.i);if(seen[i]||!cands[i])return;seen[i]=1;html+=pickHtml(cands[i],{why:String(e.why||"escolha da sua IA"),summary:String(e.summary||"")});});
+  if(!html)throw new Error("nenhuma escolha válida na resposta");
+  $("picks").innerHTML=html;
+  $("pickStatus").textContent="Reordenado e resumido pela sua IA, com o motivo em cada card. Confira sempre na fonte.";
+ }catch(e){$("pickStatus").textContent="Sua IA não reordenou: "+e.message+". A seleção do aparelho continua valendo.";}
+}
+$("pickMode").addEventListener("change",function(){pickMode=this.value;renderPicks();});
+$("pickBtn").addEventListener("click",renderPicks);
+$("pickAiBtn").addEventListener("click",aiRerank);
 function renderLive(){
  var items=liveItems.filter(function(x){return topicAtivo==="todos"||x.topic===topicAtivo}).slice(0,30);
  $("live").innerHTML=items.map(function(x){
@@ -363,11 +422,11 @@ function refreshLive(){
   liveItems=dedupe([].concat.apply([],ok.map(function(r){return r.value})));
   lastOk=new Date();
   $("liveStatus").textContent="Ao vivo do Google News, atualizado às "+lastOk.toLocaleTimeString("pt-BR")+" ("+liveItems.length+" notícias, "+ok.length+"/"+TOPICS.length+" temas responderam; repete a cada 15 min). Confira sempre na fonte.";
-  renderLive();renderMosaic();
+  renderLive();renderMosaic();renderPicks();
  });
 }
 $("liveBtn").addEventListener("click",refreshLive);
-renderChips();renderMosaic();
+renderChips();renderMosaic();renderPicks();
 var SAVE_DATA=!!(navigator.connection&&navigator.connection.saveData);
 if(SAVE_DATA){$("liveStatus").textContent="Economia de dados ligada: RSS ao vivo só quando tocar em Atualizar agora.";}
 else if("IntersectionObserver" in window){var liveSeen=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!liveSeen){liveSeen=true;refreshLive();setInterval(refreshLive,15*60*1000);}},{rootMargin:"600px"}).observe($("temas"));}

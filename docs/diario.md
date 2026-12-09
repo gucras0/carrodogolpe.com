@@ -108,3 +108,11 @@ Problema: Gustavo pediu muitas imagens dos RSS para as pessoas olharem e entende
 **Testes.** JS inline compilado (node --check), ids sem duplicata, contrato do feed exit 0, ci-local com checagens da aquisição/publicação.
 
 **Limites.** Não prova Android/fps/CORS; worker com cron e reteste em modo avião seguem pendentes no checklist; template exato segue sem copiar arquivos do repo.
+
+## 09/12/2026 — seleção de notícias por IA no aparelho (1.13.0)
+
+**Pedido.** Gustavo: pegar um sistema de IA para ir escolhendo as notícias.
+**Problema/decisão.** Sem servidor e sem chave obrigatória: `selecao.js` pontua no aparelho relevância (palavras-chave da pauta com peso), recência (decaimento exponencial ~45 dias), fonte oficial, curadoria verificada e imagem; dedupe por título normalizado; seleção gulosa com penalidade de diversidade para fonte/tema repetidos. Modos: relevância+diversidade, mais recentes, máxima diversidade. Transparência: cada card mostra pontos e motivos (“carro do golpe” +30 · fonte oficial +10 · diversidade −9). Alternativa descartada: IA generativa obrigatória (exigiria chave/custo e viraria caixa-preta).
+**IA da pessoa (opcional).** Botão “Minha IA reordena e resume”: manda só título/fonte/data dos 12 melhores candidatos para Gemini/OpenAI com a chave da pessoa, direto do aparelho ao provedor, chave só na aba; resposta JSON validada (índices únicos dentro da lista), motivo+resumo de 1 frase por card; falha mantém a seleção do aparelho e avisa, sem fingir.
+**Testes.** Módulo testado em Node (topo relevante, dedupe, limite, recentes), JS inline node --check, contrato do feed exit 0, ci-local com checagens da seleção.
+**Limites.** Pontuação é heurística transparente, não modelo treinado nem verdade editorial; resumo da IA da pessoa pode errar — conferir na fonte. Reteste Android pendente.
