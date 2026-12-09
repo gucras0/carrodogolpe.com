@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrato do feed · carrodogolpe — schema fechado, teto e primeiro paint</title>
+<meta name="description" content="Contrato do feed do agregador: schema fechado, tetos de payload, primeiro paint sem script nem player, validador ao vivo e teste de contrato em Node. Sem servidor, sem proxy, sem token.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--ink:#0a0c12;--ink2:#05070c;--surface:#11151f;--surface2:#161b28;--overlay:#1d2433;--line:#2a3244;--line2:#3a4560;--red:#e8362f;--red2:#ff6b5e;--green:#7ee787;--green2:#2ea043;--amber:#f4c542;--blue:#79c0ff;--magenta:#d2a8ff;--paper:#f5efe0;--paper2:#ece2cd;--inkp:#231a08;--mutp:#5b4a1f;--text:#eef2f7;--muted:#9aa7b8;--faint:#6b7789;--grad:linear-gradient(115deg,#e8362f,#f4c542 30%,#2ea043 62%,#79c0ff);--gradn:linear-gradient(100deg,#e8362f,#ff6b5e 45%,#f4c542);--shadow:0 24px 70px rgba(0,0,0,.55);--nav:64px;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}a{color:var(--red2)}button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:var(--mono);color:var(--text);background:var(--ink2);border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;font-size:13px;outline:none;width:100%}
+input:focus,textarea:focus{border-color:var(--red2);box-shadow:0 0 0 3px rgba(232,54,47,.2)}textarea{resize:vertical;line-height:1.5}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(1100px 660px at 6% -14%,rgba(232,54,47,.24),transparent 62%),radial-gradient(900px 600px at 96% 4%,rgba(121,192,255,.13),transparent 60%),radial-gradient(900px 720px at 54% 114%,rgba(46,160,67,.14),transparent 62%),linear-gradient(180deg,#0a0c12,#0b0f18 46%,#070a11)}
+#prog{position:fixed;top:var(--nav);left:0;height:3px;width:0;background:var(--grad);z-index:61}
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;display:flex;align-items:center;gap:13px;padding:0 18px;background:rgba(10,12,18,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--red)}
+.brand{font-family:var(--mono);font-weight:700;color:var(--red2);white-space:nowrap;display:flex;align-items:center;gap:9px;font-size:13px}
+.live{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 1.9s infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(.82)}}
+.brand .ver{font-size:10px;color:var(--amber);border:1px solid rgba(244,197,66,.5);border-radius:999px;padding:2px 7px}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav nav a{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.nav nav a.active{color:#fff;background:var(--gradn)}.spacer{flex:1}
+.btn{border:1.5px solid var(--line2);background:var(--surface);color:var(--text);border-radius:11px;padding:9px 14px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;text-decoration:none}
+.btn.primary{background:var(--gradn);color:#2a0703;border:none}.btn.ok{background:linear-gradient(115deg,#2ea043,#39d2c0);color:#04140a;border:none}.btn.ghost{background:transparent}.btn.small{padding:6px 11px;min-height:34px;font-size:11.5px;border-radius:9px}
+main{max-width:1180px;margin:0 auto;padding:calc(var(--nav) + 30px) 18px 90px}section{scroll-margin-top:calc(var(--nav) + 18px);margin-bottom:66px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+.kicker{font-family:var(--mono);color:var(--red2);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+h1{font-family:var(--mono);font-size:clamp(26px,4.4vw,46px);line-height:1.1;margin:0 0 14px}h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:16px;max-width:64ch;margin:0 0 20px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pill{font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:rgba(17,21,31,.75);white-space:nowrap}
+.pill.red{border-color:rgba(232,54,47,.55);color:var(--red2)}.pill.green{border-color:rgba(126,231,135,.5);color:var(--green)}.pill.amber{border-color:rgba(244,197,66,.5);color:var(--amber)}.pill.blue{border-color:rgba(121,192,255,.5);color:var(--blue)}.pill.magenta{border-color:rgba(210,168,255,.5);color:var(--magenta)}
+h2.sec{font-family:var(--mono);font-size:21px;margin:0 0 8px;display:flex;align-items:center;gap:11px}h2.sec .bar{width:26px;height:5px;border-radius:3px;background:var(--gradn);flex:none}
+.sec-sub{color:var(--muted);font-size:13.5px;margin:0 0 20px;max-width:76ch}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-bottom:30px}
+.vm{background:linear-gradient(165deg,var(--surface),var(--surface2));border:1px solid var(--red);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.vm-bar{display:flex;gap:8px;align-items:center;background:var(--surface);padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--red2)}
+.vm-dot{width:11px;height:11px;border-radius:50%}.vm-dot.r{background:#f85149}.vm-dot.y{background:var(--amber)}.vm-dot.g{background:var(--green2)}.vm-bar .t{flex:1;text-align:right;color:var(--faint)}
+.vm-body{padding:16px;font-family:var(--mono);font-size:12px;line-height:1.85;color:var(--green)}.vm-body .dim{color:var(--faint)}.vm-body .warn{color:var(--amber)}.vm-body .hot{color:var(--red2)}.vm-body b{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(165deg,var(--surface),rgba(22,27,40,.5))}
+.card .ico{font-size:20px;margin-bottom:9px;display:block}.card b{display:block;font-size:13.5px;margin-bottom:6px}.card span{color:var(--muted);font-size:12.5px}.card .anchor{display:block;margin-top:9px;font-family:var(--mono);font-size:10.5px;color:var(--blue)}
+.clarify{border:1px solid rgba(244,197,66,.45);background:linear-gradient(160deg,rgba(244,197,66,.1),rgba(232,54,47,.07));border-radius:16px;padding:16px 18px;margin:0 0 24px}.clarify b{color:var(--amber)}.clarify p{margin:0;font-size:14px}
+.work{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.controls{position:sticky;top:calc(var(--nav) + 16px);border:1px solid var(--red);border-radius:16px;background:linear-gradient(170deg,var(--surface),var(--surface2));padding:15px;box-shadow:var(--shadow);max-height:calc(100vh - var(--nav) - 34px);overflow:auto}
+.controls h3{margin:0 0 3px;font-family:var(--mono);font-size:13px;color:var(--red2)}.controls .hint,.panel .hint{color:var(--faint);font-size:11px;margin:0 0 12px}
+.ctl{margin-bottom:11px}.ctl label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}.ctl label .val{color:var(--amber);font-weight:700}
+.ctl input[type=number]{padding:6px 9px;font-size:12.5px;min-height:34px}.ctl input[type=range]{width:100%;accent-color:var(--red);height:22px;padding:0;border:0;background:transparent}
+.toggle{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--ink2);font-size:12px;margin-bottom:12px;cursor:pointer}.toggle input{width:18px;height:18px;accent-color:var(--green2);flex:none}
+.ctl-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ctl-actions .btn{width:100%}.ctl-actions .wide{grid-column:1/-1}
+.panel{border:1px solid var(--line);border-radius:16px;background:rgba(17,21,31,.72);padding:16px}.panel h3{margin:0 0 4px;font-size:14px;font-family:var(--mono);color:var(--red2)}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 0}.chip{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);border-radius:999px;padding:6px 11px}
+.chip.on{background:var(--gradn);color:#2a0703;border:none;font-weight:700}.chip.bad{border-color:rgba(248,81,73,.45);color:#f85149}.chip.bad.on{background:#f85149;color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.metric{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(5,7,12,.45)}
+.metric .n{font-family:var(--mono);font-size:19px;font-weight:700;display:block}.metric .l{color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+.metric.ok .n{color:var(--green)}.metric.bad .n{color:#f85149}.metric.info .n{color:var(--blue)}
+.rules{display:flex;flex-direction:column;gap:6px}.rule{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(5,7,12,.4);color:var(--muted)}
+.rule .led{width:9px;height:9px;border-radius:50%;background:var(--overlay);flex:none}.rule.pass{color:var(--green);border-color:rgba(126,231,135,.35)}.rule.pass .led{background:var(--green2)}
+.rule.fail{color:#f85149;border-color:rgba(248,81,73,.45)}.rule.fail .led{background:#f85149}.rule .nm{flex:1}.rule .ct{color:var(--faint);font-size:10.5px}
+.verdict{margin-top:12px;font-family:var(--mono);font-size:12.5px;padding:11px 13px;border-radius:11px;border:1px solid var(--line);word-break:break-word}
+.verdict.ok{color:var(--green);border-color:rgba(126,231,135,.45);background:rgba(46,160,67,.1)}.verdict.bad{color:#f85149;border-color:rgba(248,81,73,.45);background:rgba(248,81,73,.1)}.verdict.idle{color:var(--faint)}
+.issues{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;max-height:180px;overflow:auto}
+.issues li{font-family:var(--mono);font-size:11.5px;color:#f85149;background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.3);border-radius:8px;padding:6px 9px}
+.preview-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}.preview-head b{font-family:var(--mono);font-size:13px;color:var(--red2)}
+.news{background:linear-gradient(170deg,var(--paper),var(--paper2));border-radius:16px;padding:16px;border:1px solid #d8c9a6;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.news::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--gradn)}
+.masthead{display:flex;align-items:center;gap:10px;padding:4px 0 12px;border-bottom:2px solid #c9412f;margin-bottom:12px}
+.masthead .logo{font-family:var(--mono);font-weight:700;font-size:15px;color:#c9412f}.masthead .edition{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--mutp)}
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.ncard{background:#fffdf6;border:1px solid #ddcfae;border-radius:11px;overflow:hidden}
+.ncard .thumb{aspect-ratio:320/180;background:linear-gradient(135deg,#c9412f,#f4c542 55%,#2ea043);position:relative;display:block}
+.ncard .thumb span{position:absolute;left:7px;bottom:6px;font-family:var(--mono);font-size:9.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:5px}
+.ncard .body{padding:10px 11px 12px}.ncard h4{margin:0 0 5px;font-size:13.5px;line-height:1.3;color:var(--inkp)}.ncard p{margin:0;font-size:11.5px;color:var(--mutp)}
+.ncard .meta{margin-top:8px;font-family:var(--mono);font-size:9.5px;color:#8a7550;display:flex;gap:8px;flex-wrap:wrap}
+.news .empty{color:var(--mutp);font-size:12.5px;font-family:var(--mono);padding:16px;text-align:center}
+.code-wrap{border:1px solid var(--red);border-radius:16px;overflow:hidden;background:var(--ink2)}
+.code-bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:var(--surface);padding:10px 13px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--red2)}
+.code-bar .path{flex:1;min-width:120px;color:var(--faint)}pre.code{margin:0;padding:15px;overflow:auto;max-height:420px;font-family:var(--mono);font-size:11.6px;line-height:1.62;color:#d7e2ee;white-space:pre}
+pre.code.small{max-height:230px;font-size:11.2px}
+.runline{font-family:var(--mono);font-size:12.5px;background:var(--ink2);border:1px solid var(--red);border-radius:11px;padding:11px 13px;color:var(--amber);margin:14px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.runline code{flex:1;min-width:170px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.big-verdict{font-family:var(--mono);border-radius:14px;padding:15px;border:1px solid var(--line);background:rgba(5,7,12,.45)}
+.big-verdict .big{font-size:20px;font-weight:700;display:block;margin-bottom:6px}.big-verdict.pass{border-color:rgba(126,231,135,.5)}.big-verdict.pass .big{color:var(--green)}
+.big-verdict.fail{border-color:rgba(248,81,73,.5)}.big-verdict.fail .big{color:#f85149}.big-verdict.idle .big{color:var(--faint)}.big-verdict .meta{font-size:11.5px;color:var(--muted);word-break:break-all}
+.parsed{margin-top:12px;display:flex;flex-direction:column;gap:5px;max-height:240px;overflow:auto}
+.pl{font-family:var(--mono);font-size:11.5px;display:flex;gap:9px;padding:6px 9px;border-radius:8px;background:rgba(5,7,12,.4);border:1px solid var(--line)}.pl.ok{color:var(--green)}.pl.bad{color:#f85149}
+.pub{border:1px solid var(--line);border-radius:16px;background:rgba(17,21,31,.72);padding:16px}.pub-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.pub-head b{font-size:14px;font-family:var(--mono)}
+.pubrow{display:flex;align-items:flex-start;gap:11px;padding:11px 4px;border-top:1px solid var(--line);font-size:13px}.pubrow input{width:19px;height:19px;accent-color:var(--green2);flex:none;margin-top:2px}
+.pubrow .lbl{flex:1}.pubrow .lbl small{display:block;color:var(--faint);font-size:11.5px;font-family:var(--mono);margin-top:3px}.pubrow.done .lbl{color:var(--faint)}.pubrow.done .lbl b{text-decoration:line-through}
+.progress{height:8px;border-radius:6px;background:var(--overlay);overflow:hidden;border:1px solid var(--line);margin:12px 0 0}.progress i{display:block;height:100%;background:var(--grad);transition:width .45s}
+.log{border:1px solid var(--line);border-radius:16px;background:rgba(17,21,31,.72);padding:16px}
+.entry{display:grid;grid-template-columns:auto 1fr;gap:13px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.entry:last-child{border-bottom:none}
+.entry .when{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap}.entry b{color:var(--red2)}
+.naoli{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.export-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid var(--red);padding:26px 18px 38px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono)}
+footer .fl{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-bottom:11px}footer a{color:var(--red2);text-decoration:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(14px);z-index:90;background:var(--overlay);border:1px solid var(--red2);border-radius:13px;padding:11px 17px;font-size:12.5px;opacity:0;pointer-events:none;transition:.28s;max-width:92vw;text-align:center;font-family:var(--mono)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:980px){.hero,.result-grid{grid-template-columns:1fr}.work{grid-template-columns:1fr}.controls{position:static;max-height:none}.grid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.brand .txt{display:none}}
+@media(max-width:560px){.grid,.news-grid{grid-template-columns:1fr}.nav .btn{padding:7px 10px;font-size:11.5px;min-height:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div id="prog"></div>
+<header class="nav">
+  <div class="brand"><span class="live"></span><span class="txt">carrodogolpe@feed:~$</span><span class="ver">v1.10.0</span></div>
+  <nav id="nav">
+    <a href="#contrato" class="active">Contrato</a><a href="#validar">Validar</a><a href="#teste">Teste</a><a href="#resultado">Resultado</a><a href="#pronto">Pronto</a><a href="#arquitetura">Arquitetura</a><a href="#limites">Limites</a>
+  </nav>
+  <div class="spacer"></div>
+  <button class="btn primary" id="dlTestTop">⬇ Baixar teste</button>
+</header>
+<main>
+<section id="contrato">
+  <div class="hero">
+    <div>
+      <p class="kicker reveal">Agregador de notícia · defesa, não operação</p>
+      <h1 class="reveal">Contrato do feed:<br><span class="grad">schema fechado, teto, primeiro paint.</span></h1>
+      <p class="lede reveal">A velocidade do template Android é consequência de um artefato: o JSON da edição. Se ele traz corpo HTML, imagem em base64 ou 200 itens, nenhum CSS salva o primeiro paint. Aqui o contrato é ajustável ao vivo, validado no aparelho e provado em Node com exit 0 ou 1 — sem servidor, sem proxy, sem token.</p>
+      <div class="pills reveal"><span class="pill red">node tools/feed-contract.mjs</span><span class="pill green">0 chamada de IA</span><span class="pill amber">0 fetch em runtime</span><span class="pill blue">0 iframe no primeiro paint</span><span class="pill magenta">0 linha de produção alterada</span></div>
+      <div class="clarify reveal"><p><b>Escopo editorial:</b> carro do golpe é terrorismo contra civis. Este agregador cobre notícia, defesa e educação — nós e a comunidade de software livre não operamos isso. O contrato do feed é sobre <b>peso e reprodutibilidade</b>, não sobre pauta.</p></div>
+    </div>
+    <aside class="vm reveal">
+      <div class="vm-bar"><span class="vm-dot r"></span><span class="vm-dot y"></span><span class="vm-dot g"></span><span class="t">pipeline do artefato</span></div>
+      <div class="vm-body"><span class="dim">// build (worker com cron), não runtime</span><br>RSS <span class="dim">→</span> parse <span class="dim">→</span> schema fechado<br><span class="dim">→</span> tetos <span class="dim">→</span> dedupe <span class="dim">→</span> ordem determinística<br><span class="dim">→</span> <b>feeds.json</b> committed<br><br><span class="dim">// aparelho</span><br>fetch <span class="hot">mesma origem</span> <span class="dim">(sem CORS de terceiro)</span><br><span class="dim">→</span> dobra de N cartões<br><span class="dim">→</span> img lazy + medida declarada<br><span class="warn">play = gesto</span> <span class="dim">(nunca idle-autoload)</span><br><br><span class="dim">// prova</span><br>exit 0 <span class="dim">|</span> sha256(primeiro paint)</div>
+    </aside>
+  </div>
+  <h2 class="sec"><span class="bar"></span>O que o contrato fixa</h2>
+  <p class="sec-sub">Cada invariante é afirmada antes de aceitar o golden. As âncoras apontam para código lido (1.1.63) onde o padrão já existe e é provado.</p>
+  <div class="grid">
+    <div class="card reveal"><span class="ico">🔒</span><b>Schema fechado</b><span>Chave fora da lista reprova, no topo, na fonte e no item. Corpo HTML não tem campo por onde entrar.</span><span class="anchor">mesma forma de LOG_FIELDS · terminal.js L100–101</span></div>
+    <div class="card reveal"><span class="ico">📏</span><b>Teto de payload</b><span>Itens, fontes, título, resumo, URL e bytes do JSON. Orçamento escolhido, não medição.</span><span class="anchor">tetos já escritos · basico.js L918–919</span></div>
+    <div class="card reveal"><span class="ico">🎲</span><b>Ordem determinística</b><span>published desc, desempate por id. Mesma edição, mesmo primeiro paint, mesmo hash.</span><span class="anchor">ordem estável · api.js L750–752</span></div>
+    <div class="card reveal"><span class="ico">🖼️</span><b>Imagem com teto e medida</b><span>Thumb https, sem base64, com width/height, lazy e async — sem layout shift nem decodificação no caminho crítico.</span><span class="anchor">IMAGE_MAX_DIM · api.js L1350–1353</span></div>
+    <div class="card reveal"><span class="ico">🚫</span><b>Primeiro paint limpo</b><span>Sem script, sem iframe, sem handler inline, sem src vazio. O player não nasce antes do gesto.</span><span class="anchor">boot de 1 import · index.html L99</span></div>
+    <div class="card reveal"><span class="ico">🧮</span><b>Dobra e nós contados</b><span>Cartões da dobra e nós gerados dentro do teto, com o número impresso — não estimado.</span><span class="anchor">respiro por tempo · api.js L1126–1128</span></div>
+  </div>
+</section>
+
+<section id="validar">
+  <h2 class="sec"><span class="bar"></span>Validador ao vivo</h2>
+  <p class="sec-sub">Os tetos à esquerda aplicam na hora ao validador, ao primeiro paint e ao arquivo exportado. Cole uma edição real ou carregue um caso: cada defeito abaixo é pego de propósito. Nada sai deste aparelho.</p>
+  <div class="work">
+    <aside class="controls" aria-label="Ajustes do contrato">
+      <h3>tetos do contrato</h3><p class="hint">Orçamento escolhido. Mexeu, aplicou.</p>
+      <div class="ctl"><label for="c-items">itens <span class="val" id="v-items">60</span></label><input type="number" id="c-items" min="1" max="400" value="60"><input type="range" id="r-items" min="1" max="400" value="60" aria-label="itens (deslize)"></div>
+      <div class="ctl"><label for="c-sources">fontes <span class="val" id="v-sources">24</span></label><input type="number" id="c-sources" min="1" max="120" value="24"><input type="range" id="r-sources" min="1" max="120" value="24" aria-label="fontes (deslize)"></div>
+      <div class="ctl"><label for="c-fold">dobra (cartões) <span class="val" id="v-fold">12</span></label><input type="number" id="c-fold" min="1" max="48" value="12"><input type="range" id="r-fold" min="1" max="48" value="12" aria-label="dobra (deslize)"></div>
+      <div class="ctl"><label for="c-title">título (chars) <span class="val" id="v-title">160</span></label><input type="number" id="c-title" min="20" max="400" step="5" value="160"><input type="range" id="r-title" min="20" max="400" step="5" value="160" aria-label="título (deslize)"></div>
+      <div class="ctl"><label for="c-summary">resumo (chars) <span class="val" id="v-summary">240</span></label><input type="number" id="c-summary" min="40" max="600" step="10" value="240"><input type="range" id="r-summary" min="40" max="600" step="10" value="240" aria-label="resumo (deslize)"></div>
+      <div class="ctl"><label for="c-url">url (chars) <span class="val" id="v-url">300</span></label><input type="number" id="c-url" min="60" max="800" step="10" value="300"><input type="range" id="r-url" min="60" max="800" step="10" value="300" aria-label="url (deslize)"></div>
+      <div class="ctl"><label for="c-bytes">bytes do JSON <span class="val" id="v-bytes">96000</span></label><input type="number" id="c-bytes" min="8000" max="400000" step="4000" value="96000"><input type="range" id="r-bytes" min="8000" max="400000" step="4000" value="96000" aria-label="bytes (deslize)"></div>
+      <div class="ctl"><label for="c-nodes">nós por cartão <span class="val" id="v-nodes">6</span></label><input type="number" id="c-nodes" min="3" max="14" value="6"><input type="range" id="r-nodes" min="3" max="14" value="6" aria-label="nós por cartão (deslize)"></div>
+      <label class="toggle"><input type="checkbox" id="c-strict" checked><span>exigir ordem determinística</span></label>
+      <div class="ctl-actions">
+        <button class="btn small" id="capsReset">Reset</button>
+        <button class="btn small" id="capsRandom">Aleatório</button>
+        <button class="btn small ok wide" id="capsExport">⬇ feed-caps.json</button>
+        <button class="btn small wide" id="feedExport">⬇ feeds.sample.json</button>
+      </div>
+    </aside>
+    <div>
+      <div class="panel">
+        <h3>edição (JSON)</h3><p class="hint">Cole o feeds.json real do agregador. Validação e render rodam aqui, no aparelho.</p>
+        <textarea id="feedIn" rows="12" spellcheck="false" aria-label="JSON da edição"></textarea>
+        <div class="presets" id="presets"></div>
+      </div>
+      <div class="metrics">
+        <div class="metric info" id="m-bytes"><span class="n">0</span><span class="l">bytes do json</span></div>
+        <div class="metric info" id="m-items"><span class="n">0</span><span class="l">itens</span></div>
+        <div class="metric info" id="m-cards"><span class="n">0</span><span class="l">cartões na dobra</span></div>
+        <div class="metric info" id="m-nodes"><span class="n">0</span><span class="l">nós no 1º paint</span></div>
+      </div>
+      <div class="panel">
+        <h3>invariantes</h3><p class="hint">Schema e tetos primeiro; markup do primeiro paint depois.</p>
+        <div class="rules" id="rules"></div>
+        <div class="verdict idle" id="verdict">Carregue um caso ou cole uma edição.</div>
+        <ul class="issues" id="issues" hidden></ul>
+      </div>
+      <div class="preview-head"><b>primeiro paint</b><span class="pill red">dobra renderizada do JSON</span><span class="pill amber">thumb = placeholder, medida declarada</span><button class="btn small ghost" id="toggleMarkup">Ver markup gerado</button></div>
+      <div class="news">
+        <div class="masthead"><span class="logo">carrodogolpe</span><span class="edition" id="editionLabel">edição —</span></div>
+        <div class="news-grid" id="newsGrid"></div>
+        <p class="empty" id="newsEmpty" hidden>Nenhum cartão: a edição não passou ou está vazia.</p>
+      </div>
+      <div class="code-wrap" id="markupWrap" hidden style="margin-top:12px">
+        <div class="code-bar"><span class="path">markup do primeiro paint (gerado aqui)</span><button class="btn small" id="copyMarkup">Copiar</button></div>
+        <pre class="code small" id="markupCode"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teste">
+  <h2 class="sec"><span class="bar"></span>O teste</h2>
+  <p class="sec-sub">Um arquivo novo, nenhuma linha de produção alterada. Ele lê <code>fixtures/feeds.sample.json</code> e <code>fixtures/feed-caps.json</code> — os dois arquivos que esta página exporta. Se o fixture não existir, usa amostra embutida e diz.</p>
+  <div class="code-wrap reveal">
+    <div class="code-bar"><span class="path">tools/feed-contract.mjs</span><button class="btn small" id="copyTest">Copiar</button><button class="btn small primary" id="dlTest">⬇ Baixar</button></div>
+    <pre class="code" id="testCode">carregando tools/feed-contract.mjs…</pre>
+  </div>
+  <div class="runline reveal"><code>node tools/feed-contract.mjs</code><button class="btn small ghost" id="copyRun">Copiar comando</button></div>
+</section>
+
+<section id="resultado">
+  <h2 class="sec"><span class="bar"></span>Conferir a saída</h2>
+  <p class="sec-sub">Cole o stdout real do seu <code>node</code>. Esta página lê o que você colou — ela não executa o teste nem inventa resultado. O sha256 mostrado é o que a sua execução imprimiu.</p>
+  <div class="result-grid">
+    <div class="panel reveal">
+      <h3>stdout do node</h3><p class="hint">Linhas <code>ok</code> / <code>FALHA</code>, <code>sha256(...)=</code> e o veredito final.</p>
+      <textarea id="nodeOut" rows="12" spellcheck="false" placeholder="ok    schema fechado + tetos + dedupe + ordem&#10;ok    JSON dentro do orcamento de 96000 bytes&#10;...&#10;sha256(primeiro paint)=…&#10;contrato do feed ok"></textarea>
+      <div class="presets"><button class="chip" id="parseBtn">Conferir saída</button><button class="chip" id="clearOut">Limpar</button></div>
+    </div>
+    <div class="panel reveal">
+      <h3>veredito</h3><p class="hint">Derivado só do texto colado.</p>
+      <div class="big-verdict idle" id="bigVerdict"><span class="big" id="bigVerdictTitle">sem saída</span><span class="meta" id="bigVerdictMeta">Cole o stdout e toque em conferir.</span></div>
+      <div class="parsed" id="parsed"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pronto">
+  <h2 class="sec"><span class="bar"></span>Critério de pronto</h2>
+  <p class="sec-sub">Binário e verificável. Os itens que a saída colada prova são marcados sozinhos; o resto é seu. Marcadores ficam só neste aparelho.</p>
+  <div class="pub reveal">
+    <div class="pub-head"><b>aceite</b><span class="pill green" id="doneCount">0/8</span></div>
+    <div id="criteria"></div>
+    <div class="progress"><i id="doneBar" style="width:0%"></i></div>
+    <div class="export-row"><button class="btn small" id="markProved">Marcar o que a saída provou</button><button class="btn small ghost" id="resetCriteria">Desmarcar tudo</button></div>
+  </div>
+</section>
+
+<section id="arquitetura">
+  <h2 class="sec"><span class="bar"></span>Android rápido sem servidor</h2>
+  <p class="sec-sub">Decisões de arquitetura com âncora em código lido. Onde não li, está dito como hipótese — não como fato verificado.</p>
+  <div class="grid">
+    <div class="card reveal"><span class="ico">📦</span><b>Feed é artefato committed</b><span>Build com cron busca o RSS e commita o JSON. O aparelho lê só a mesma origem: sem CORS de terceiro, sem proxy, sem IP do leitor saindo pra intermediário.</span><span class="anchor">catálogo committed lazy · basico.js L1717–1718</span></div>
+    <div class="card reveal"><span class="ico">▶️</span><b>Play em destaque = gesto</b><span>O player nasce no toque, nunca no idle. Hoje a música do Tradutor nasce no requestIdleCallback com padrão ligado — para notícia, inverter.</span><span class="anchor">basico.js L3167 / L3180 · CSP frame nocookie index L5</span></div>
+    <div class="card reveal"><span class="ico">🪟</span><b>Lista em janela</b><span>Dobra fixa, resto por paginação com reciclagem. Scroll infinito sem janela é o caminho pro LMK.</span><span class="anchor">respiro por tempo · api.js L1126–1128</span></div>
+    <div class="card reveal"><span class="ico">🌐</span><b>7 mil línguas por índice</b><span>Catálogo sob demanda, indexado por primeiro grafema. A lista inteira no boot contraria decisão já escrita no código.</span><span class="anchor">api.js L715–717 · buildGlossaryIndex L505–531</span></div>
+    <div class="card reveal"><span class="ico">🔁</span><b>i18n sem 60fps</b><span>MutationObserver sobre lista longa só com guarda de atribuição idêntica e coalescimento por rAF — o próprio código nomeia essa armadilha.</span><span class="anchor">idioma.js L163 / L276–279</span></div>
+    <div class="card reveal"><span class="ico">💾</span><b>Cache da edição com teto</b><span>Guarda o JSON da última edição, não as imagens. Teto de bytes, cota conferida, escrita espaçada — abre offline sem reescrever a cada rolagem.</span><span class="anchor">basico.js L918–919 / L1467 / L1581–1599</span></div>
+    <div class="card reveal"><span class="ico">🫀</span><b>Instrumento é o último suspiro</b><span>Registro fechado ~300 B com heapMB/vis, injetável e testável, sobrevive a LMK. É a medição on-device sem servidor no reteste Android.</span><span class="anchor">terminal.js L148–227 · basico.js L1327–1332</span></div>
+    <div class="card reveal"><span class="ico">🧱</span><b>Imagem nunca cheia</b><span>Amostra direto pro teto, canvas nasce no teto e zera no finally, mesma imagem codificada uma vez. É o padrão anti-OOM já provado.</span><span class="anchor">api.js L1355–1377 / L1405–1428 / L1047</span></div>
+    <div class="card reveal"><span class="ico">❓</span><b>CORS dos feeds: hipótese</b><span>Não li o index do carrodogolpe nem a lista de feeds, então não sei como o RSS é adquirido hoje. O teste torna a aquisição explícita em vez de implícita.</span><span class="anchor">não li · tratar como desenho</span></div>
+  </div>
+</section>
+
+<section id="limites">
+  <h2 class="sec"><span class="bar"></span>Limites honestos</h2>
+  <p class="sec-sub">O que este pacote prova e o que ele não prova. Nenhum número aqui é medição de desempenho.</p>
+  <div class="log reveal">
+    <div class="entry"><span class="when">prova</span><span><b>Schema, tetos e ordem</b> para a edição validada, e que a dobra renderiza sem script, sem iframe, sem src vazio, com toda imagem lazy/assíncrona/medida.</span></div>
+    <div class="entry"><span class="when">prova</span><span><b>Determinismo</b> do primeiro paint por sha256 igual em duas execuções — quando você rodar o Node e colar a saída.</span></div>
+    <div class="entry"><span class="when">não prova</span><span>fps, LMK, heap real, tempo de primeiro paint, nada em Android. Nada disso foi executado aqui.</span></div>
+    <div class="entry"><span class="when">não prova</span><span>Que os feeds respondem com CORS, nem que as 7 mil línguas estão lazy no carrodogolpe — não li.</span></div>
+    <div class="entry"><span class="when">não li</span><span>carrodogolpe.com (index, lista de feeds, player, catálogo), Tradutor 1.1.64/1.1.65/1.1.66, o harness, ci-local.mjs, tests/, musica.js, cdn.js, manga.js, sw.js, qualidade.js, multilingue.js e os demais módulos fora das 87 partes. A base citada com linha é 1.1.63.</span></div>
+    <div class="entry"><span class="when">ordem</span><span>Contrato do feed → ler o que falta → navegador/Android em modo avião → template CNN → publicação. Layout sobre feed indefinido é retrabalho.</span></div>
+  </div>
+  <div class="naoli" id="naoli"></div>
+  <div class="export-row"><button class="btn primary" id="expMd">⬇ Relatório .md</button><button class="btn" id="expJson">⬇ Estado .json</button><button class="btn ghost" id="copyMd">Copiar relatório</button></div>
+</section>
+</main>
+<footer>
+  <div class="fl"><a href="index.html">carrodogolpe</a><a href="#contrato">Contrato</a><a href="#validar">Validar</a><a href="#teste">Teste</a><a href="#resultado">Resultado</a><a href="#pronto">Pronto</a><a href="#arquitetura">Arquitetura</a><a href="#limites">Limites</a></div>
+  <div>contrato do feed · schema fechado · sem servidor, sem proxy, sem token · nada sai deste aparelho</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var STORE='carrodogolpe-feed-contract-v1';
+var DEFAULT_CAPS={items:60,sources:24,title:160,summary:240,url:300,bytes:96000,fold:12,nodesPerItem:6};
+var CAP_KEYS=['items','sources','title','summary','url','bytes','fold','nodesPerItem'];
+var CTL_MAP={items:'items',sources:'sources',fold:'fold',title:'title',summary:'summary',url:'url',bytes:'bytes',nodes:'nodesPerItem'};
+var TOP=['v','edition','sources','items'],SRC=['id','title','url','lang'],ITEM=['id','source','title','url','published','summary','thumb','topic','lang'];
+function closed(o,keys){return !!o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(function(k){return keys.indexOf(k)>=0;});}
+function https(u){return typeof u==='string'&&u.indexOf('https://')===0&&!/\s/.test(u);}
+function plain(s){return typeof s==='string'&&!/[<>]/.test(s);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function parseDate(v){var t=Date.parse(v);return Number.isFinite(t)?t:null;}
+function validateFeed(f,c,strict){
+  var bad=[];
+  if(!closed(f,TOP))return ['topo fora do schema fechado'];
+  if(f.v!==1)bad.push('v != 1');
+  if(parseDate(f.edition)==null)bad.push('edition invalida');
+  if(!Array.isArray(f.sources)||f.sources.length>c.sources)bad.push('sources acima do teto ('+c.sources+')');
+  if(!Array.isArray(f.items)||f.items.length>c.items)bad.push('items acima do teto ('+c.items+')');
+  (f.sources||[]).forEach(function(s,i){if(!closed(s,SRC))bad.push('source '+i+': chave fora do schema');if(!https(s.url))bad.push('source '+i+': url nao https');});
+  var seen=Object.create(null);
+  (f.items||[]).forEach(function(it,i){
+    if(!closed(it,ITEM))bad.push('item '+i+': chave fora do schema');
+    if(!plain(it.title)||!it.title||it.title.length>c.title)bad.push('item '+i+': title (texto puro, 1..'+c.title+')');
+    if(!plain(it.summary)||it.summary.length>c.summary)bad.push('item '+i+': summary (texto puro, ate '+c.summary+')');
+    if(!https(it.url)||it.url.length>c.url)bad.push('item '+i+': url https ate '+c.url);
+    if(it.thumb&&(!https(it.thumb)||it.thumb.length>c.url))bad.push('item '+i+': thumb https (sem data:/base64)');
+    if(parseDate(it.published)==null)bad.push('item '+i+': published invalido');
+    if(seen[it.url])bad.push('item '+i+': url duplicada');
+    seen[it.url]=1;
+  });
+  if(strict){
+    var want=(f.items||[]).slice().sort(function(a,b){return (parseDate(b.published)||0)-(parseDate(a.published)||0)||(a.id<b.id?-1:a.id>b.id?1:0);});
+    if(want.map(function(x){return x.url;}).join('|')!==(f.items||[]).map(function(x){return x.url;}).join('|'))bad.push('ordem nao deterministica (published desc, id asc)');
+  }
+  return bad;
+}
+function firstPaint(f,c){
+  return (f.items||[]).slice(0,c.fold).map(function(it){
+    return '<article class="card"><a href="'+esc(it.url)+'" rel="noopener">'+(it.thumb?'<img src="'+esc(it.thumb)+'" alt="" width="320" height="180" loading="lazy" decoding="async">':'')+'<h3>'+esc(it.title)+'</h3><p>'+esc(it.summary)+'</p></a></article>';
+  }).join('');
+}
+function auditMarkup(markup,c){
+  var imgs=markup.match(/<img\b[^>]*>/gi)||[],cards=(markup.match(/<article/g)||[]).length,nodes=(markup.match(/<[a-z]/gi)||[]).length;
+  return {cards:cards,nodes:nodes,imgs:imgs.length,checks:[
+    {label:'sem script no primeiro paint',pass:!/<script/i.test(markup)},
+    {label:'sem iframe/player no primeiro paint',pass:!/<iframe/i.test(markup)},
+    {label:'sem handler inline',pass:!/\son[a-z]+\s*=/i.test(markup)},
+    {label:'sem src vazio',pass:markup.indexOf('src=""')<0},
+    {label:'toda img: lazy + async + width + height',pass:imgs.every(function(t){return t.indexOf('loading="lazy"')>=0&&t.indexOf('decoding="async"')>=0&&t.indexOf('width="')>=0&&t.indexOf('height="')>=0;})},
+    {label:'dobra <= '+c.fold+' cartoes',pass:cards<=c.fold},
+    {label:'nós <= '+c.fold*c.nodesPerItem,pass:nodes<=c.fold*c.nodesPerItem}
+  ]};
+}
+function mkFeed(n,mutate){
+  var items=[];
+  for(var i=0;i<n;i++){
+    var minute=(i*9)%60,hour=8+Math.floor((i*9)/60);
+    items.push({id:'i'+String(n-i),source:'s1',title:'Alerta de golpe por SMS imita banco e pede codigo de uso unico',url:'https://exemplo-a.com/n/'+(n-i),published:'2026-12-10T'+String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')+':00.000Z',summary:'Resumo curto em texto puro: o link leva a pagina falsa de login; o banco nunca pede codigo por mensagem.',thumb:'https://exemplo-a.com/t/'+(n-i)+'.jpg',topic:'golpes',lang:'pt'});
+  }
+  items.sort(function(a,b){return Date.parse(b.published)-Date.parse(a.published)||(a.id<b.id?-1:1);});
+  var f={v:1,edition:'2026-12-10T09:00:00.000Z',sources:[{id:'s1',title:'Fonte A',url:'https://exemplo-a.com/rss',lang:'pt'}],items:items};
+  if(mutate)mutate(f);
+  return f;
+}
+var PRESETS=[
+  {id:'valido',label:'edição válida',bad:false,make:function(){return mkFeed(6);}},
+  {id:'teto',label:'acima do teto',bad:true,make:function(){return mkFeed(70);}},
+  {id:'html',label:'HTML no título',bad:true,make:function(){return mkFeed(6,function(f){f.items[0].title='<b>Manchete</b> com HTML';});}},
+  {id:'base64',label:'thumb base64',bad:true,make:function(){return mkFeed(6,function(f){f.items[0].thumb='data:image/jpeg;base64,'+new Array(90).join('A');});}},
+  {id:'dup',label:'url duplicada',bad:true,make:function(){return mkFeed(6,function(f){f.items[1].url=f.items[0].url;});}},
+  {id:'ordem',label:'ordem invertida',bad:true,make:function(){return mkFeed(6,function(f){f.items.reverse();});}},
+  {id:'chave',label:'chave fora do schema',bad:true,make:function(){return mkFeed(6,function(f){f.items[0].rawHtml='<div>corpo inteiro</div>';});}},
+  {id:'gordo',label:'resumo gordo',bad:true,make:function(){return mkFeed(6,function(f){f.items[0].summary=new Array(400).join('texto ');});}}
+];
+var CRITERIA=[
+ {id:'exit',t:'Roda sem navegador e sem rede, exit 0',s:'node tools/feed-contract.mjs',auto:'exit'},
+ {id:'schema',t:'Schema fechado + tetos + dedupe + ordem passam',s:'fixture real, não a amostra embutida',auto:'schema'},
+ {id:'budget',t:'JSON dentro do orçamento de bytes',s:'número impresso no stdout',auto:'budget'},
+ {id:'deter',t:'Primeiro paint determinístico',s:'mesmo sha256 em duas execuções',auto:'deter'},
+ {id:'clean',t:'Sem script, sem iframe, sem handler, sem src vazio',s:'markup da dobra auditado',auto:'clean'},
+ {id:'img',t:'Toda img lazy + async + width + height',s:'sem layout shift nem decode crítico',auto:'img'},
+ {id:'fold',t:'Dobra e nós dentro do teto',s:'cartões e nós contados, não estimados',auto:'fold'},
+ {id:'noprod',t:'Nenhuma linha de código de produção alterada',s:'o passo é fixar o contrato, não refazer o site',auto:null}
+];
+var NAO_LI=['carrodogolpe index','lista de feeds','player do carrodogolpe','catálogo de 7 mil línguas','1.1.64','1.1.65','1.1.66','harness','ci-local.mjs','tests/','musica.js','cdn.js','manga.js','sw.js','qualidade.js','multilingue.js','local-ia.js','layout.js','exportar.js','zip.js'];
+var state={caps:Object.assign({},DEFAULT_CAPS),strict:true,feedText:'',nodeOut:'',marks:{},preset:'valido'};
+try{var raw=localStorage.getItem(STORE);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){
+  if(p.caps)CAP_KEYS.forEach(function(k){if(Number.isFinite(Number(p.caps[k])))state.caps[k]=Number(p.caps[k]);});
+  state.strict=p.strict!==false;state.feedText=typeof p.feedText==='string'?p.feedText:'';state.nodeOut=typeof p.nodeOut==='string'?p.nodeOut:'';
+  state.marks=p.marks&&typeof p.marks==='object'?p.marks:{};state.preset=typeof p.preset==='string'?p.preset:'valido';
+}}}catch(e){}
+if(!state.feedText)state.feedText=JSON.stringify(mkFeed(6),null,2);
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
+var toastTimer=0;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('on');},2400);}
+function fallbackCopy(text){try{var ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();var ok=!!document.execCommand&&document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}}
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return fallbackCopy(text);});return Promise.resolve(fallbackCopy(text));}
+function download(name,text,type){var b=new Blob([text],{type:type||'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
+/* teste real do repo, mesma origem */
+var TEST_FILE='';
+fetch('tools/feed-contract.mjs').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){TEST_FILE=t;$('#testCode').textContent=t;}).catch(function(){$('#testCode').textContent='Não consegui carregar tools/feed-contract.mjs aqui. Baixe do repositório: github.com/gucras0/carrodogolpe.com/blob/main/tools/feed-contract.mjs';});
+function dlTest(){if(TEST_FILE){download('feed-contract.mjs',TEST_FILE,'text/javascript;charset=utf-8');toast('feed-contract.mjs baixado → tools/');}else toast('teste ainda carregando');}
+$('#dlTest').addEventListener('click',dlTest);$('#dlTestTop').addEventListener('click',dlTest);
+$('#copyTest').addEventListener('click',function(){copyText(TEST_FILE).then(function(ok){toast(ok?'teste copiado':'não consegui copiar aqui');});});
+$('#copyRun').addEventListener('click',function(){copyText('node tools/feed-contract.mjs').then(function(ok){toast(ok?'comando copiado':'não consegui copiar aqui');});});
+
+function paintControls(){
+  Object.keys(CTL_MAP).forEach(function(short){var key=CTL_MAP[short],v=state.caps[key],n=$('#c-'+short),r=$('#r-'+short),lab=$('#v-'+short);
+    if(n&&document.activeElement!==n)n.value=v;if(r&&document.activeElement!==r)r.value=v;if(lab)lab.textContent=v;});
+  $('#c-strict').checked=state.strict;
+}
+function bindControls(){
+  Object.keys(CTL_MAP).forEach(function(short){var key=CTL_MAP[short],n=$('#c-'+short),r=$('#r-'+short);
+    var apply=function(val){var num=Math.round(Number(val));if(!Number.isFinite(num))return;num=Math.min(Number(n.max),Math.max(Number(n.min),num));state.caps[key]=num;persist();paintControls();run();};
+    n.addEventListener('input',function(e){apply(e.target.value);});r.addEventListener('input',function(e){apply(e.target.value);});});
+  $('#c-strict').addEventListener('change',function(e){state.strict=e.target.checked;persist();run();});
+}
+$('#capsReset').addEventListener('click',function(){state.caps=Object.assign({},DEFAULT_CAPS);state.strict=true;persist();paintControls();run();toast('tetos de volta ao padrão');});
+$('#capsRandom').addEventListener('click',function(){var rnd=function(a,b){return a+Math.floor(Math.random()*(b-a+1));};
+  state.caps={items:rnd(20,120),sources:rnd(4,40),title:rnd(80,240),summary:rnd(120,400),url:rnd(160,480),bytes:rnd(24000,200000),fold:rnd(4,24),nodesPerItem:rnd(4,10)};
+  persist();paintControls();run();toast('tetos sorteados — confira o veredito');});
+$('#capsExport').addEventListener('click',function(){download('feed-caps.json',JSON.stringify(Object.assign({},state.caps,{strictOrder:state.strict}),null,2)+'\n','application/json;charset=utf-8');toast('feed-caps.json baixado → fixtures/');});
+$('#feedExport').addEventListener('click',function(){download('feeds.sample.json',state.feedText.trim()+'\n','application/json;charset=utf-8');toast('feeds.sample.json baixado → fixtures/');});
+function paintPresets(){
+  var box=$('#presets');box.innerHTML='';
+  PRESETS.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='chip'+(p.bad?' bad':'')+(state.preset===p.id?' on':'');b.textContent=p.label;
+    b.addEventListener('click',function(){state.preset=p.id;state.feedText=JSON.stringify(p.make(),null,2);$('#feedIn').value=state.feedText;persist();paintPresets();run();});
+    box.append(b);});
+}
+var lastMarkup='';
+function setMetric(id,value,cls){var el=$('#'+id);el.className='metric '+cls;el.querySelector('.n').textContent=value;}
+function run(){
+  var text=state.feedText,rulesBox=$('#rules'),issuesBox=$('#issues'),v=$('#verdict'),grid=$('#newsGrid'),empty=$('#newsEmpty');
+  rulesBox.innerHTML='';issuesBox.innerHTML='';issuesBox.hidden=true;grid.innerHTML='';lastMarkup='';$('#markupCode').textContent='';
+  if(text.length>2000000){v.className='verdict bad';v.textContent='JSON acima de 2 MB: cole uma edição, não o arquivo inteiro do feed histórico.';
+    setMetric('m-bytes','—','bad');setMetric('m-items','—','bad');setMetric('m-cards','0','info');setMetric('m-nodes','0','info');empty.hidden=false;$('#editionLabel').textContent='edição —';return;}
+  var feed=null,parseErr='';
+  try{feed=JSON.parse(text);}catch(e){parseErr=String(e.message||e);}
+  if(parseErr){v.className='verdict bad';v.textContent='JSON inválido: '+parseErr;
+    setMetric('m-bytes',new Blob([text]).size,'bad');setMetric('m-items','—','bad');setMetric('m-cards','0','info');setMetric('m-nodes','0','info');
+    empty.hidden=false;$('#editionLabel').textContent='edição —';return;}
+  var bytes=new Blob([JSON.stringify(feed)]).size,issues=validateFeed(feed,state.caps,state.strict),overBudget=bytes>state.caps.bytes;
+  var markup=firstPaint(feed,state.caps),a=auditMarkup(markup,state.caps);
+  lastMarkup=markup;$('#markupCode').textContent=markup||'(sem cartões)';
+  setMetric('m-bytes',bytes,overBudget?'bad':'ok');
+  setMetric('m-items',(feed.items||[]).length,(feed.items||[]).length>state.caps.items?'bad':'ok');
+  setMetric('m-cards',a.cards,a.cards>state.caps.fold?'bad':'info');
+  setMetric('m-nodes',a.nodes,a.nodes>state.caps.fold*state.caps.nodesPerItem?'bad':'info');
+  var rows=[{label:'schema fechado + tetos + dedupe + ordem',pass:issues.length===0,ct:issues.length?issues.length+' problema(s)':'limpo'},
+            {label:'JSON dentro do orçamento de bytes',pass:!overBudget,ct:bytes+' / '+state.caps.bytes}]
+    .concat(a.checks.map(function(c){return{label:c.label,pass:c.pass,ct:c.pass?'ok':'falhou'};}));
+  rows.forEach(function(r){var d=document.createElement('div');d.className='rule '+(r.pass?'pass':'fail');
+    d.innerHTML='<span class="led"></span><span class="nm"></span><span class="ct"></span>';
+    d.querySelector('.nm').textContent=r.label;d.querySelector('.ct').textContent=r.ct;rulesBox.append(d);});
+  var allOk=issues.length===0&&!overBudget&&a.checks.every(function(c){return c.pass;});
+  v.className='verdict '+(allOk?'ok':'bad');
+  v.textContent=allOk?'contrato ok · '+bytes+' bytes · '+a.cards+' cartões · '+a.nodes+' nós · '+a.imgs+' imagem(ns) na dobra'
+    :'contrato reprovado · '+(issues.length+(overBudget?1:0)+a.checks.filter(function(c){return !c.pass;}).length)+' ponto(s) — leia abaixo antes de publicar';
+  if(issues.length){issuesBox.hidden=false;issues.slice(0,20).forEach(function(t){var li=document.createElement('li');li.textContent=t;issuesBox.append(li);});
+    if(issues.length>20){var more=document.createElement('li');more.textContent='…e mais '+(issues.length-20)+' problema(s).';issuesBox.append(more);}}
+  var fold=(feed.items||[]).slice(0,state.caps.fold);
+  $('#editionLabel').textContent='edição '+(feed.edition||'—');
+  if(!fold.length){empty.hidden=false;}else{empty.hidden=true;
+    fold.forEach(function(it){
+      var art=document.createElement('article');art.className='ncard';
+      if(it.thumb){var th=document.createElement('span');th.className='thumb';var lbl=document.createElement('span');lbl.textContent='320×180 · lazy · async';th.append(lbl);art.append(th);}
+      var body=document.createElement('div');body.className='body';
+      var h=document.createElement('h4');h.textContent=String(it.title||'(sem título)');
+      var p=document.createElement('p');p.textContent=String(it.summary||'');
+      var meta=document.createElement('div');meta.className='meta';
+      var t1=document.createElement('span');t1.textContent=String(it.published||'').replace('T',' ').replace('.000Z','');
+      var t2=document.createElement('span');t2.textContent=String(it.topic||'—');
+      meta.append(t1,t2);body.append(h,p,meta);art.append(body);grid.append(art);
+    });}
+}
+var feedTimer=0;
+$('#feedIn').addEventListener('input',function(e){state.feedText=e.target.value;state.preset='';persist();paintPresets();clearTimeout(feedTimer);feedTimer=setTimeout(run,140);});
+$('#toggleMarkup').addEventListener('click',function(){var w=$('#markupWrap');w.hidden=!w.hidden;this.textContent=w.hidden?'Ver markup gerado':'Ocultar markup';});
+$('#copyMarkup').addEventListener('click',function(){copyText(lastMarkup).then(function(ok){toast(ok?'markup copiado':'não consegui copiar aqui');});});
+
+var lastParse=null;
+function parseOut(text){
+  var rows=[],okN=0,badN=0,sha='',verdict='',fixtureWarn=false;
+  String(text||'').split(/\r?\n/).forEach(function(l){
+    var t=l.trim();if(!t)return;
+    if(/^ok\s+/i.test(t)){okN++;rows.push({kind:'ok',text:t.replace(/^ok\s+/i,'')});return;}
+    if(/^FALHA/i.test(t)){badN++;rows.push({kind:'bad',text:t.replace(/^FALHA\s*/i,'')});return;}
+    var m=t.match(/sha256\(primeiro paint\)=([a-f0-9]{64})/i);
+    if(m){sha=m[1].toLowerCase();rows.push({kind:'ok',text:'sha256 = '+sha.slice(0,16)+'…'});return;}
+    if(/^fixture ausente/i.test(t)){fixtureWarn=true;rows.push({kind:'bad',text:'fixture ausente — amostra embutida não conta como edição real'});return;}
+    if(/^caps ausente/i.test(t)){rows.push({kind:'info',text:'caps padrão — exporte feed-caps.json da página'});return;}
+    if(/^contrato do feed ok/i.test(t)){verdict='pass';rows.push({kind:'ok',text:'contrato do feed ok'});return;}
+    if(/^FALHOU/i.test(t)){verdict='fail';rows.push({kind:'bad',text:t});return;}
+    rows.push({kind:'info',text:t});
+  });
+  if(!verdict&&rows.length)verdict=badN?'fail':(okN?'pass':'');
+  return {rows:rows,okN:okN,badN:badN,sha:sha,verdict:verdict,fixtureWarn:fixtureWarn,any:rows.length>0};
+}
+function provedSet(p){
+  var names=p.rows.filter(function(r){return r.kind==='ok';}).map(function(r){return r.text.toLowerCase();});
+  var has=function(re){return names.some(function(n){return re.test(n);});};
+  return {exit:p.verdict==='pass'&&!p.fixtureWarn,schema:has(/schema fechado/)&&!p.fixtureWarn,budget:has(/orcamento/),
+    deter:has(/deterministico/)&&!!p.sha,clean:has(/sem script/)&&has(/sem iframe/)&&has(/sem handler/)&&has(/sem src vazio/),
+    img:has(/lazy/)&&has(/async/),fold:has(/dobra limitada/)&&has(/nos do primeiro paint/)};
+}
+function paintResult(){
+  var p=parseOut(state.nodeOut);lastParse=p;
+  var v=$('#bigVerdict'),big=$('#bigVerdictTitle'),meta=$('#bigVerdictMeta');
+  if(!p.any){v.className='big-verdict idle';big.textContent='sem saída';meta.textContent='Cole o stdout e toque em conferir.';}
+  else if(p.verdict==='pass'&&!p.fixtureWarn){v.className='big-verdict pass';big.textContent='contrato do feed ok';meta.textContent=p.okN+' invariante(s) ok · 0 falha'+(p.sha?' · sha256 '+p.sha:'');}
+  else{v.className='big-verdict fail';big.textContent=p.fixtureWarn?'fixture ausente':'falhou';meta.textContent=p.badN+' falha(s) · '+p.okN+' ok'+(p.sha?' · sha256 '+p.sha:'')+' — leia as linhas antes de publicar.';}
+  var box=$('#parsed');box.innerHTML='';
+  p.rows.forEach(function(r){var d=document.createElement('div');d.className='pl'+(r.kind==='ok'?' ok':r.kind==='bad'?' bad':'');
+    var s1=document.createElement('span');s1.textContent=r.kind==='ok'?'✓':r.kind==='bad'?'✗':'▸';
+    var s2=document.createElement('span');s2.textContent=r.text;d.append(s1,s2);box.append(d);});
+  paintCriteria();
+}
+$('#parseBtn').addEventListener('click',function(){state.nodeOut=$('#nodeOut').value;persist();paintResult();toast(lastParse&&lastParse.any?'saída conferida':'nada para conferir ainda');});
+$('#clearOut').addEventListener('click',function(){state.nodeOut='';$('#nodeOut').value='';persist();paintResult();});
+$('#nodeOut').addEventListener('input',function(e){state.nodeOut=e.target.value;persist();});
+function paintCriteria(){
+  var box=$('#criteria');box.innerHTML='';var proved=lastParse?provedSet(lastParse):{};
+  CRITERIA.forEach(function(c){
+    var row=document.createElement('div');row.className='pubrow'+(state.marks[c.id]?' done':'');
+    var input=document.createElement('input');input.type='checkbox';input.checked=!!state.marks[c.id];input.id='crit-'+c.id;
+    var lbl=document.createElement('label');lbl.className='lbl';lbl.setAttribute('for',input.id);
+    var b=document.createElement('b');b.textContent=c.t;
+    var s=document.createElement('small');s.textContent=c.s+(c.auto&&proved[c.auto]?' · provado pela saída colada':'');
+    lbl.append(b,s);
+    input.addEventListener('change',function(){state.marks[c.id]=input.checked;persist();paintCriteria();});
+    row.append(input,lbl);
+    if(c.auto&&proved[c.auto]){var tag=document.createElement('span');tag.className='pill green';tag.textContent='saída';row.append(tag);}
+    box.append(row);
+  });
+  var n=CRITERIA.filter(function(c){return state.marks[c.id];}).length;
+  var chip=$('#doneCount');chip.textContent=n+'/'+CRITERIA.length;chip.className='pill '+(n===CRITERIA.length?'green':'amber');
+  $('#doneBar').style.width=Math.round(n/CRITERIA.length*100)+'%';
+}
+$('#markProved').addEventListener('click',function(){
+  if(!lastParse||!lastParse.any){toast('cole e confira a saída primeiro');return;}
+  var proved=provedSet(lastParse),n=0;
+  CRITERIA.forEach(function(c){if(c.auto&&proved[c.auto]&&!state.marks[c.id]){state.marks[c.id]=true;n++;}});
+  persist();paintCriteria();toast(n?n+' item(ns) marcado(s) pela saída':'nada novo que a saída prove');
+});
+$('#resetCriteria').addEventListener('click',function(){state.marks={};persist();paintCriteria();toast('critério desmarcado');});
+(function(){var box=$('#naoli');NAO_LI.forEach(function(n){var s=document.createElement('span');s.className='pill red';s.textContent='não li · '+n;box.append(s);});})();
+function report(){
+  var p=lastParse||parseOut(state.nodeOut),n=CRITERIA.filter(function(c){return state.marks[c.id];}).length;
+  var feed=null,err='';try{feed=JSON.parse(state.feedText);}catch(e){err=String(e.message||e);}
+  var issues=feed?validateFeed(feed,state.caps,state.strict):['JSON inválido: '+err];
+  var md='# Contrato do feed — carrodogolpe\n\n';
+  md+='- Artefato: `fixtures/feeds.sample.json` + `fixtures/feed-caps.json` → `node tools/feed-contract.mjs`.\n';
+  md+='- Tetos (orçamento escolhido, não medição): `'+JSON.stringify(state.caps)+'` · ordem estrita: '+state.strict+'.\n';
+  md+='- Base citada com linha: **1.1.63** (87 partes lidas). carrodogolpe: não li.\n';
+  md+='- Nada foi executado por esta página além do validador local; o resultado Node abaixo é o stdout colado por você.\n\n';
+  md+='## Validação local desta edição\n\n';
+  md+=issues.length?issues.slice(0,20).map(function(t){return '- '+t;}).join('\n')+'\n':'- sem problema de schema/teto/ordem.\n';
+  md+='\n## Saída Node conferida\n\n';
+  md+=p.any?('- veredito: **'+(p.verdict==='pass'&&!p.fixtureWarn?'contrato do feed ok':'falhou')+'**\n- ok: '+p.okN+' · falhas: '+p.badN+'\n'+(p.sha?'- sha256(primeiro paint): `'+p.sha+'`\n':'')):'- nenhuma saída colada ainda.\n';
+  md+='\n## Critério de pronto ('+n+'/'+CRITERIA.length+')\n\n';
+  CRITERIA.forEach(function(c){md+='- ['+(state.marks[c.id]?'x':' ')+'] '+c.t+' — '+c.s+'\n';});
+  md+='\n## Limites\n\n- Não prova fps, LMK, heap real, tempo de primeiro paint, nada em Android.\n- Não prova CORS dos feeds nem que as 7 mil línguas estão lazy: não li.\n- Não li: '+NAO_LI.join(', ')+'.\n';
+  return md;
+}
+$('#expMd').addEventListener('click',function(){download('contrato-feed.md',report(),'text/markdown;charset=utf-8');toast('relatório .md baixado');});
+$('#expJson').addEventListener('click',function(){var p=lastParse||parseOut(state.nodeOut);
+  download('contrato-feed.json',JSON.stringify({artefato:['tools/feed-contract.mjs','fixtures/feeds.sample.json','fixtures/feed-caps.json'],caps:state.caps,strictOrder:state.strict,baseCitada:'1.1.63',executado_por_esta_pagina:false,saida:{veredito:p.verdict||null,ok:p.okN,falhas:p.badN,sha256:p.sha||null,fixtureAusente:p.fixtureWarn},criterio:CRITERIA.map(function(c){return{id:c.id,texto:c.t,feito:!!state.marks[c.id]};}),nao_li:NAO_LI},null,2),'application/json;charset=utf-8');
+  toast('estado .json baixado');});
+$('#copyMd').addEventListener('click',function(){copyText(report()).then(function(ok){toast(ok?'relatório copiado':'não consegui copiar aqui');});});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in');});},{threshold:.1});
+  $$('.reveal').forEach(function(el){io.observe(el);});
+  var nio=new IntersectionObserver(function(es){es.forEach(function(x){
+    if(x.isIntersecting)$$('#nav a').forEach(function(a){var on=a.getAttribute('href')==='#'+x.target.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  });},{rootMargin:'-45% 0px -50% 0px'});
+  $$('main section').forEach(function(s){nio.observe(s);});
+}else{$$('.reveal').forEach(function(el){el.classList.add('in');});}
+var ticking=false;
+addEventListener('scroll',function(){if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){var y=scrollY,d=document.documentElement,max=Math.max(1,d.scrollHeight-innerHeight);
+    $('#prog').style.width=Math.min(100,Math.max(0,y/max*100))+'%';ticking=false;});
+},{passive:true});
+$('#feedIn').value=state.feedText;$('#nodeOut').value=state.nodeOut;
+bindControls();paintControls();paintPresets();run();paintResult();
+})();
+</script>
+</body>
+</html>

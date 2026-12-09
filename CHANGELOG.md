@@ -1,3 +1,8 @@
+## 1.10.0 — 09/12/2026
+
+- Página contrato-feed.html (Gustavo, 19:54): validador ao vivo do contrato do feed — tetos ajustáveis, presets de defeito, primeiro paint, conferência de stdout do Node, critério de pronto, arquitetura e limites. Adaptada: CSP restritiva própria, fontes do sistema (sem CDN), teste real carregado de tools/feed-contract.mjs (mesma origem), link no rodapé, sitemap e shell offline.
+- tools/feed-contract.mjs agora lê fixtures/feed-caps.json (exportável da página) e strictOrder.
+
 
 ## 1.9.0 — 09/12/2026
 

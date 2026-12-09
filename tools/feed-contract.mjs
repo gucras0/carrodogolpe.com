@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CAPS = { items: 60, sources: 24, title: 160, summary: 240, url: 300, bytes: 96000, fold: 12, nodesPerItem: 6 };
+const DEFAULT_CAPS = { items: 60, sources: 24, title: 160, summary: 240, url: 300, bytes: 96000, fold: 12, nodesPerItem: 6 };
+const CAPS_FILE = join(ROOT, 'fixtures', 'feed-caps.json');
+const CAPS = existsSync(CAPS_FILE) ? { ...DEFAULT_CAPS, ...JSON.parse(readFileSync(CAPS_FILE, 'utf8')) } : DEFAULT_CAPS;
+const STRICT = CAPS.strictOrder !== false;
 const TOP = ['v','edition','sources','items'];
 const SRC = ['id','title','url','lang'];
 const ITEM = ['id','source','title','url','published','summary','thumb','topic','lang'];
@@ -41,8 +44,10 @@ function validateFeed(f) {
     if (seen.has(it.url)) bad.push('item ' + i + ': url duplicada');
     seen.add(it.url);
   });
-  const want = [...(f.items || [])].sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  if (want.map(x => x.url).join('|') !== (f.items || []).map(x => x.url).join('|')) bad.push('ordem nao deterministica');
+  if (STRICT) {
+    const want = [...(f.items || [])].sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    if (want.map(x => x.url).join('|') !== (f.items || []).map(x => x.url).join('|')) bad.push('ordem nao deterministica');
+  }
   return bad;
 }
 

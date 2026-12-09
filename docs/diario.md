@@ -78,3 +78,13 @@ Implementação: hero.svg/thumb-fallback.svg arte própria AGPL; curadoria og:im
 ## 09/12/2026 — mosaico + CD (1.9.0)
 
 Problema: Gustavo pediu muitas imagens dos RSS para as pessoas olharem e entenderem o carro do golpe, e a ligação com o CD. Decisão: mosaico 2/3 colunas reaproveitando thumbs og/media já extraídas, agora todas as imagens por item do RSS; teto 24, lazy, crédito/link, fallback. Sem copiar galeria de imprensa. Seção nova explica Defcon Stingray no Carnaval 2027 e a música de fundo. Template exato segue pendente de aprovação — nenhum arquivo do repo do template copiado.
+
+## 09/12/2026 — página do contrato do feed (1.10.0)
+
+**Pedido.** Gustavo mandou a página completa do contrato do feed (19:54) para publicar no carrodogolpe, coordenando com o mosaico de imagens (1.9.0, já no ar).
+
+**Implementação.** contrato-feed.html com o conteúdo dele: hero/pipeline, invariantes, validador ao vivo (tetos com slider+number, presets válido/defeitos, métricas, regras, primeiro paint em papel, markup gerado), teste, conferência de stdout, critério de pronto 0/8, arquitetura Android sem servidor e limites/não-li. Adaptações registradas: fontes externas jsdelivr removidas (CSP do site barraria) → fontes do sistema + CSP restritiva própria (connect-src só mesma origem); o código do teste não é cópia embutida — a página busca tools/feed-contract.mjs da mesma origem para exibir/copiar/baixar, então nunca diverge do repo; versão v1.10.0 no selo. Link no rodapé do index, sitemap e shell do service worker (cache 1.10.0). tools/feed-contract.mjs passou a ler fixtures/feed-caps.json + strictOrder, que a página exporta.
+
+**Testes.** JS inline compilado, contrato do feed exit 0, ci-local com checagens da página nova.
+
+**Limites.** Não prova Android/fps/CORS; feed committed em runtime segue próximo passo; reteste no aparelho pendente.
