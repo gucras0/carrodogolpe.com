@@ -47,13 +47,40 @@ iframe{width:100%;height:152px;border:0;border-radius:12px;margin-top:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px}.chip.on{background:var(--ac);color:#111;font-weight:700}
 #musicBox{position:fixed;right:10px;bottom:10px;width:200px;height:200px;z-index:5;border-radius:12px;overflow:hidden;opacity:.92;box-shadow:0 4px 24px rgba(0,0,0,.6)}#musicBox iframe{width:200px;height:200px;margin:0}
 main{padding-bottom:230px}
+
+/* millennial news look v1.4.0 */
+body{background:linear-gradient(180deg,#111 0,#0d1117 220px)}
+.ticker{background:#c00;color:#fff;font-weight:800;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:14px;letter-spacing:.02em}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:12px}}
+.mast{border-bottom:6px solid var(--ac);padding:18px 0 16px;margin-bottom:16px}
+.mast h1{font-size:clamp(42px,11vw,76px);line-height:.92;letter-spacing:-.04em;text-transform:lowercase;font-weight:900;margin:6px 0}
+.kicker{color:#fff;background:#c00;display:inline-block;padding:4px 10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:12px;border-radius:4px}
+.dek{font-size:clamp(18px,4.5vw,24px);font-weight:650;line-height:1.3;color:#fff}
+.playrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+#playBtn{background:var(--gr);color:#04140a;font-size:18px;border-radius:999px;padding:14px 22px;box-shadow:0 6px 24px rgba(126,231,135,.35)}
+h2{font-size:clamp(24px,6vw,34px);letter-spacing:-.02em;border-left:8px solid #c00;padding-left:10px;margin-top:36px}
+.news{display:grid;gap:12px}
+.news li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:14px;padding:16px}
+.news li:first-child{border-top:4px solid #c00}
+.news li:first-child a{font-size:clamp(22px,6vw,32px);line-height:1.1}
+.news a{color:#fff}
+.card{border-radius:16px}
+.chip{font-weight:700}
+button{min-height:48px}
 </style>
 </head>
 <body>
+<div class="ticker" aria-label="Últimas"><span>URGENTE · carro do golpe · ERB fake · IMSI catcher · Defcon · cibersegurança · São Paulo · Rauls · não clique em SMS de banco · desligue o 2G ·</span></div>
 <main aria-label="Notícias de cibersegurança e carro do golpe">
-<p class="tag">agregador de notícias · utilidade pública</p>
+<header class="mast">
+<p class="kicker">Ao vivo · utilidade pública</p>
 <h1>carro<span class="ac">do</span>golpe.com</h1>
-<p class="sub">Todas as notícias sobre o <b>carro do golpe</b>: o veículo com antena falsa de celular (ERB fake) que dispara SMS fraudulentos fingindo ser banco. Curadoria com fonte e data, mais busca ao vivo quando a rede deixa.</p>
+<p class="dek">O carro que sequestra seu celular e finge ser seu banco. Todas as notícias, histórico e defesa — com a música da Rubik's Cube Human Rights tocando.</p>
+<div class="playrow"><button id="playBtn" type="button">▶ Play — música da banda</button><a href="#live"><button class="ghost" type="button">Últimas notícias ↓</button></a></div>
+<p class="sub">Agregador RSS processado no seu aparelho: carro do golpe, IMSI catcher, Defcon, cibersegurança e São Paulo. Curadoria com fonte e data, 7.000 línguas, código aberto AGPL.</p>
+</header>
 
 <div class="card alert"><b>Recebeu SMS de banco com link ou telefone de “central”?</b> Não clique, não ligue para o número da mensagem. Abra o app do seu banco ou ligue para o número atrás do cartão. Banco não pede senha nem código por SMS.</div>
 
@@ -152,7 +179,7 @@ var NEWS=[
 {t:"Polícia desativa “carro do SMS” que envia mensagens falsas; como funciona o golpe?",s:"TecMundo",d:"2025-09",u:"https://apostas.tecmundo.com.br/seguranca/406975-policia-desativa-carro-do-sms-que-envia-mensagens-falsas-como-funciona-o-golpe.htm",r:"Explica o carro do golpe passo a passo a partir da operação do 42º DP."},
 {t:"Polícia desativa “carro do golpe de SMS” que funcionava para fraudes",s:"Viva",d:"2025-09-12",u:"https://viva.com.br/noticias/policia-desativa-carro-do-golpe-de-sms-que-funcionava-para-fraudes.html",r:"Motorista preso na zona leste; falsa central pegava dados bancários das vítimas."},
 {t:"Anatel desativa quinta “ERB Fake” em São Paulo/SP",s:"Anatel (gov.br)",d:"2025-07-15",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desativa-quinta-erb-fake-em-sao-paulo-sp",r:"Antena no 13º andar perto de Congonhas; quinta desativação do ano na capital."},
-{t:"Anatel desativa mais uma antena falsa usada para golpes via SMS",s:"Tecnoblog",d:"2025-07-15",u:"https://tecnoblog.net/noticias/anatel-desativa-mais-uma-antena-falsa-usada-para-golpes-via-sms/",r:"Caso Congonhas e o histórico: em jul/2024 um Jeep Renegade com ERB clandestina foi preso."}
+{t:"Anatel desativa mais uma antena falsa usada para golpes via SMS",s:"Tecnoblog",d:"2025-07-15",u:"https://tecnoblog.net/noticias/anatel-desativa-mais-uma-antena-falsa-usada-para-golpes-via-sms/",r:"Caso Congonhas e o histórico: em jul/2024 um Jeep Renegade com ERB clandestina foi preso."},
 {t:"'Rauls': série da Netflix expõe a cultura do golpe digital no Brasil",s:"UOL Splash",d:"2026-12-09",u:"https://www.uol.com.br/splash/noticias/2026/12/09/rauls-serie-da-netflix-expoe-a-cultura-do-golpe-digital-no-brasil.htm",r:"Estreia de RAULS (8 episódios): Tropa dos 7, periferia de SP, golpes digitais — cultura, sem glorificar; contexto educacional."},
 {t:"Anatel desarticula mais uma estação clandestina de ERB Fake em São Paulo",s:"Anatel (gov.br)",d:"2026-02-24",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-mais-uma-estacao-clandestina-de-erb-fake-em-sao-paulo",r:"Vila Mariana/Rua Vergueiro, prisão em flagrante; primeira apreensão de 2026 em SP, após sete em 2025."},
 {t:"Anatel apreende, em São Paulo, equipamento clandestino de envio de SMS (ERB Fake)",s:"Anatel (gov.br)",d:"2025-05-23",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-apreende-em-sao-paulo-equipamento-clandestino-de-envio-de-sms-erb-fake-utilizado-para-aplicar-golpes",r:"Edifício perto da estação Paraíso do Metrô; terceira apreensão na Grande SP em 2025."},
@@ -271,6 +298,7 @@ $("musicOn").addEventListener("change",function(e){
  if(e.target.checked){loadMusic();if(ytReady)ytPlayer.playVideo();}
  else if(ytReady)ytPlayer.pauseVideo();
 });
+$("playBtn").addEventListener("click",function(){var c=$("musicOn");c.checked=true;$("musicBox").style.display="";loadMusic();soundOn=true;if(ytReady&&ytPlayer){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.playVideo();}this.textContent="♪ Tocando — Rubik's Cube Human Rights";});
 loadMusic();
 /* ===== Traduzir no aparelho: 37 + 386 + ~7.000 ISO 639-3 livre ===== */
 var origTexts=null,langLoaded=false;

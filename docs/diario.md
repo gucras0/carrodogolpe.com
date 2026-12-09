@@ -47,3 +47,10 @@
 **Implementação.** Linha do tempo gerada da curadoria verificada; entradas novas só com URL conferida (UOL Splash RAULS estreia 09/12/2026 — série Netflix, Tropa dos 7, periferia SP, contexto educacional sem glorificar; Anatel Vila Mariana 24/02/2026; Anatel Paraíso 23/05/2025). Chips RSS: Rauls/Tropa do Raul, São Paulo golpes/central móvel, SP crime eletrônico/cibernético — 9 temas, dedupe/auto-refresh mantidos. Comentários: links de busca pública Reddit/YouTube/Google News, sem scraping privado nem spam, aviso boato≠notícia. Mantidos 7.000 línguas e música.
 
 **Limites.** Histórico completo é meta (curadoria datada + RSS cobre o novo); comentários são links de busca, não conteúdo raspado; reteste Android e criação do repo pendentes.
+
+## 09/12/2026 19:44 — visual millennial de site de notícia (1.4.0)
+
+**Pedido.** Melhorar com play e cara de site de notícia millennial.
+**Implementação.** Ticker vermelho URGENTE (respeita reduced-motion), masthead com manchete gigante, dek forte, botão Play verde em destaque ligando a música da banda, notícias em cards com primeira manchete maior, títulos de seção com barra vermelha. Mantidos KISS/leve/RSS 9 temas/7.000 línguas/AGPL/Android primeiro. Corrigida vírgula faltante no array NEWS que quebrava o JS.
+**Testes.** JS node --check, ci-local.
+**Limites.** Reteste visual no Android pendente.

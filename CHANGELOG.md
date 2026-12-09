@@ -1,3 +1,8 @@
+## 1.4.0 — 09/12/2026
+
+- Visual millennial de site de notícia: ticker URGENTE, masthead/manchete gigante, botão Play da banda em destaque, notícias em cards, primeira manchete maior.
+- Correção: vírgula faltante no array de notícias.
+
 ## 1.3.0 — 09/12/2026
 
 - Histórico: linha do tempo da curadoria verificada (antiga→nova) + 3 entradas verificadas novas (UOL RAULS 09/12/2026, Anatel SP 24/02/2026 e 23/05/2025).
