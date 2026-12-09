@@ -1,4 +1,8 @@
 
+## 1.8.0 — 09/12/2026
+
+- Imagens: hero próprio SVG, thumbs da própria notícia (og:image curadoria 8/10; RSS media:content/media:thumbnail/enclosure/img da descrição ao vivo), lazy 640×360, crédito Foto: fonte, fallback arte própria, sem galeria/foto de imprensa copiada.
+
 ## 1.7.0 — 09/12/2026
 
 - Template escolhido pelo Gustavo: NEWSROOM news-portal (uiuxlabz MIT). Barra sticky data/busca, denúncia segura, print CSS. Sem copiar peso.

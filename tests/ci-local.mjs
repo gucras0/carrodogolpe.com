@@ -32,5 +32,7 @@ const ling=readFileSync(join(root,"linguas.js"),"utf8");
 ok(ling.includes("pt-BR|português") && ling.indexOf("gn|guarani")<ling.indexOf("en|inglês"), "37 do projeto pt>gn>en primeiro");
 ok((ling.match(/\|/g)||[]).length>=700, "catálogo 386 línguas");
 for (const x of ["Histórico — linha do tempo",'id="timeline"',"Comentários na internet","reddit.com/search","youtube.com/results","sem raspar comentário privado","UOL Splash"]) ok(html.includes(x), "histórico/comentários: "+x);
+for (const x of ["hero.svg","thumb-fallback.svg","media:content","media:thumbnail","enclosure","og:image","Foto: ","loading=\"lazy\"","width=\"640\""]) ok(html.includes(x), "imagens: "+x);
+ok((html.match(/img:"https/g)||[]).length>=8, "curadoria com thumbs da fonte");
 console.log(fail ? "\n"+fail+" falha(s)" : "\nci-local verde");
 process.exit(fail ? 1 : 0);

@@ -12,12 +12,12 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="carrodogolpe.com — cibersegurança, carro do golpe e IMSI catcher">
 <meta property="og:description" content="Notícias de cibersegurança: carro do golpe, IMSI catcher, Defcon, golpes de SMS e banco digital. Como funciona e como se proteger.">
-<meta property="og:url" content="https://gucras0.github.io/carrodogolpe.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://gucras0.github.io/carrodogolpe.com/"><meta property="og:image" content="https://gucras0.github.io/carrodogolpe.com/hero.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gucras0.github.io/carrodogolpe.com/hero.svg">
 <meta name="twitter:title" content="carrodogolpe.com — cibersegurança e carro do golpe">
 <meta name="twitter:description" content="Agregador RSS de cibersegurança: IMSI catcher, Defcon, golpe SMS. Processado no seu aparelho, leve, código aberto AGPL.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"carrodogolpe.com","url":"https://gucras0.github.io/carrodogolpe.com/","inLanguage":"pt-BR","description":"Agregador aberto de notícias de cibersegurança sobre carro do golpe, IMSI catcher e Defcon.","publisher":{"@type":"Organization","name":"Rubik's Cube Human Rights"}}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; script-src 'self' 'unsafe-inline' https://www.youtube.com; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; script-src 'self' 'unsafe-inline' https://www.youtube.com; object-src 'none'; base-uri 'self'">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#9da7b3;--ac:#f4c542;--gr:#7ee787;--rd:#f85149}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
@@ -89,6 +89,9 @@ main{padding-bottom:300px}
 .briefs a{display:flex;gap:12px;align-items:baseline;padding:12px 14px;color:#fff;text-decoration:none;border-bottom:1px solid var(--line);background:var(--card)}
 .briefs a:last-child{border-bottom:0}.briefs .n{font-size:26px;font-weight:900;color:#c00;min-width:30px}
 .briefs small{color:var(--mut);display:block}
+.heroimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;margin:14px 0}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#111}
+figure{margin:0 0 12px}figcaption{color:var(--mut);font-size:12px;margin-top:5px}
 </style>
 </head>
 <body>
@@ -99,7 +102,7 @@ main{padding-bottom:300px}
 <p class="kicker">Ao vivo · utilidade pública</p>
 <h1>carro<span class="ac">do</span>golpe.com</h1>
 <p class="dek">O carro que sequestra seu celular e finge ser seu banco. Todas as notícias, histórico e defesa — com a música da Rubik's Cube Human Rights tocando.</p>
-<div class="playrow"><button id="playBtn" type="button">▶ Play — música da banda</button><a href="#live"><button class="ghost" type="button">Últimas notícias ↓</button></a></div>
+<img class="heroimg" src="hero.svg" width="1200" height="630" alt="Ilustração própria: carro com antena falsa enviando SMS falso" fetchpriority="high"><div class="playrow"><button id="playBtn" type="button">▶ Play — música da banda</button><a href="#live"><button class="ghost" type="button">Últimas notícias ↓</button></a></div>
 <p class="sub">Agregador RSS processado no seu aparelho: carro do golpe, IMSI catcher, Defcon, cibersegurança e São Paulo. Curadoria com fonte e data, 7.000 línguas, código aberto AGPL.</p>
 </header>
 
@@ -189,7 +192,7 @@ main{padding-bottom:300px}
 <div id="musicBox" role="complementary" aria-label="Música de fundo Rubik's Cube Human Rights" title="Rubik's Cube Human Rights — música de fundo"></div>
 
 <footer>
-<p>carrodogolpe.com — projeto aberto sob <a href="LICENSE">GNU AGPL-3.0</a>. Código-fonte: <a href="https://github.com/gucras0/carrodogolpe.com" target="_blank" rel="noopener">github.com/gucras0/carrodogolpe.com</a>. Sem garantia. As notícias são dos veículos citados; este site só agrega links.</p>
+<p>carrodogolpe.com — projeto aberto sob <a href="LICENSE">GNU AGPL-3.0</a>. Código-fonte: <a href="https://github.com/gucras0/carrodogolpe.com" target="_blank" rel="noopener">github.com/gucras0/carrodogolpe.com</a>. Sem garantia. As notícias e miniaturas são dos veículos citados (og:image/RSS da própria matéria, crédito na legenda); sem foto da fonte, arte própria. Este site só agrega links e thumbs.</p>
 <p>Créditos: Gustavo (guca0) · Rubik's Cube Human Rights. Obrigado às IAs que ajudaram a revisar: Muse (Meta), Gemini (Google), Claude (Anthropic), ChatGPT (OpenAI), Qwen (Alibaba). Padrões de layout adaptados do template NEWSROOM (news-portal, escolhido pelo Gustavo) e MERIDIAN da <a href="https://uiuxlabz.github.io/uiuxlabz/" target="_blank" rel="noopener">uiuxlabz</a> (MIT) — ver THIRD-PARTY.md.</p>
 </footer>
 <nav class="bottomnav" aria-label="Navegação rápida"><a href="#ultimas">⚡<br>Últimas</a><a href="#temas">◉<br>Temas</a><button class="play" id="playNav" type="button">▶<br>Play</button><a href="#tradBox">🌍<br>Traduzir</a><a href="#proteger">🛡<br>Proteger</a></nav>
@@ -197,26 +200,27 @@ main{padding-bottom:300px}
 <script>
 "use strict";
 var NEWS=[
-{t:"Anatel desarticula ERB fake em São Paulo",s:"Anatel (gov.br)",d:"2026-06-01",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-erb-fake-em-sao-paulo",r:"Terceira apreensão de 2026 em SP, em Moema: nove no estado e duas no Rio em dois anos."},
-{t:"Multa de até R$ 60 mil: Anatel aperta o cerco contra quem opera redes de celular piratas",s:"Tecnoblog",d:"2026-03-31",u:"https://tecnoblog.net/especiais/multa-de-ate-r-60-mil-anatel-aperta-o-cerco-contra-quem-opera-redes-de-celular-piratas/",r:"Oito ocorrências em 2025 (SP e Rio), multas e como desativar o 2G."},
-{t:"Polícia desativa central móvel do ‘golpe do sms’ e prende motorista na zona leste de SP",s:"Agência SP / SSP-SP",d:"2025-09-10",u:"https://www.agenciasp.sp.gov.br/seguranca-publica/central-movel-do-golpe-do-sms/",r:"O carro do golpe de Itaquera: duas antenas, ~40 mil SMS/hora, raio de 2 km, Muralha Paulista."},
+{t:"Anatel desarticula ERB fake em São Paulo",s:"Anatel (gov.br)",d:"2026-06-01",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-erb-fake-em-sao-paulo",img:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-erb-fake-em-sao-paulo/@@images/image-800-b5d09dba50c68a59ac7d6c1f8c30f18c.jpeg",r:"Terceira apreensão de 2026 em SP, em Moema: nove no estado e duas no Rio em dois anos."},
+{t:"Multa de até R$ 60 mil: Anatel aperta o cerco contra quem opera redes de celular piratas",s:"Tecnoblog",d:"2026-03-31",u:"https://tecnoblog.net/especiais/multa-de-ate-r-60-mil-anatel-aperta-o-cerco-contra-quem-opera-redes-de-celular-piratas/",img:"https://files.tecnoblog.net/wp-content/uploads/2026/03/capa_tbr-ebr-fake-1060x596.png",r:"Oito ocorrências em 2025 (SP e Rio), multas e como desativar o 2G."},
+{t:"Polícia desativa central móvel do ‘golpe do sms’ e prende motorista na zona leste de SP",s:"Agência SP / SSP-SP",d:"2025-09-10",u:"https://www.agenciasp.sp.gov.br/seguranca-publica/central-movel-do-golpe-do-sms/",img:"https://www.agenciasp.sp.gov.br/wp-content/uploads/2025/09/Policia-desativa-central-movel-do-%E2%80%98golpe-do-sms-e-prende-motorista-na-zona-leste-de-SP.jpeg",r:"O carro do golpe de Itaquera: duas antenas, ~40 mil SMS/hora, raio de 2 km, Muralha Paulista."},
 {t:"Polícia desativa “carro do SMS” que envia mensagens falsas; como funciona o golpe?",s:"TecMundo",d:"2025-09",u:"https://apostas.tecmundo.com.br/seguranca/406975-policia-desativa-carro-do-sms-que-envia-mensagens-falsas-como-funciona-o-golpe.htm",r:"Explica o carro do golpe passo a passo a partir da operação do 42º DP."},
-{t:"Polícia desativa “carro do golpe de SMS” que funcionava para fraudes",s:"Viva",d:"2025-09-12",u:"https://viva.com.br/noticias/policia-desativa-carro-do-golpe-de-sms-que-funcionava-para-fraudes.html",r:"Motorista preso na zona leste; falsa central pegava dados bancários das vítimas."},
-{t:"Anatel desativa quinta “ERB Fake” em São Paulo/SP",s:"Anatel (gov.br)",d:"2025-07-15",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desativa-quinta-erb-fake-em-sao-paulo-sp",r:"Antena no 13º andar perto de Congonhas; quinta desativação do ano na capital."},
-{t:"Anatel desativa mais uma antena falsa usada para golpes via SMS",s:"Tecnoblog",d:"2025-07-15",u:"https://tecnoblog.net/noticias/anatel-desativa-mais-uma-antena-falsa-usada-para-golpes-via-sms/",r:"Caso Congonhas e o histórico: em jul/2024 um Jeep Renegade com ERB clandestina foi preso."},
+{t:"Polícia desativa “carro do golpe de SMS” que funcionava para fraudes",s:"Viva",d:"2025-09-12",u:"https://viva.com.br/noticias/policia-desativa-carro-do-golpe-de-sms-que-funcionava-para-fraudes.html",img:"https://viva.com.br/media/_versions/2025/09/carro-do-golpe_widelg.jpeg",r:"Motorista preso na zona leste; falsa central pegava dados bancários das vítimas."},
+{t:"Anatel desativa quinta “ERB Fake” em São Paulo/SP",s:"Anatel (gov.br)",d:"2025-07-15",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desativa-quinta-erb-fake-em-sao-paulo-sp",img:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desativa-quinta-erb-fake-em-sao-paulo-sp/@@images/image-800-b7f242a05159f9cb3c702b58f3a8f176.jpeg",r:"Antena no 13º andar perto de Congonhas; quinta desativação do ano na capital."},
+{t:"Anatel desativa mais uma antena falsa usada para golpes via SMS",s:"Tecnoblog",d:"2025-07-15",u:"https://tecnoblog.net/noticias/anatel-desativa-mais-uma-antena-falsa-usada-para-golpes-via-sms/",img:"https://files.tecnoblog.net/wp-content/uploads/2025/07/deteccao-sinal-erb-fake-anatel.jpeg",r:"Caso Congonhas e o histórico: em jul/2024 um Jeep Renegade com ERB clandestina foi preso."},
 {t:"'Rauls': série da Netflix expõe a cultura do golpe digital no Brasil",s:"UOL Splash",d:"2026-12-09",u:"https://www.uol.com.br/splash/noticias/2026/12/09/rauls-serie-da-netflix-expoe-a-cultura-do-golpe-digital-no-brasil.htm",r:"Estreia de RAULS (8 episódios): Tropa dos 7, periferia de SP, golpes digitais — cultura, sem glorificar; contexto educacional."},
-{t:"Anatel desarticula mais uma estação clandestina de ERB Fake em São Paulo",s:"Anatel (gov.br)",d:"2026-02-24",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-mais-uma-estacao-clandestina-de-erb-fake-em-sao-paulo",r:"Vila Mariana/Rua Vergueiro, prisão em flagrante; primeira apreensão de 2026 em SP, após sete em 2025."},
-{t:"Anatel apreende, em São Paulo, equipamento clandestino de envio de SMS (ERB Fake)",s:"Anatel (gov.br)",d:"2025-05-23",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-apreende-em-sao-paulo-equipamento-clandestino-de-envio-de-sms-erb-fake-utilizado-para-aplicar-golpes",r:"Edifício perto da estação Paraíso do Metrô; terceira apreensão na Grande SP em 2025."},
+{t:"Anatel desarticula mais uma estação clandestina de ERB Fake em São Paulo",s:"Anatel (gov.br)",d:"2026-02-24",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-mais-uma-estacao-clandestina-de-erb-fake-em-sao-paulo",img:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-desarticula-mais-uma-estacao-clandestina-de-erb-fake-em-sao-paulo/@@images/image-800-d0a16d3587c1a9f9ac541344afd8e636.jpeg",r:"Vila Mariana/Rua Vergueiro, prisão em flagrante; primeira apreensão de 2026 em SP, após sete em 2025."},
+{t:"Anatel apreende, em São Paulo, equipamento clandestino de envio de SMS (ERB Fake)",s:"Anatel (gov.br)",d:"2025-05-23",u:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-apreende-em-sao-paulo-equipamento-clandestino-de-envio-de-sms-erb-fake-utilizado-para-aplicar-golpes",img:"https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-apreende-em-sao-paulo-equipamento-clandestino-de-envio-de-sms-erb-fake-utilizado-para-aplicar-golpes/@@images/image-800-5f0aeac486c12380db225ed5e360daa0.png",r:"Edifício perto da estação Paraíso do Metrô; terceira apreensão na Grande SP em 2025."},
 ];
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function thumbHtml(x){var src=x.img||"thumb-fallback.svg";var credit=x.img?("Foto: "+x.s):"Arte própria carrodogolpe.com";return '<figure><img class="thumb" src="'+esc(src)+'" width="640" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.src=\'thumb-fallback.svg\'"><figcaption>'+esc(credit)+'</figcaption></figure>'}
 function fmtDate(d){var p=d.split("-");if(p.length===3)return p[2]+"/"+p[1]+"/"+p[0];return p[1]+"/"+p[0]}
 function render(){
  var q=$("q").value.toLowerCase(),src=$("src").value,yr=$("yr").value,n=0,html="";
  NEWS.forEach(function(x){
   if(src&&x.s!==src)return; if(yr&&x.d.slice(0,4)!==yr)return;
   if(q&&(x.t+" "+x.s+" "+x.r).toLowerCase().indexOf(q)<0)return;
-  n++;html+='<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a><div class="meta"><span class="tag">'+esc(x.s)+'</span>'+fmtDate(x.d)+' — '+esc(x.r)+'</div></li>';
+  n++;html+='<li>'+thumbHtml(x)+'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a><div class="meta"><span class="tag">'+esc(x.s)+'</span>'+fmtDate(x.d)+' — '+esc(x.r)+'</div></li>';
  });
  $("curated").innerHTML=html||'<li>Nenhuma notícia com esse filtro.</li>';
  $("count").textContent=n+" de "+NEWS.length+" notícias na curadoria.";
@@ -254,8 +258,12 @@ function fetchTopic(t){
  return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(txt){
   var doc=new DOMParser().parseFromString(txt,"text/xml"),out=[];
   doc.querySelectorAll("item").forEach(function(it){
-   var ti=it.querySelector("title"),l=it.querySelector("link"),p=it.querySelector("pubDate"),s=it.querySelector("source");
-   if(ti&&l)out.push({t:ti.textContent,u:l.textContent,topic:t.id,topicNome:t.nome,s:s?s.textContent:"",d:p?new Date(p.textContent):null});
+   var ti=it.querySelector("title"),l=it.querySelector("link"),p=it.querySelector("pubDate"),s=it.querySelector("source"),desc=it.querySelector("description");
+   var media=it.getElementsByTagName("media:content")[0]||it.getElementsByTagName("media:thumbnail")[0]||it.querySelector("enclosure");
+   var img=media?(media.getAttribute("url")||""):"";
+   if(!img&&desc){var m=desc.textContent.match(/<img[^>]+src=["']([^"']+)/i);if(m)img=m[1];}
+   if(img&&!/^https:\/\//.test(img))img="";
+   if(ti&&l)out.push({t:ti.textContent,u:l.textContent,img:img,topic:t.id,topicNome:t.nome,s:s?s.textContent:"",d:p?new Date(p.textContent):null});
   });
   return out;
  });
@@ -277,7 +285,7 @@ function renderChips(){
 function renderLive(){
  var items=liveItems.filter(function(x){return topicAtivo==="todos"||x.topic===topicAtivo}).slice(0,30);
  $("live").innerHTML=items.map(function(x){
-  return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a><div class="meta"><span class="tag">'+esc(x.topicNome)+'</span>'+esc(x.s)+(x.d?" · "+x.d.toLocaleDateString("pt-BR"):"")+'</div></li>';
+  return '<li>'+thumbHtml(x)+'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a><div class="meta"><span class="tag">'+esc(x.topicNome)+'</span>'+esc(x.s)+(x.d?" · "+x.d.toLocaleDateString("pt-BR"):"")+'</div></li>';
  }).join("")||'<li>Nada ao vivo neste tema agora — veja a curadoria acima.</li>';
 }
 function refreshLive(){

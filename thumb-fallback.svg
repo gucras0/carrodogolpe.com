@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Arte própria carrodogolpe">
+<rect width="640" height="360" fill="#161b22"/><rect y="275" width="640" height="85" fill="#0d1117"/>
+<path d="M0 275h640" stroke="#cc0000" stroke-width="7"/>
+<g fill="none" stroke="#f4c542" stroke-width="8" stroke-linecap="round"><path d="M320 70a105 105 0 0 1 88 52"/><path d="M320 70a105 105 0 0 0-88 52"/></g>
+<circle cx="320" cy="125" r="17" fill="#cc0000"/><path d="M320 125v75" stroke="#e6edf3" stroke-width="10"/>
+<path d="M155 255l45-58h240l60 58z" fill="#cc0000"/><path d="M225 197l38-45h145l48 45z" fill="#7ee787"/>
+<circle cx="235" cy="262" r="30" fill="#111"/><circle cx="440" cy="262" r="30" fill="#111"/>
+<text x="320" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#fff">carrodogolpe.com</text>
+</svg>

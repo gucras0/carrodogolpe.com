@@ -69,3 +69,8 @@ Gustavo escolheu news-portal/NEWSROOM uiuxlabz MIT. Padrões leves adaptados, at
 
 ## 09/12/2026 — contrato do feed (Qwen)
 Problema: template rápido depende do artefato feed, não só do layout. Decisão: `tools/feed-contract.mjs` Node sem rede — schema fechado, tetos (60 itens, JSON 96 KB, dobra 12), dedupe, ordem determinística, primeiro paint sem script/iframe/handler, imagem lazy/async/medida. Fixture real `fixtures/feeds.sample.json` gerada da curadoria verificada do index (10 notícias, 6 fontes, 4.737 bytes; TecMundo mês/ano virou dia 01 declarado). Testes: exit 0 duas vezes, sha256 primeiro paint 677d4fa4…486d, 40 nós. Limites: não prova Android/fps/CORS; aquisição RSS em runtime segue como está, feed committed é próximo passo.
+
+
+## 09/12/2026 — imagens das notícias (1.8.0)
+Pedido: falta imagens; imagens dos itens, thumb RSS/media/enclosure/og:image, lazy, atribuição, fallback arte própria, sem copiar galeria.
+Implementação: hero.svg/thumb-fallback.svg arte própria AGPL; curadoria og:image extraído das matérias (Anatel/Agência SP/Viva/Tecnoblog 8/10; TecMundo/UOL sem acesso ao og:image → fallback, sem inventar); RSS ao vivo extrai media:content/media:thumbnail/enclosure/img da descrição, só https; img lazy/decoding async/640×360/referrerpolicy no-referrer/onerror fallback, legenda Foto: fonte; CSP img-src https; og:image próprio. Fixture feed thumbs atualizada, contrato ok 2x. Limites: thumb hotlink da fonte pode quebrar/bloquear (fallback cobre); direitos da foto são da fonte, uso só miniatura com crédito/link.
