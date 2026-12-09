@@ -1,3 +1,7 @@
+## 1.18.0 — 09/12/2026
+
+- lote-0.html substituída pela versão completa do Gustavo (20:15), no lugar da reconstrução da versão truncada das 20:10 (1.15.0): aurora/reveal/scroll progress, parâmetros completos (feed, hedging com multiplicador EMA/piso/cauda, corpus pares/chars), faixas cron/hedging/AGPL-13 (tilename-contract.mjs)/corpus com rodador ao vivo, presets, testes Node copiáveis/baixáveis, conferência de stdout, critério de pronto, pacote .md/.json, limites/não-li e estado local tradutor-lote0-v1. Adaptada: fontes jsdelivr removidas → fontes do sistema, CSP restritiva + ícone, selo v1.18.0, typo ".Edition" corrigido. Cache SW 1.18.0, selo do contrato-feed atualizado.
+
 ## 1.17.0 — 09/12/2026
 
 - Todos os temas do Google News com foco em cibersegurança: Principais, Brasil, Mundo, Negócios, Tecnologia, Ciência, Saúde, Esporte e Entretenimento pelo ângulo ciber/golpe + subtemas ransomware, vazamento, phishing, malware, vulnerabilidades, privacidade/LGPD, Pix, WhatsApp, deepfake/IA, nuvem, IoT, 5G/telecom, criptomoedas e desinformação (32 chips). Os 9 centrais carregam sozinhos; os demais ao tocar no chip (cache por tema), para não pesar no Android. Galeria/mosaico ampliada para até 48 imagens lazy com crédito.
