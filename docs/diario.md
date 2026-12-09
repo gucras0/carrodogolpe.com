@@ -60,3 +60,6 @@
 **Pedido.** CNN-like, melhor/mais rápido, RSS, template Android eficiente de verdade.
 **Implementação.** Template móvel: bottom nav fixa no alcance do polegar (Últimas/Temas/Play/Traduzir/Proteger, safe-area), chips de tema sticky com rolagem horizontal, content-visibility para pintura rápida, música preguiçosa (YouTube só carrega no Play — economia de dados/bateria), RSS preguiçoso por IntersectionObserver e desligado automático com Save-Data, PWA manifest+ícone+service worker (cache do shell, rede primeiro, offline de reserva). Mantidos ticker/masthead/cards/RSS/7.000 línguas/AGPL.
 **Limites.** SW/PWA só em HTTPS; reteste Android pendente; RSS depende de proxy.
+
+## 09/12/2026 — template livre uiuxlabz (1.6.0)
+Problema: Gustavo pediu procurar template software livre de notícias. Avaliação: uiuxlabz MIT, 120 templates; notícias MERIDIAN 3 páginas, NEWS24/NEWSROOM/NEWSMAG/NEWSERS 4. Decisão: MERIDIAN mais leve; adaptar padrões (briefs/mais lidas numeradas) reescritos, sem copiar arquivos/imagens/fontes (peso). Atribuição rodapé + THIRD-PARTY.md. Testes: ci-local verde. Limites: reteste Android pendente.

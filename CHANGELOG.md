@@ -1,3 +1,7 @@
+
+## 1.6.0 — 09/12/2026
+
+- Template livre avaliado: uiuxlabz (MIT); MERIDIAN (3 páginas, mais leve) venceu NEWS24/NEWSROOM/NEWSMAG/NEWSERS (4). Padrões adaptados sem copiar peso: rail "Mais lidas" numerada da curadoria, atribuição no rodapé + THIRD-PARTY.md. RSS/música/7.000 línguas/AGPL mantidos.
 ## 1.5.0 — 09/12/2026
 
 - Tipo CNN, mais rápido no Android: bottom nav no polegar, chips sticky, pintura rápida (content-visibility), música e RSS preguiçosos, Save-Data respeitado, PWA (manifest/ícone/service worker offline).

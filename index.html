@@ -81,6 +81,11 @@ section,.card{content-visibility:auto;contain-intrinsic-size:auto 500px}
 #musicBox{bottom:72px;width:160px;height:160px}#musicBox iframe{width:160px;height:160px}
 main{padding-bottom:300px}
 @media(min-width:900px){.bottomnav{left:auto;right:16px;bottom:16px;width:520px;border:1px solid var(--line);border-radius:16px;overflow:hidden}}
+/* MERIDIAN patterns (uiuxlabz, MIT) adapted light v1.6.0: briefs rail + most-read ranked */
+.briefs{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:16px 0}
+.briefs a{display:flex;gap:12px;align-items:baseline;padding:12px 14px;color:#fff;text-decoration:none;border-bottom:1px solid var(--line);background:var(--card)}
+.briefs a:last-child{border-bottom:0}.briefs .n{font-size:26px;font-weight:900;color:#c00;min-width:30px}
+.briefs small{color:var(--mut);display:block}
 </style>
 </head>
 <body>
@@ -96,6 +101,7 @@ main{padding-bottom:300px}
 
 <div class="card alert"><b>Recebeu SMS de banco com link ou telefone de “central”?</b> Não clique, não ligue para o número da mensagem. Abra o app do seu banco ou ligue para o número atrás do cartão. Banco não pede senha nem código por SMS.</div>
 
+<section aria-label="Mais lidas"><h2>Mais lidas</h2><div class="briefs" id="briefs"></div></section>
 <details class="card" id="tradBox"><summary><b>🌍 Traduzir esta página — 7.000 línguas, no seu aparelho</b></summary>
 <p>Como no Tradutor: 37 línguas do projeto primeiro (português, guarani, inglês…), catálogo buscável com 386, e <b>qualquer uma das ~7.000 línguas do ISO 639-3 pelo nome ou código livre</b> (ex.: <code>nav</code>, <code>yor</code>, navajo). Nada vem pré-traduzido e não há servidor nosso: a tradução roda aqui, no seu computador/celular.</p>
 <div class="filters"><input id="langQ" list="langList" placeholder="Buscar língua ou código ISO…" aria-label="Buscar língua"><datalist id="langList"></datalist>
@@ -179,7 +185,7 @@ main{padding-bottom:300px}
 
 <footer>
 <p>carrodogolpe.com — projeto aberto sob <a href="LICENSE">GNU AGPL-3.0</a>. Código-fonte: <a href="https://github.com/gucras0/carrodogolpe.com" target="_blank" rel="noopener">github.com/gucras0/carrodogolpe.com</a>. Sem garantia. As notícias são dos veículos citados; este site só agrega links.</p>
-<p>Créditos: Gustavo (guca0) · Rubik's Cube Human Rights. Obrigado às IAs que ajudaram a revisar: Muse (Meta), Gemini (Google), Claude (Anthropic), ChatGPT (OpenAI), Qwen (Alibaba).</p>
+<p>Créditos: Gustavo (guca0) · Rubik's Cube Human Rights. Obrigado às IAs que ajudaram a revisar: Muse (Meta), Gemini (Google), Claude (Anthropic), ChatGPT (OpenAI), Qwen (Alibaba). Padrões de layout adaptados do template MERIDIAN da <a href="https://uiuxlabz.github.io/uiuxlabz/" target="_blank" rel="noopener">uiuxlabz</a> (MIT) — ver THIRD-PARTY.md.</p>
 </footer>
 <nav class="bottomnav" aria-label="Navegação rápida"><a href="#ultimas">⚡<br>Últimas</a><a href="#temas">◉<br>Temas</a><button class="play" id="playNav" type="button">▶<br>Play</button><a href="#tradBox">🌍<br>Traduzir</a><a href="#proteger">🛡<br>Proteger</a></nav>
 </main>
@@ -217,6 +223,7 @@ function render(){
  Object.keys(years).sort().reverse().forEach(function(y){var o=document.createElement("option");o.value=y;o.textContent=y;$("yr").appendChild(o)});
  ["q","src","yr"].forEach(function(id){$(id).addEventListener("input",render)});
  render();
+ $("briefs").innerHTML=NEWS.slice().sort(function(a,b){return b.d.localeCompare(a.d)}).slice(0,5).map(function(n,i){return '<a href="'+n.u+'" target="_blank" rel="noopener"><span class="n">'+(i+1)+'</span><span>'+n.t+'<small>'+n.s+" · "+n.d+"</small></span></a>"}).join("");
  $("timeline").innerHTML=NEWS.slice().sort(function(a,b){return a.d<b.d?-1:1}).map(function(x){return '<li><b>'+fmtDate(x.d)+'</b> — <a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a> <span class="meta">('+esc(x.s)+')</span></li>'}).join("");
 })();
 /* ===== Template agregador RSS reutilizável =====
