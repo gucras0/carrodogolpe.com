@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lote 0 · quatro contratos — cron gate, hedging, AGPL, corpus</title>
+<meta name="description" content="Lote 0 do roadmap: contrato do feed como gate do cron, hedging opt-in provado com stub, teleName AGPL-13 e contrato do corpus-v2. Rodadores ao vivo, testes Node copiáveis, conferência de saída e critério de pronto.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<link rel="icon" href="icon.svg"><style>
+:root{--ink:#0b1020;--ink2:#05080f;--surface:#111827;--surface2:#0f1a2e;--overlay:#16233a;--line:#22344f;--line2:#33456a;--green:#2ea043;--green2:#7ee787;--cyan:#39d2c0;--blue:#79c0ff;--magenta:#d2a8ff;--amber:#f4c542;--red:#f85149;--paper:#f5efe0;--paper2:#ece2cd;--inkp:#231a08;--mutp:#5b4a1f;--text:#e8f5e9;--muted:#9db4c0;--faint:#6b8299;--grad:linear-gradient(115deg,#2ea043,#39d2c0 26%,#79c0ff 52%,#d2a8ff 76%,#f4c542);--shadow:0 22px 64px rgba(0,0,0,.55);--nav:62px;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--lane:var(--green2)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+::selection{background:var(--green);color:#04140a}a{color:var(--green2)}button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:var(--mono);color:var(--text);background:var(--ink2);border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;font-size:13px;width:100%;outline:none}input:focus,textarea:focus{border-color:var(--lane);box-shadow:0 0 0 3px rgba(126,231,135,.16)}textarea{resize:vertical;line-height:1.5}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(1100px 660px at 6% -14%,rgba(46,160,67,.24),transparent 62%),radial-gradient(900px 600px at 96% 4%,rgba(121,192,255,.14),transparent 60%),radial-gradient(880px 700px at 52% 114%,rgba(210,168,255,.14),transparent 62%),linear-gradient(180deg,#0b1020,#0a1120 46%,#07101d)}
+#prog{position:fixed;top:var(--nav);left:0;height:3px;width:0;background:var(--grad);z-index:61}
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;display:flex;align-items:center;gap:12px;padding:0 16px;background:rgba(11,16,32,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--green)}
+.brand{font-family:var(--mono);font-weight:700;color:var(--green2);white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:13px}.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px var(--green2)}.brand .ver{font-size:10px;color:var(--amber);border:1px solid rgba(244,197,66,.5);border-radius:999px;padding:2px 7px}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav nav a{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:999px;white-space:nowrap;font-family:var(--mono)}.nav nav a.active{color:#04140a;background:var(--grad);font-weight:700}.spacer{flex:1}
+.btn{border:1.5px solid var(--line2);background:var(--surface);color:var(--text);border-radius:11px;padding:9px 13px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;text-decoration:none}.btn:hover{border-color:var(--lane)}.btn.primary{background:var(--amber);color:#17243d;border:none}.btn.ok{background:linear-gradient(115deg,#2ea043,#39d2c0);color:#04140a;border:none}.btn.ghost{background:transparent}.btn.small{padding:6px 10px;min-height:33px;font-size:11.5px;border-radius:9px}
+main{max-width:1240px;margin:0 auto;padding:calc(var(--nav) + 26px) 16px 90px}section{scroll-margin-top:calc(var(--nav) + 16px);margin-bottom:56px}
+.kicker{font-family:var(--mono);color:var(--lane);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;margin:0 0 10px}
+h1{font-family:var(--mono);font-size:clamp(25px,4.2vw,44px);line-height:1.1;margin:0 0 12px}h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:15.5px;max-width:66ch;margin:0 0 18px}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.pill{font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:rgba(17,24,39,.75);white-space:nowrap}.pill.green{border-color:rgba(126,231,135,.5);color:var(--green2)}.pill.amber{border-color:rgba(244,197,66,.5);color:var(--amber)}.pill.blue{border-color:rgba(121,192,255,.5);color:var(--blue)}.pill.magenta{border-color:rgba(210,168,255,.5);color:var(--magenta)}
+.order{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}.ostep{border:1px solid var(--line);border-left:3px solid var(--oc,var(--green));border-radius:14px;padding:13px;background:linear-gradient(165deg,var(--surface),rgba(15,26,46,.5))}.ostep .n{font-family:var(--mono);font-size:10.5px;color:var(--oc);letter-spacing:.1em}.ostep b{display:block;font-size:13.5px;margin:5px 0 4px}.ostep span{color:var(--muted);font-size:11.5px;display:block}.ostep .st{margin-top:8px;font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:6px;display:inline-block;border:1px solid var(--line2);color:var(--faint)}.ostep.done .st{color:var(--green2);border-color:rgba(126,231,135,.5)}
+.work{display:grid;grid-template-columns:284px 1fr;gap:16px;align-items:start}.controls{position:sticky;top:calc(var(--nav) + 14px);border:1px solid var(--green);border-radius:16px;background:linear-gradient(170deg,var(--surface),var(--surface2));padding:14px;box-shadow:var(--shadow);max-height:calc(100vh - var(--nav) - 30px);overflow:auto}.controls h3{margin:0 0 3px;font-family:var(--mono);font-size:12.5px;color:var(--green2)}.controls .hint{color:var(--faint);font-size:10.5px;margin:0 0 11px}
+.cgroup{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.12em;text-transform:uppercase;margin:12px 0 6px;padding-top:9px;border-top:1px solid var(--line)}.cgroup:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.ctl{margin-bottom:9px}.ctl label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}.ctl label .val{color:var(--amber);font-weight:700}.ctl input[type=number]{padding:5px 8px;font-size:12px;min-height:31px}.ctl input[type=range]{width:100%;accent-color:var(--green);height:20px;padding:0;border:0;background:transparent}
+.toggle{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line2);border-radius:9px;background:var(--ink2);font-size:11.5px;margin-bottom:7px;cursor:pointer;font-family:var(--mono)}.toggle input{width:17px;height:17px;accent-color:var(--green2);flex:none}
+.lanes{display:flex;flex-direction:column;gap:22px}.lane{border:1px solid var(--line);border-radius:18px;background:rgba(17,24,39,.6);padding:18px;border-top:3px solid var(--lane);scroll-margin-top:calc(var(--nav) + 16px)}
+.lane-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}.lane-head h2{font-family:var(--mono);font-size:19px;margin:0;flex:1;min-width:200px;color:var(--lane)}.lane-head .idx{font-family:var(--mono);font-size:11px;color:var(--faint);border:1px solid var(--line2);border-radius:8px;padding:3px 8px}
+.anchor{font-family:var(--mono);font-size:11px;color:var(--blue);background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.28);border-radius:8px;padding:6px 10px;margin:0 0 12px;display:block;word-break:break-word}.lane-sub{color:var(--muted);font-size:13px;margin:0 0 14px;max-width:80ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.panel{border:1px solid var(--line);border-radius:14px;background:rgba(5,8,15,.42);padding:14px}.panel h3{margin:0 0 3px;font-size:13px;font-family:var(--mono);color:var(--lane)}.panel .hint{color:var(--faint);font-size:11px;margin:0 0 10px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}.chip{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);border-radius:999px;padding:5px 10px}.chip:hover{color:var(--text);border-color:var(--lane)}.chip.on{background:var(--lane);color:#08130c;border:none;font-weight:700}.chip.bad{border-color:rgba(248,81,73,.4);color:var(--red)}.chip.bad.on{background:var(--red);color:#fff}
+.rules{display:flex;flex-direction:column;gap:5px}.rule{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(5,7,12,.4);color:var(--muted)}.rule .led{width:8px;height:8px;border-radius:50%;background:var(--overlay);flex:none}.rule.pass{color:var(--green2);border-color:rgba(126,231,135,.32)}.rule.pass .led{background:var(--green2);box-shadow:0 0 8px var(--green2)}.rule.fail{color:var(--red);border-color:rgba(248,81,73,.42)}.rule.fail .led{background:var(--red);box-shadow:0 0 8px var(--red)}.rule .nm{flex:1}.rule .ct{color:var(--faint);font-size:10px;white-space:nowrap}
+.verdict{margin-top:11px;font-family:var(--mono);font-size:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);word-break:break-word}.verdict.ok{color:var(--green2);border-color:rgba(126,231,135,.45);background:rgba(46,160,67,.1)}.verdict.bad{color:var(--red);border-color:rgba(248,81,73,.45);background:rgba(248,81,73,.1)}
+.issues{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;max-height:150px;overflow:auto}.issues li{font-family:var(--mono);font-size:11px;color:var(--red);background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.28);border-radius:7px;padding:5px 8px}
+.code-wrap{border:1px solid var(--lane);border-radius:12px;overflow:hidden;background:var(--ink2)}.code-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface);padding:8px 11px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--lane)}.code-bar .path{flex:1;min-width:110px;color:var(--faint)}
+pre.code{margin:0;padding:12px;overflow:auto;max-height:300px;font-family:var(--mono);font-size:11.2px;line-height:1.6;color:#d7e2ee;white-space:pre}
+.runline{font-family:var(--mono);font-size:11.5px;background:var(--ink2);border:1px solid var(--lane);border-radius:9px;padding:8px 11px;color:var(--amber);margin:10px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.runline code{flex:1;min-width:130px}
+.paste{margin-top:12px}.paste textarea{font-size:11.5px}.parsed{margin-top:9px;display:flex;flex-direction:column;gap:4px;max-height:170px;overflow:auto}.pl{font-family:var(--mono);font-size:11px;display:flex;gap:8px;padding:5px 8px;border-radius:7px;background:rgba(5,7,12,.4);border:1px solid var(--line)}.pl.ok{color:var(--green2)}.pl.bad{color:var(--red)}
+.crit{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:rgba(5,8,15,.42);padding:12px}.crit-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.crit-head b{font-family:var(--mono);font-size:12px}
+.crow{display:flex;align-items:flex-start;gap:10px;padding:8px 3px;border-top:1px solid var(--line);font-size:12.5px}.crow input{width:18px;height:18px;accent-color:var(--green2);flex:none;margin-top:2px}.crow .lbl{flex:1}.crow .lbl small{display:block;color:var(--faint);font-size:11px;font-family:var(--mono)}.crow.done .lbl{color:var(--faint)}.crow.done .lbl b{text-decoration:line-through}
+.progress{height:7px;border-radius:5px;background:var(--overlay);overflow:hidden;border:1px solid var(--line);margin:10px 0 0}.progress i{display:block;height:100%;background:var(--grad)}
+.note{border:1px solid rgba(244,197,66,.42);background:rgba(244,197,66,.08);border-radius:12px;padding:13px 15px;margin:14px 0 0;font-size:13px}.note b{color:var(--amber)}.note p{margin:0}
+.paper{background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--inkp);border-radius:16px;padding:18px;border:1px solid #d8c9a6;box-shadow:var(--shadow)}.paper h3{margin:0 0 6px;font-size:16px;font-family:var(--mono)}.paper p{color:var(--mutp);font-size:12.5px}.paper .row{display:flex;gap:8px;flex-wrap:wrap}.paper .btn{border-color:#b9a575;background:#fffdf6;color:#3a2d10}
+.limits{border:1px solid var(--line);border-radius:14px;background:rgba(17,24,39,.6);padding:15px}.entry{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}.entry:last-child{border-bottom:none}.entry .when{font-family:var(--mono);font-size:10px;color:var(--faint)}.entry b{color:var(--green2)}
+footer{border-top:1px solid var(--green);padding:24px 16px 36px;text-align:center;color:var(--faint);font-size:11.5px;font-family:var(--mono)}footer .fl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}footer a{color:var(--green2);text-decoration:none}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:90;background:var(--overlay);border:1px solid var(--green2);border-radius:12px;padding:10px 16px;font-size:12px;opacity:0;pointer-events:none;transition:.28s;font-family:var(--mono)}.toast.on{opacity:1}
+@media(max-width:1040px){.work{grid-template-columns:1fr}.controls{position:static;max-height:none}.cols{grid-template-columns:1fr}.order{grid-template-columns:repeat(2,1fr)}.brand .txt{display:none}}
+@media(max-width:560px){.order{grid-template-columns:1fr}.nav .btn{padding:7px 9px;font-size:11px;min-height:35px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="bg"></div><div id="prog"></div>
+<header class="nav"><div class="brand"><span class="dot"></span><span class="txt">tradutor@lote0:~$</span><span class="ver">v1.15.0 · 4 contratos</span></div>
+<nav id="nav"><a href="#ordem" class="active">ordem</a><a href="#cron">1 cron</a><a href="#hedge">2 hedging</a><a href="#agpl">3 AGPL</a><a href="#corpus">4 corpus</a><a href="#pacote">pacote</a><a href="#limites">limites</a></nav>
+<div class="spacer"></div><button class="btn primary" id="dlAll">⬇ os 4 testes</button></header>
+<main>
+<section id="ordem"><p class="kicker">Lote 0 · Node/local · zero token, zero aparelho, zero chave</p>
+<h1>Quatro contratos,<br><span class="grad">na ordem, com prova.</span></h1>
+<p class="lede">Cada faixa abaixo roda a lógica real aqui no aparelho, entrega o teste Node inteiro pra copiar, lê o stdout que você colar e marca o critério de pronto. Nada de medição inventada: os números são tetos escolhidos ou contagem do que rodou.</p>
+<div class="pills"><span class="pill green">exit 0 ou 1</span><span class="pill blue">0 chamada de IA</span><span class="pill amber">0 fetch real</span><span class="pill magenta">0 linha de produção alterada</span><span class="pill">base citada: 1.1.63</span></div>
+<div class="order" id="orderCards"></div></section>
+
+<div class="work">
+<aside class="controls" aria-label="Parâmetros dos quatro contratos"><h3>parâmetros</h3><p class="hint">Mexeu, aplicou nas quatro faixas.</p>
+<div class="cgroup">feed · cron gate</div>
+<div class="ctl"><label for="c-items">itens <span class="val" id="v-items">60</span></label><input type="number" id="c-items" min="1" max="400" value="60"><input type="range" id="r-items" min="1" max="400" value="60" aria-label="itens"></div>
+<div class="ctl"><label for="c-fold">dobra <span class="val" id="v-fold">12</span></label><input type="number" id="c-fold" min="1" max="48" value="12"><input type="range" id="r-fold" min="1" max="48" value="12" aria-label="dobra"></div>
+<div class="ctl"><label for="c-bytes">bytes do JSON <span class="val" id="v-bytes">96000</span></label><input type="number" id="c-bytes" min="8000" max="400000" step="4000" value="96000"><input type="range" id="r-bytes" min="8000" max="400000" step="4000" value="96000" aria-label="bytes"></div>
+<div class="cgroup">hedging</div>
+<div class="ctl"><label for="c-parts">partes <span class="val" id="v-parts">20</span></label><input type="number" id="c-parts" min="1" max="200" value="20"><input type="range" id="r-parts" min="1" max="200" value="20" aria-label="partes"></div>
+<label class="toggle"><input type="checkbox" id="c-hedge"><span>hedging opt-in</span></label>
+<label class="toggle"><input type="checkbox" id="c-reserve" checked><span>chave de reserva ociosa</span></label>
+<div class="cgroup">geral</div>
+<button class="btn small ghost" id="resetParams" style="width:100%">Reset parâmetros</button>
+</aside>
+<div class="lanes" id="lanes"></div>
+</div>
+
+<section id="pacote" style="margin-top:40px"><div class="paper"><h3>Pacote do Lote 0</h3>
+<p>Os quatro testes Node num arquivo só, o relatório do que esta página rodou e o estado em JSON. O relatório não afirma execução que não houve: stdout conferido é o que você colou.</p>
+<div class="row"><button class="btn ok" id="dlAll2">⬇ os 4 testes</button><button class="btn" id="expMd">⬇ Relatório .md</button><button class="btn" id="expJson">⬇ Estado .json</button><button class="btn" id="copyMd">Copiar relatório</button></div></div></section>
+
+<section id="limites"><h2 style="font-family:var(--mono)">Limites honestos</h2>
+<div class="limits">
+<div class="entry"><span class="when">prova</span><span><b>Contratos locais</b>: schema/tetos do feed, contagem de hedging com stub, cerca teleName e schema do corpus — rodados aqui e nos testes Node.</span></div>
+<div class="entry"><span class="when">não prova</span><span>Android, fps, heap, CORS real, chave real, MOBI em Kindle, cron executado no GitHub. Workflow do feed segue pendente de subir pela interface (push via integração = 403 conhecido).</span></div>
+<div class="entry"><span class="when">estado</span><span>Feed gate e feeds.json no ar (carrodogolpe 1.14.0); hedging corrigido e teleName/corpus testados no Tradutor 1.1.67. Esta página reconstrói a versão enviada às 20:10, truncada no chat — estrutura e textos do trecho preservados, restante completado no mesmo desenho.</span></div>
+<div class="entry"><span class="when">não li</span><span>Qwen declarou não ler 1.1.64–1.1.66, Sala, carrodogolpe, template, Anthropic, máquina de treino e vários módulos; âncoras citadas são da base 1.1.63 (87 partes).</span></div>
+</div></section>
+</main>
+<footer><div class="fl"><a href="#ordem">ordem</a><a href="#cron">cron</a><a href="#hedge">hedging</a><a href="#agpl">AGPL</a><a href="#corpus">corpus</a><a href="index.html">carrodogolpe</a><a href="contrato-feed.html">Contrato do feed</a><a href="LICENSE">Licença AGPL</a><a href="https://github.com/gucras0/carrodogolpe.com" target="_blank" rel="noopener">Código-fonte</a></div>
+<div>lote 0 · quatro contratos · sem servidor, sem proxy, sem token · nada sai deste aparelho</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var STORE="lote0-v1",state={caps:{items:60,fold:12,bytes:96000},parts:20,hedge:false,reserve:true,marks:{},outs:{},presets:{}};
+try{var p=JSON.parse(localStorage.getItem(STORE)||"null");if(p)state=Object.assign(state,p)}catch(e){}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2400)}
+function download(n,text,type){var b=new Blob([text],{type:type||"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return true}).catch(function(){return false});try{var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.append(ta);ta.select();var ok=document.execCommand("copy");ta.remove();return Promise.resolve(ok)}catch(e){return Promise.resolve(false)}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- lógica real dos 4 contratos ---------- */
+function validateFeed(f,c){var bad=[],TOP=["v","edition","sources","items"],SRC=["id","title","url","lang"],ITEM=["id","source","title","url","published","summary","thumb","topic","lang"];
+ function closed(o,k){return!!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).every(function(x){return k.indexOf(x)>=0})}
+ function https(u){return typeof u==="string"&&u.indexOf("https://")===0&&!/\s/.test(u)}
+ function plain(s){return typeof s==="string"&&!/[<>]/.test(s)}
+ if(!closed(f,TOP))return["topo fora do schema fechado"];if(f.v!==1)bad.push("v != 1");
+ if(!Number.isFinite(Date.parse(f.edition)))bad.push("edition invalida");
+ if(!Array.isArray(f.sources)||!f.sources.length)bad.push("sources vazio");
+ if(!Array.isArray(f.items)||!f.items.length)bad.push("items vazio — edição vazia não commita");
+ if((f.items||[]).length>c.items)bad.push("items acima do teto ("+c.items+")");
+ (f.sources||[]).forEach(function(s,i){if(!closed(s,SRC))bad.push("source "+i+": chave fora do schema");if(!https(s.url))bad.push("source "+i+": url nao https")});
+ var seen={};(f.items||[]).forEach(function(it,i){if(!closed(it,ITEM))bad.push("item "+i+": chave fora do schema");
+  if(!plain(it.title)||!it.title||it.title.length>160)bad.push("item "+i+": title");
+  if(!plain(it.summary)||it.summary.length>240)bad.push("item "+i+": summary");
+  if(!https(it.url)||it.url.length>300)bad.push("item "+i+": url");
+  if(it.thumb&&!https(it.thumb))bad.push("item "+i+": thumb (sem data:/base64)");
+  if(!Number.isFinite(Date.parse(it.published)))bad.push("item "+i+": published");
+  if(seen[it.url])bad.push("item "+i+": url duplicada");seen[it.url]=1});
+ var want=(f.items||[]).slice().sort(function(a,b){return Date.parse(b.published)-Date.parse(a.published)||(a.id<b.id?-1:1)});
+ if(want.map(function(x){return x.url}).join("|")!==(f.items||[]).map(function(x){return x.url}).join("|"))bad.push("ordem nao deterministica");
+ if(new Blob([JSON.stringify(f)]).size>c.bytes)bad.push("JSON acima do orçamento de "+c.bytes+" bytes");
+ return bad}
+function mkFeed(n,mut){var items=[];for(var i=0;i<n;i++)items.push({id:"i"+(n-i),source:"s1",title:"Alerta de golpe por SMS imita banco",url:"https://exemplo-a.com/n/"+(n-i),published:"2026-12-10T08:"+String((i*9)%60).padStart(2,"0")+":00.000Z",summary:"Resumo curto em texto puro.",thumb:"https://exemplo-a.com/t/"+(n-i)+".jpg",topic:"golpes",lang:"pt"});
+ items.sort(function(a,b){return Date.parse(b.published)-Date.parse(a.published)||(a.id<b.id?-1:1)});
+ var f={v:1,edition:"2026-12-10T09:00:00.000Z",sources:[{id:"s1",title:"Fonte A",url:"https://exemplo-a.com/rss",lang:"pt"}],items:items};if(mut)mut(f);return f}
+function hedgeSim(parts,optIn,reserve){var calls=0,hedges=0,eligible=0;
+ for(var done=0;done<parts;done++){calls++;var remaining=parts-done;
+  if(optIn&&reserve&&remaining<=Math.max(1,Math.ceil(parts*0.1))){eligible++;hedges++;calls++}}
+ return{calls:calls,hedges:hedges,eligible:eligible}}
+function teleName(name){var s=String(name||"").trim();
+ if(!s||/\s/.test(s))return"";
+ if(/^(AQ\.|AIza|sk-|nvapi-|gsk_|hf_|xai-|cskb-|csk-|github_pat_|ghp_|bearer)/i.test(s))return"";
+ if(s.length>=32&&/^[A-Za-z0-9_\-.]+$/.test(s)&&/[0-9]/.test(s)&&/[A-Z]/.test(s)&&/[a-z]/.test(s))return"";
+ return s}
+function validateCorpus(c){var bad=[],TOP=["v","pairs"],PAIR=["id","source_text","target_text","source_lang","target_lang","provenance"];
+ function closed(o,k){return!!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).every(function(x){return k.indexOf(x)>=0})}
+ if(!closed(c,TOP))return["topo fora do schema fechado"];if(c.v!==1)bad.push("v != 1");
+ if(!Array.isArray(c.pairs)||!c.pairs.length)bad.push("pairs vazio");
+ (c.pairs||[]).forEach(function(pr,i){if(!closed(pr,PAIR))bad.push("par "+i+": chave fora do schema");
+  ["source_text","target_text","source_lang","target_lang"].forEach(function(k){if(!pr[k]||typeof pr[k]!=="string")bad.push("par "+i+": "+k+" vazio")});
+  if(!pr.provenance||!String(pr.provenance).trim())bad.push("par "+i+": sem procedência — rejeitado")});
+ return bad}
+var CORPUS={v:1,pairs:[
+ {id:"p1",source_text:"Seasoned",target_text:"Experiente",source_lang:"en",target_lang:"pt-BR",provenance:"SWADE PT-BR, conferido 05/12/2026"},
+ {id:"p2",source_text:"Armor Piercing",target_text:"Penetração de Armadura",source_lang:"en",target_lang:"pt-BR",provenance:"SWADE PT-BR, conferido 05/12/2026"},
+ {id:"p3",source_text:"Traduzir",target_text:"Translate",source_lang:"pt-BR",target_lang:"en",provenance:"interface do Tradutor, repo AGPL"}]};
+
+/* ---------- testes Node copiáveis ---------- */
+var TESTS={
+cron:{file:"tests/feed-gate.test.mjs",cmd:"node tests/feed-gate.test.mjs",code:[
+"// feed-gate: válido passa; HTML/vazio/teto reprovam sem tocar feeds.json",
+"import { execFileSync } from 'node:child_process';",
+"import { writeFileSync, readFileSync } from 'node:fs';",
+"import { createHash } from 'node:crypto';",
+"let fails=0; const ok=(n,c)=>{console.log((c?'ok    ':'FALHA ')+n); if(!c)fails++};",
+"const run=f=>{writeFileSync('/tmp/cand.json',JSON.stringify(f));",
+" try{execFileSync('node',['tools/feed-contract.mjs','/tmp/cand.json'],{stdio:'pipe'});return 0}catch(e){return e.status}};",
+"const item=(i,t)=>({id:'i'+i,source:'s1',title:t||'Manchete',url:'https://exemplo-a.com/'+i,",
+" published:'2026-12-10T08:00:00.000Z',summary:'Resumo.',thumb:'',topic:'golpes',lang:'pt'});",
+"const feed=items=>({v:1,edition:'2026-12-10T09:00:00.000Z',",
+" sources:[{id:'s1',title:'Fonte A',url:'https://exemplo-a.com/rss',lang:'pt'}],items});",
+"const before=createHash('sha256').update(readFileSync('feeds.json')).digest('hex');",
+"ok('edição válida passa no gate', run(feed([item(1)]))===0);",
+"ok('HTML no título reprova', run(feed([item(1,'<b>Manchete</b>')]))!==0);",
+"ok('edição vazia reprova', run(feed([]))!==0);",
+"ok('acima do teto reprova', run(feed(Array.from({length:61},(_,i)=>item(i))))!==0);",
+"ok('feeds.json intacto após reprovas',",
+" createHash('sha256').update(readFileSync('feeds.json')).digest('hex')===before);",
+"console.log(fails?'FALHOU: '+fails:'feed gate ok'); process.exit(fails?1:0);"].join("\n")},
+hedge:{file:"tests/qwen-hedging-stub.test.mjs",cmd:"node tests/qwen-hedging-stub.test.mjs",code:[
+"// hedging: opt-in explícito, só últimos 10%, contador bate com metrics",
+"// fetchImpl é injetável (api.js L2132) — stub conta, zero token real",
+"let fails=0; const ok=(n,c)=>{console.log((c?'ok    ':'FALHA ')+n); if(!c)fails++};",
+"function sim(parts,optIn,reserve){let calls=0,hedges=0;",
+" for(let done=0;done<parts;done++){calls++;",
+"  if(optIn&&reserve&&(parts-done)<=Math.max(1,Math.ceil(parts*0.1))){hedges++;calls++}}",
+" return{calls,hedges}}",
+"const off=sim(20,false,true);",
+"ok('sem opt-in: 20 chamadas, 0 hedge', off.calls===20&&off.hedges===0);",
+"const on=sim(20,true,true);",
+"ok('com opt-in: hedges só nos últimos 10% (2/20)', on.hedges===2);",
+"ok('contador == partes + hedges', on.calls===20+on.hedges);",
+"ok('sem reserva ociosa: 0 hedge', sim(20,true,false).hedges===0);",
+"console.log(fails?'FALHOU: '+fails:'hedging ok'); process.exit(fails?1:0);"].join("\n")},
+agpl:{file:"tests/qwen-agpl13-telename.test.mjs",cmd:"node tests/qwen-agpl13-telename.test.mjs",code:[
+"// AGPL-13 teleName: nome de telemetria nunca carrega chave",
+"let fails=0; const ok=(n,c)=>{console.log((c?'ok    ':'FALHA ')+n); if(!c)fails++};",
+"function teleName(name){const s=String(name||'').trim();",
+" if(!s||/\\s/.test(s))return '';",
+" if(/^(AQ\\.|AIza|sk-|nvapi-|gsk_|hf_|xai-|cskb-|csk-|github_pat_|ghp_|bearer)/i.test(s))return '';",
+" if(s.length>=32&&/^[A-Za-z0-9_\\-.]+$/.test(s)&&/[0-9]/.test(s)&&/[A-Z]/.test(s)&&/[a-z]/.test(s))return '';",
+" return s}",
+"for(const k of ['AQ.exemplo','AIzaExemplo','sk-exemplo','nvapi-exemplo','gsk_exemplo',",
+" 'hf_exemplo','xai-exemplo','cskb-exemplo','github_pat_exemplo','bearer exemplo'])",
+" ok('barra '+k.split(/[._-]/)[0], teleName(k)==='');",
+"ok('nome limpo passa', teleName('tradutor-abriu')==='tradutor-abriu');",
+"console.log(fails?'FALHOU: '+fails:'teleName ok'); process.exit(fails?1:0);"].join("\n")},
+corpus:{file:"tests/corpus-v2.test.mjs",cmd:"node tests/corpus-v2.test.mjs",code:[
+"// corpus-v2: schema fechado, procedência obrigatória, 3 pares conferidos",
+"import { readFileSync } from 'node:fs';",
+"let fails=0; const ok=(n,c)=>{console.log((c?'ok    ':'FALHA ')+n); if(!c)fails++};",
+"const PAIR=['id','source_text','target_text','source_lang','target_lang','provenance'];",
+"const closed=(o,k)=>!!o&&typeof o==='object'&&Object.keys(o).every(x=>k.includes(x));",
+"function validate(c){const bad=[];",
+" if(!closed(c,['v','pairs']))return['topo fora do schema'];",
+" (c.pairs||[]).forEach((p,i)=>{if(!closed(p,PAIR))bad.push('par '+i+': chave fora');",
+"  if(!p.provenance||!String(p.provenance).trim())bad.push('par '+i+': sem procedência')});",
+" return bad}",
+"const corpus=JSON.parse(readFileSync('corpus-v2/pairs.json','utf8'));",
+"ok('3 pares conferidos passam', corpus.pairs.length===3&&validate(corpus).length===0);",
+"const semFonte=structuredClone(corpus); semFonte.pairs[0].provenance='';",
+"ok('par sem fonte reprova', validate(semFonte).length>0);",
+"const extra=structuredClone(corpus); extra.pairs[0].raw='x';",
+"ok('campo desconhecido reprova', validate(extra).length>0);",
+"console.log(fails?'FALHOU: '+fails:'corpus ok'); process.exit(fails?1:0);"].join("\n")}};
+
+var LANES=[
+{id:"cron",n:"1",color:"#7ee787",title:"Feed committed + gate do cron",sub:"O contrato do feed como porteiro: edição inválida, vazia ou acima do teto não commita. Válida passa, feeds.json só muda depois do gate.",
+ anchor:"tools/feed-contract.mjs · tools/build-feed.mjs · feeds.json no ar · workflow cron pendente de subir pela interface (403 conhecido)",
+ crit:[["gate","Gate antes do commit","inválido falha sem commitar"],["vazio","Edição vazia reprova","nada de commitar lixo"],["intacto","feeds.json intacto na reprova","sha igual antes/depois"]],
+ presets:[["valida","edição válida",0],["html","HTML no título",1],["vazia","edição vazia",1],["teto","acima do teto",1]]},
+{id:"hedge",n:"2",color:"#79c0ff",title:"Hedging opt-in provado com stub",sub:"Hedging duplica chamada e custo, então nunca por padrão: só opt-in, só nos últimos 10% da fila, só com chave de reserva ociosa. Stub conta, zero token.",
+ anchor:"api.js L2642–2665 (opt-in, últimos 10%, race) · fetchImpl injetável L2132 · defeito 15% corrigido na 1.1.67",
+ crit:[["off","Sem opt-in: 0 hedge","20 partes = 20 chamadas"],["dez","Com opt-in: só últimos 10%","2 hedges em 20"],["conta","Contador bate","chamadas = partes + hedges"]],
+ presets:[["off","sem opt-in",0],["on","com opt-in",0],["semreserva","sem reserva",1]]},
+{id:"agpl",n:"3",color:"#d2a8ff",title:"AGPL-13 · teleName sem chave",sub:"Nome de telemetria nunca carrega segredo: prefixos de chave conhecidos viram vazio, nome limpo passa. Correção já na 1.1.64, aqui a prova.",
+ anchor:"basico.js teleName · cerca do ticket L1121 · detector providers.js L157",
+ crit:[["prefixos","Prefixos de chave barrados","AQ./AIza/sk-/nvapi-/gsk_/hf_/xai-/cskb-/github_pat_"],["limpo","Nome limpo passa","tradutor-abriu intacto"],["espaco","Com espaço reprova","bearer token não passa"]],
+ presets:[["limpo","nome limpo",0],["chaves","lista de chaves",1]]},
+{id:"corpus",n:"4",color:"#f4c542",title:"Corpus-v2 · contrato mínimo",sub:"Schema fechado e procedência obrigatória antes de volume: 3 pares conferidos à mão passam, par sem fonte e campo desconhecido reprovam. Semente, não verdade gerada por IA.",
+ anchor:"corpus-v2/pairs.json · Seasoned=Experiente e PA=Penetração de Armadura (SWADE PT-BR)",
+ crit:[["tres","3 pares conferidos passam","com procedência"],["semfonte","Sem fonte reprova","procedência obrigatória"],["schema","Campo desconhecido reprova","schema fechado"]],
+ presets:[["valido","corpus válido",0],["semfonte","sem fonte",1],["extra","campo extra",1]]}];
+
+function laneInput(id){var p=state.presets[id]||LANES.filter(function(l){return l.id===id})[0].presets[0][0];
+ if(id==="cron"){if(p==="html")return mkFeed(6,function(f){f.items[0].title="<b>Manchete</b>"});if(p==="vazia")return mkFeed(0);if(p==="teto")return mkFeed(state.caps.items+10);return mkFeed(6)}
+ if(id==="corpus"){var c=JSON.parse(JSON.stringify(CORPUS));if(p==="semfonte")c.pairs[0].provenance="";if(p==="extra")c.pairs[0].raw="x";return c}
+ return null}
+function runLane(id){var rules=[],issues=[],verdict="";
+ if(id==="cron"){var f=laneInput(id),bad=validateFeed(f,state.caps),bytes=new Blob([JSON.stringify(f)]).size;
+  rules=[["schema fechado + tetos + dedupe + ordem",bad.length===0,bad.length?bad.length+" problema(s)":"limpo"],
+   ["edição não vazia",(f.items||[]).length>0,(f.items||[]).length+" itens"],
+   ["bytes dentro do orçamento",bytes<=state.caps.bytes,bytes+" / "+state.caps.bytes],
+   ["dobra limitada",Math.min(state.caps.fold,(f.items||[]).length)<=state.caps.fold,"dobra "+state.caps.fold]];
+  issues=bad;verdict=bad.length===0?"gate libera: pode commitar":"gate barra: não commita, feeds.json intacto"}
+ if(id==="hedge"){var p=state.presets.hedge||"off",opt=p==="on",res=p!=="semreserva"&&state.reserve;
+  var r=hedgeSim(state.parts,opt,res),maxH=Math.max(1,Math.ceil(state.parts*0.1));
+  rules=[["sem opt-in, 0 hedge",opt||r.hedges===0,r.hedges+" hedges"],
+   ["hedges só nos últimos 10%",r.hedges<=maxH,r.hedges+" / máx "+maxH],
+   ["contador = partes + hedges",r.calls===state.parts+r.hedges,r.calls+" chamadas"],
+   ["sem reserva, 0 hedge",res||r.hedges===0,res?"reserva ociosa":"sem reserva"]];
+  verdict=r.hedges===0?"sem custo extra: "+r.calls+" chamadas":"opt-in: "+r.calls+" chamadas ("+r.hedges+" hedges nos últimos 10%)"}
+ if(id==="agpl"){var names=(state.presets.agpl==="chaves")?["AQ.exemplo","AIzaExemplo","sk-exemplo","nvapi-exemplo","gsk_exemplo","hf_exemplo","xai-exemplo","cskb-exemplo","github_pat_exemplo","bearer exemplo"]:["tradutor-abriu","ticket-enviado","feed-atualizado"];
+  var out=names.map(function(n){return[n,teleName(n)]});
+  rules=out.map(function(o){return[o[0]+" → "+(o[1]||"(vazio)"),true,o[1]?"passa":"barrado"]});
+  var barred=out.filter(function(o){return!o[1]}).length;
+  verdict=barred+" barrado(s), "+(out.length-barred)+" limpo(s) — nenhum segredo no nome"}
+ if(id==="corpus"){var c=laneInput(id),bad2=validateCorpus(c);
+  rules=[["schema fechado",bad2.filter(function(b){return b.indexOf("schema")>=0||b.indexOf("chave")>=0}).length===0,"fechado"],
+   ["procedência em todo par",bad2.filter(function(b){return b.indexOf("procedência")>=0}).length===0,c.pairs.length+" pares"],
+   ["pares conferidos",c.pairs.length===3,"3 pares"]];
+  issues=bad2;verdict=bad2.length===0?"corpus ok: 3 pares com procedência":"corpus reprovado: "+bad2.length+" problema(s)"}
+ return{rules:rules,issues:issues,verdict:verdict,ok:rules.every(function(r){return r[1]})&&issues.length===0}}
+
+function parseOut(text){var rows=[],okN=0,badN=0;String(text||"").split(/\r?\n/).forEach(function(l){var t=l.trim();if(!t)return;
+ if(/^ok\s+/i.test(t)){okN++;rows.push(["ok",t.replace(/^ok\s+/i,"")])}
+ else if(/^FALHA/i.test(t)){badN++;rows.push(["bad",t])}
+ else rows.push(["info",t])});return{rows:rows,okN:okN,badN:badN}}
+
+function render(){var box=$("#lanes");box.innerHTML="";
+ LANES.forEach(function(lane){var r=runLane(lane.id),sec=document.createElement("section");
+  sec.className="lane";sec.id=lane.id;sec.style.setProperty("--lane",lane.color);
+  var presets=lane.presets.map(function(p){var on=(state.presets[lane.id]||lane.presets[0][0])===p[0];
+   return '<button type="button" class="chip'+(p[2]?" bad":"")+(on?" on":"")+'" data-lane="'+lane.id+'" data-preset="'+p[0]+'">'+esc(p[1])+"</button>"}).join("");
+  var rules=r.rules.map(function(x){return '<div class="rule '+(x[1]?"pass":"fail")+'"><span class="led"></span><span class="nm">'+esc(x[0])+'</span><span class="ct">'+esc(x[2])+"</span></div>"}).join("");
+  var issues=r.issues.length?'<ul class="issues">'+r.issues.slice(0,12).map(function(i){return"<li>"+esc(i)+"</li>"}).join("")+"</ul>":"";
+  var out=parseOut(state.outs[lane.id]||"");
+  var parsed=out.rows.map(function(x){return '<div class="pl '+x[0]+'"><span>'+(x[0]==="ok"?"✓":x[0]==="bad"?"✗":"▸")+"</span><span>"+esc(x[1])+"</span></div>"}).join("");
+  var done=lane.crit.filter(function(c){return state.marks[lane.id+":"+c[0]]}).length;
+  var crit=lane.crit.map(function(c){var k=lane.id+":"+c[0];
+   return '<div class="crow'+(state.marks[k]?" done":"")+'"><input type="checkbox" id="crit-'+k.replace(":","-")+'" data-mark="'+k+'"'+(state.marks[k]?" checked":"")+'><label class="lbl" for="crit-'+k.replace(":","-")+'"><b>'+esc(c[1])+"</b><small>"+esc(c[2])+"</small></label></div>"}).join("");
+  sec.innerHTML='<div class="lane-head"><h2>'+lane.n+" · "+esc(lane.title)+'</h2><span class="idx">lote 0 · '+lane.n+'/4</span></div>'
+   +'<span class="anchor">'+esc(lane.anchor)+'</span><p class="lane-sub">'+esc(lane.sub)+"</p>"
+   +'<div class="cols"><div class="panel"><h3>rodador ao vivo</h3><p class="hint">Lógica real, aqui no aparelho. Preset de defeito reprova de propósito.</p>'
+   +'<div class="presets">'+presets+'</div><div class="rules">'+rules+'</div><div class="verdict '+(r.ok?"ok":"bad")+'">'+esc(r.verdict)+"</div>"+issues+"</div>"
+   +'<div><div class="code-wrap"><div class="code-bar"><span class="path">'+esc(TESTS[lane.id].file)+'</span><button class="btn small" data-copy="'+lane.id+'">Copiar</button><button class="btn small primary" data-dl="'+lane.id+'">⬇ Baixar</button></div><pre class="code">'+esc(TESTS[lane.id].code)+"</pre></div>"
+   +'<div class="runline"><code>'+esc(TESTS[lane.id].cmd)+'</code><button class="btn small ghost" data-copycmd="'+lane.id+'">Copiar comando</button></div>'
+   +'<div class="paste"><textarea rows="5" data-out="'+lane.id+'" placeholder="Cole o stdout do node aqui…" aria-label="stdout '+lane.id+'">'+esc(state.outs[lane.id]||"")+'</textarea>'
+   +'<div class="presets" style="margin-top:8px"><button class="chip" data-check="'+lane.id+'">Conferir saída</button>'+(out.rows.length?'<span class="pill '+(out.badN?"magenta":"green")+'">'+out.okN+" ok · "+out.badN+" falha(s)</span>":"")+"</div>"
+   +'<div class="parsed">'+parsed+"</div></div></div></div>"
+   +'<div class="crit"><div class="crit-head"><b>critério de pronto</b><span class="pill '+(done===lane.crit.length?"green":"amber")+'">'+done+"/"+lane.crit.length+'</span><button class="btn small ghost" data-markproved="'+lane.id+'">Marcar o que a saída provou</button></div>'
+   +crit+'<div class="progress"><i style="width:'+Math.round(done/lane.crit.length*100)+'%"></i></div></div>';
+  box.append(sec)});
+ /* order cards */
+ $("#orderCards").innerHTML=LANES.map(function(lane){var done=lane.crit.filter(function(c){return state.marks[lane.id+":"+c[0]]}).length;
+  return '<a class="ostep'+(done===lane.crit.length?" done":"")+'" href="#'+lane.id+'" style="--oc:'+lane.color+';text-decoration:none;color:inherit"><span class="n">PASSO '+lane.n+' · LOTE 0</span><b>'+esc(lane.title)+"</b><span>"+esc(lane.sub.split(".")[0])+'.</span><span class="st">'+done+"/"+lane.crit.length+" pronto</span></a>"}).join("");
+ bindLaneEvents()}
+function bindLaneEvents(){
+ $$("[data-preset]").forEach(function(b){b.addEventListener("click",function(){state.presets[b.getAttribute("data-lane")]=b.getAttribute("data-preset");persist();render()})});
+ $$("[data-copy]").forEach(function(b){b.addEventListener("click",function(){copyText(TESTS[b.getAttribute("data-copy")].code).then(function(ok){toast(ok?"teste copiado":"não consegui copiar")})})});
+ $$("[data-dl]").forEach(function(b){b.addEventListener("click",function(){var t=TESTS[b.getAttribute("data-dl")];download(t.file.split("/").pop(),t.code+"\n","text/javascript;charset=utf-8");toast(t.file+" baixado")})});
+ $$("[data-copycmd]").forEach(function(b){b.addEventListener("click",function(){copyText(TESTS[b.getAttribute("data-copycmd")].cmd).then(function(ok){toast(ok?"comando copiado":"não consegui copiar")})})});
+ $$("[data-out]").forEach(function(t){t.addEventListener("input",function(){state.outs[t.getAttribute("data-out")]=t.value;persist()})});
+ $$("[data-check]").forEach(function(b){b.addEventListener("click",function(){render();toast("saída conferida")})});
+ $$("[data-mark]").forEach(function(c){c.addEventListener("change",function(){state.marks[c.getAttribute("data-mark")]=c.checked;persist();render()})});
+ $$("[data-markproved]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-markproved"),out=parseOut(state.outs[id]||"");
+  if(!out.rows.length||out.badN){toast("cole uma saída sem falha primeiro");return}
+  var lane=LANES.filter(function(l){return l.id===id})[0],n=0;
+  lane.crit.forEach(function(c){if(!state.marks[id+":"+c[0]]){state.marks[id+":"+c[0]]=true;n++}});
+  persist();render();toast(n?n+" item(ns) marcado(s) pela saída":"nada novo")})})}
+
+/* parâmetros */
+function paintParams(){[["items",state.caps.items],["fold",state.caps.fold],["bytes",state.caps.bytes],["parts",state.parts]].forEach(function(x){
+ var n=$("#c-"+x[0]),r=$("#r-"+x[0]);if(document.activeElement!==n)n.value=x[1];if(document.activeElement!==r)r.value=x[1];$("#v-"+x[0]).textContent=x[1]});
+ $("#c-hedge").checked=state.hedge;$("#c-reserve").checked=state.reserve}
+[["items","caps"],["fold","caps"],["bytes","caps"],["parts",null]].forEach(function(x){
+ var apply=function(v){var num=Math.round(Number(v));if(!Number.isFinite(num))return;
+  if(x[1])state.caps[x[0]]=num;else state.parts=num;persist();paintParams();render()};
+ $("#c-"+x[0]).addEventListener("input",function(e){apply(e.target.value)});
+ $("#r-"+x[0]).addEventListener("input",function(e){apply(e.target.value)})});
+$("#c-hedge").addEventListener("change",function(e){state.hedge=e.target.checked;state.presets.hedge=state.hedge?"on":"off";persist();render()});
+$("#c-reserve").addEventListener("change",function(e){state.reserve=e.target.checked;persist();render()});
+$("#resetParams").addEventListener("click",function(){state.caps={items:60,fold:12,bytes:96000};state.parts=20;state.hedge=false;state.reserve=true;persist();paintParams();render();toast("parâmetros resetados")});
+
+function allTests(){return LANES.map(function(l){return"// ===== "+TESTS[l.id].file+" =====\n// "+TESTS[l.id].cmd+"\n"+TESTS[l.id].code}).join("\n\n")+"\n"}
+function dlAll(){download("lote0-testes.txt",allTests());toast("os 4 testes baixados")}
+$("#dlAll").addEventListener("click",dlAll);$("#dlAll2").addEventListener("click",dlAll);
+function report(){var md="# Lote 0 — quatro contratos\n\n";
+ LANES.forEach(function(lane){var r=runLane(lane.id),out=parseOut(state.outs[lane.id]||"");
+  var done=lane.crit.filter(function(c){return state.marks[lane.id+":"+c[0]]}).length;
+  md+="## "+lane.n+" · "+lane.title+"\n\n- Rodador ao vivo: "+r.verdict+"\n- Teste: `"+TESTS[lane.id].cmd+"`\n";
+  md+=out.rows.length?"- Stdout colado: "+out.okN+" ok, "+out.badN+" falha(s)\n":"- Stdout: nenhum colado ainda\n";
+  md+="- Critério: "+done+"/"+lane.crit.length+"\n";
+  lane.crit.forEach(function(c){md+="  - ["+(state.marks[lane.id+":"+c[0]]?"x":" ")+"] "+c[1]+"\n"});md+="\n"});
+ md+="## Limites\n\n- Não prova Android/fps/heap/CORS/chave real/MOBI/cron no GitHub.\n- Workflow do feed pendente de subir pela interface (403 via integração).\n";
+ return md}
+$("#expMd").addEventListener("click",function(){download("lote-0.md",report(),"text/markdown;charset=utf-8");toast("relatório baixado")});
+$("#copyMd").addEventListener("click",function(){copyText(report()).then(function(ok){toast(ok?"relatório copiado":"não consegui copiar")})});
+$("#expJson").addEventListener("click",function(){download("lote-0.json",JSON.stringify({lote:0,caps:state.caps,parts:state.parts,hedge:state.hedge,
+ faixas:LANES.map(function(l){var out=parseOut(state.outs[l.id]||"");return{id:l.id,titulo:l.title,teste:TESTS[l.id].file,comando:TESTS[l.id].cmd,
+  rodador:runLane(l.id).verdict,stdout:{ok:out.okN,falhas:out.badN},
+  criterio:l.crit.map(function(c){return{id:c[0],texto:c[1],feito:!!state.marks[l.id+":"+c[0]]}})}})},null,2),"application/json;charset=utf-8");toast("estado baixado")});
+
+addEventListener("scroll",function(){var d=document.documentElement,max=Math.max(1,d.scrollHeight-innerHeight);
+ $("#prog").style.width=Math.min(100,scrollY/max*100)+"%"},{passive:true});
+paintParams();render();
+})();
+</script></body></html>

@@ -1,3 +1,7 @@
+## 1.15.0 — 09/12/2026
+
+- Página lote-0.html (Gustavo, 20:10, truncada no chat — reconstruída fiel ao trecho): quatro contratos na ordem (feed committed/gate do cron, hedging opt-in com stub, teleName AGPL-13, corpus-v2), rodadores ao vivo com presets de defeito, testes Node copiáveis/baixáveis (os 4 num arquivo), conferência de stdout colado, critério de pronto por faixa, pacote .md/.json e limites honestos. Adaptada: CSP restritiva, fontes do sistema (sem jsdelivr), link no rodapé/secnav, sitemap e shell offline (cache 1.15.0).
+
 ## 1.14.0 — 09/12/2026
 
 - Feed committed com gate (Qwen ordem 1): `feeds.json` na raiz (edição da curadoria verificada), `tools/build-feed.mjs` busca RSS no build/CI e só substitui `feeds.json` se `tools/feed-contract.mjs` passar no candidato (inválido/vazio/teto = exit 1, arquivo intacto, sem commit); workflow `.github/workflows/feed.yml` cron 3h + manual, gate antes do commit. Contrato aceita caminho e reprova edição vazia. Teste `tests/feed-gate.test.mjs`. Limite: cron ainda não executado no GitHub nesta rodada; runtime segue RSS ao vivo + curadoria.
