@@ -108,3 +108,7 @@ Problema: Gustavo pediu muitas imagens dos RSS para as pessoas olharem e entende
 **Testes.** `node tests/ci-local.mjs` verde na cópia restaurada antes da publicação.
 
 **Limites.** Reteste no Android do Gustavo pendente; RSS ao vivo depende de proxy CORS/Google News e pode falhar com aviso honesto na página.
+
+## 1.11.1 — contador de visitas (10/12/2026)
+
+- Pedido do Gustavo, em todos os sites. `visitas.js` na raiz: visita 1x por sessão + total a cada 60 s do Worker de estatísticas do Tradutor, dimensão `carrodogolpe`. Só agregado; sem IP/fingerprint; opt-out/DNT/GPC. Cache do SW subiu para `carrodogolpe-1.11.1` pra página nova chegar. Limite: atraso ~1 min; Android por conferir.

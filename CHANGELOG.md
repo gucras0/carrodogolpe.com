@@ -1,3 +1,7 @@
+## 1.11.1 — 10/12/2026
+
+- Contador de visitas no rodapé ("👁 N visitas", atualiza a cada minuto), agregado e anônimo no mesmo Worker do Tradutor (dimensão `carrodogolpe`): só o total, sem IP, nome, fingerprint ou conteúdo; respeita opt-out local, DNT e GPC; uma visita por sessão. Rollback 1.11.0 intacto no resto.
+
 ## Rollback — 10/12/2026
 
 - Site restaurado para a **1.11.0** (RSS + foto/mosaico + template NEWSROOM completo), a pedido do Gustavo, desfazendo 1.12.0–1.18.0 no site publicado. Histórico e backup da 1.18.0 preservados. Detalhes em `docs/diario.md`.
