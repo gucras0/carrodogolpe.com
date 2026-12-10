@@ -1,30 +1,6 @@
-## 1.18.0 — 09/12/2026
+## Rollback — 10/12/2026
 
-- lote-0.html substituída pela versão completa do Gustavo (20:15), no lugar da reconstrução da versão truncada das 20:10 (1.15.0): aurora/reveal/scroll progress, parâmetros completos (feed, hedging com multiplicador EMA/piso/cauda, corpus pares/chars), faixas cron/hedging/AGPL-13 (tilename-contract.mjs)/corpus com rodador ao vivo, presets, testes Node copiáveis/baixáveis, conferência de stdout, critério de pronto, pacote .md/.json, limites/não-li e estado local tradutor-lote0-v1. Adaptada: fontes jsdelivr removidas → fontes do sistema, CSP restritiva + ícone, selo v1.18.0, typo ".Edition" corrigido. Cache SW 1.18.0, selo do contrato-feed atualizado.
-
-## 1.17.0 — 09/12/2026
-
-- Todos os temas do Google News com foco em cibersegurança: Principais, Brasil, Mundo, Negócios, Tecnologia, Ciência, Saúde, Esporte e Entretenimento pelo ângulo ciber/golpe + subtemas ransomware, vazamento, phishing, malware, vulnerabilidades, privacidade/LGPD, Pix, WhatsApp, deepfake/IA, nuvem, IoT, 5G/telecom, criptomoedas e desinformação (32 chips). Os 9 centrais carregam sozinhos; os demais ao tocar no chip (cache por tema), para não pesar no Android. Galeria/mosaico ampliada para até 48 imagens lazy com crédito.
-
-## 1.16.0 — 09/12/2026
-
-- Marca do site: **Rubik's Cube Human Rights News** (pedido do Gustavo, 20:13) — masthead, título, OG/Twitter, JSON-LD (alternateName carrodogolpe.com), topbar, rodapé e manifest/PWA. Tema e endereço mantidos: editoria carrodogolpe.com, carro do golpe/IMSI/Defcon, mesmo repo/Pages, sem CNAME. Cache SW 1.16.0, selos das páginas internas atualizados.
-
-## 1.15.0 — 09/12/2026
-
-- Página lote-0.html (Gustavo, 20:10, truncada no chat — reconstruída fiel ao trecho): quatro contratos na ordem (feed committed/gate do cron, hedging opt-in com stub, teleName AGPL-13, corpus-v2), rodadores ao vivo com presets de defeito, testes Node copiáveis/baixáveis (os 4 num arquivo), conferência de stdout colado, critério de pronto por faixa, pacote .md/.json e limites honestos. Adaptada: CSP restritiva, fontes do sistema (sem jsdelivr), link no rodapé/secnav, sitemap e shell offline (cache 1.15.0).
-
-## 1.14.0 — 09/12/2026
-
-- Feed committed com gate (Qwen ordem 1): `feeds.json` na raiz (edição da curadoria verificada), `tools/build-feed.mjs` busca RSS no build/CI e só substitui `feeds.json` se `tools/feed-contract.mjs` passar no candidato (inválido/vazio/teto = exit 1, arquivo intacto, sem commit); workflow `.github/workflows/feed.yml` cron 3h + manual, gate antes do commit. Contrato aceita caminho e reprova edição vazia. Teste `tests/feed-gate.test.mjs`. Limite: cron ainda não executado no GitHub nesta rodada; runtime segue RSS ao vivo + curadoria.
-
-## 1.13.0 — 09/12/2026
-
-- Escolhas da IA: sistema de seleção de notícias no aparelho (`selecao.js`, sem servidor/sem chave) — relevância por palavras-chave da pauta, recência com decaimento, fonte oficial/curadoria verificada, imagem, dedupe e penalidade de diversidade (fonte/tema repetidos); modos relevância/recentes/máxima diversidade; cada card mostra pontos e por que foi escolhido. Opcional: chave Gemini/OpenAI da pessoa reordena e resume os 12 melhores candidatos (direto aparelho→provedor, chave só na aba, índices validados, motivo em cada card). Recalcula quando o RSS ao vivo chega.
-
-## 1.12.0 — 09/12/2026
-
-- contrato-feed.html atualizado com a versão do Gustavo das 20:00: seção Aquisição (tabela pauta × onde busca × CORS hipótese por fonte × build CI × JSON mesma origem, no lugar de Arquitetura), checklist de Publicação 0/4 com marcadores locais (arquivo na raiz, link no rodapé, worker com cron, Android modo avião), copiar snippet do rodapé, baixar esta página, manchetes/tons por pauta no primeiro paint, estado v2. Adaptada: CSP restritiva e fontes do sistema mantidas (sem CDN jsdelivr), teste real de tools/feed-contract.mjs mesma origem, rodapé LICENSE + código-fonte do carrodogolpe (sem agpl.html inexistente), selo v1.12.0, cache SW 1.12.0.
+- Site restaurado para a **1.11.0** (RSS + foto/mosaico + template NEWSROOM completo), a pedido do Gustavo, desfazendo 1.12.0–1.18.0 no site publicado. Histórico e backup da 1.18.0 preservados. Detalhes em `docs/diario.md`.
 
 ## 1.11.0 — 09/12/2026
 

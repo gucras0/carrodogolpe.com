@@ -4,7 +4,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_CAPS = { items: 60, sources: 24, title: 160, summary: 240, url: 300, bytes: 96000, fold: 12, nodesPerItem: 6 };
@@ -59,12 +59,11 @@ function firstPaint(f) {
   ).join('');
 }
 
-const FIXTURE = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, 'fixtures', 'feeds.sample.json');
+const FIXTURE = join(ROOT, 'fixtures', 'feeds.sample.json');
 if (!existsSync(FIXTURE)) { console.log('FALHA fixture ausente: ' + FIXTURE); process.exit(1); }
 const feed = JSON.parse(readFileSync(FIXTURE, 'utf8'));
 
 const issues = validateFeed(feed);
-ok('edicao nao vazia', Array.isArray(feed.items) && feed.items.length > 0);
 ok('schema fechado + tetos + dedupe + ordem', issues.length === 0);
 if (issues.length) console.log(issues.slice(0, 12).join('\n'));
 

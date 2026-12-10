@@ -1,4 +1,4 @@
-# Rubik's Cube Human Rights News — carrodogolpe.com
+# carrodogolpe.com
 
 Agregador de notícias sobre o **carro do golpe**: veículo com antena falsa de celular (ERB fake) que dispara SMS fraudulentos fingindo ser banco, no Brasil.
 
@@ -42,5 +42,3 @@ SEO: canonical/OG/Twitter/JSON-LD/robots/sitemap. Temas RSS: carro do golpe, IMS
 Tradução: painel “Traduzir esta página — 7.000 línguas, no seu aparelho”: 37 do projeto, catálogo 386 preguiçoso (`linguas.js`), código/nome ISO 639-3 livre para ~7.000 línguas. Sem servidor e nada pré-traduzido: tradutor embutido do navegador ou chave da pessoa direto ao provedor.
 
 1.3.0: histórico/linha do tempo, RSS Rauls/Tropa do Raul + São Paulo golpes/central móvel + SP crime eletrônico/cibernético (9 temas), comentários na internet (links públicos Reddit/YouTube, sem scraping).
-
-- Seleção de notícias no aparelho (`selecao.js`): relevância/recência/diversidade/dedupe com motivo em cada card; IA da pessoa opcional reordena/resume. / On-device news selection with transparent reasons; optional own-AI rerank.
