@@ -4,12 +4,15 @@ Agregador de notícias sobre o **carro do golpe**: veículo com antena falsa de 
 
 Site: https://gucras0.github.io/carrodogolpe.com/
 
+**Versão atual: 1.11.2** (rollback final 1.11.0 + contador de visitas + ticket de um toque; entradas 1.3.0 abaixo são histórico, não a versão do site).
+
 ## O que tem
 
 - Curadoria verificada de notícias (Agência SP/SSP-SP, Anatel, TecMundo, Viva, Tecnoblog), com fonte, data e link — nenhuma notícia inventada.
 - Busca e filtro por fonte e ano.
 - Busca ao vivo no RSS do Google News pelo navegador, com aviso honesto quando falha (CORS/rede) e links de busca como reserva.
 - Explicação simples: como funciona, como se proteger (desligar o 2G), o que fazer se recebeu o SMS.
+- Botão “Não funcionou? Clique aqui” de um toque: envia ticket sozinho pelo relay do Worker do Tradutor (`POST /v1/ticket`, site `carrodogolpe`), sem conta e sem escrever nada. Nada é gravado antes do toque; sai só diagnóstico simples sanitizado. Se o relay estiver desligado ou sem rede, a página diz que nada foi enviado e mostra reserva (copiar/abrir no GitHub).
 - Música de fundo opcional da Rubik's Cube Human Rights, desligada por padrão; só carrega se a pessoa ligar.
 
 ## Princípios (modalidade jovem)
@@ -24,7 +27,12 @@ Abra `index.html` no navegador, ou `python3 -m http.server` na pasta.
 
 ## Testes
 
-`node tests/ci-local.mjs`
+`node tests/ci-local.mjs` e `node tests/ticket-relay.test.mjs`
+
+## Roadmap
+
+- Ligar o relay de ticket: segredo do GitHub no Worker (passo manual do Gustavo); até lá o botão cai na reserva honesta.
+- Reteste no Android (contador + ticket). Nada além disso sem pedido do Gustavo: o rollback final segue valendo.
 
 ## Créditos
 

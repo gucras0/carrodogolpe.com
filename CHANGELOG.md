@@ -1,6 +1,15 @@
+## 1.11.2 — 10/12/2026
+
+- Ticket de um toque: botão “Não funcionou? Clique aqui” agora envia sozinho via relay do Worker do Tradutor (`POST https://tradutor-livros-rpg-api.guca0.workers.dev/v1/ticket`, payload fechado `{site,title,body}`, site `carrodogolpe`), adaptado do patch da revisão externa — nunca cru. `ticket-relay.js` na raiz é cópia fiel do `assets/ticket-relay.js` do Tradutor (1.1.130) só com o site padrão trocado; saneamento remove chave/e-mail/arquivo/link antes de sair.
+- Nada é gravado antes do toque (sem log de sessão/heatmap e sem flag `carrodogolpe-sem-gravar` morta): o DIAG é montado no clique, só versão/aparelho/idioma/online/SW, sem dado pessoal. Escrever continua opcional e não é pedido.
+- Reserva honesta: relay sem configuração (`configured:false`/503) ou offline → a página diz que nada foi enviado e abre copiar/abrir no GitHub com o ticket pronto. Sucesso só com link de issue válido.
+- SW: cache `carrodogolpe-1.11.2` + `ticket-relay.js` no precache. Contador de visitas intacto e sem mudança de opt-in — decisão do Gustavo em 10/12/2026 19:31: fica como está (“Ali Malta, eles vão ter que aceitar isso”). Sem redesign/conteúdo: rollback final respeitado, só o ticket pedido.
+- Testes: `node tests/ticket-relay.test.mjs` (payload fechado, saneamento, 503, sucesso) e `node tests/ci-local.mjs` verdes. Ainda não publicado nesta rodada; reteste Android pendente.
+
 ## 1.11.1 — 10/12/2026
 
 - Contador de visitas no rodapé ("👁 N visitas", atualiza a cada minuto), agregado e anônimo no mesmo Worker do Tradutor (dimensão `carrodogolpe`): só o total, sem IP, nome, fingerprint ou conteúdo; respeita opt-out local, DNT e GPC; uma visita por sessão. Rollback 1.11.0 intacto no resto.
+- README alinhado: versão atual 1.11.1 dita no topo (a entrada 1.3.0 mais abaixo é histórico e confundiu revisão externa). Sem mudança de código.
 
 ## Rollback — 10/12/2026
 

@@ -41,5 +41,17 @@ ok(!cf.includes("cdn.jsdelivr.net"), "contrato-feed sem fonte CDN (CSP)");
 ok(html.includes('href="contrato-feed.html"'), "rodapé linka contrato-feed");
 ok(existsSync(join(root,"fixtures/feed-caps.json")), "feed-caps.json existe");
 for (const x of ["secnav",'class="front"','class="side"',"Em alta","Mais lidas","newsletter","sem cadastro, sem servidor","footgrid",'id="copySite"','id="historico"','id="cd"']) ok(html.includes(x), "NEWSROOM completo: "+x);
+// 1.11.2: ticket de um toque (relay + botão + reserva honesta)
+ok(existsSync(join(root,"ticket-relay.js")), "ticket-relay.js existe");
+const relay = readFileSync(join(root,"ticket-relay.js"),"utf8");
+ok(relay.includes("tradutor-livros-rpg-api.guca0.workers.dev/v1/ticket"), "relay aponta p/ Worker /v1/ticket");
+ok(relay.includes("site = 'carrodogolpe'"), "relay site padrão carrodogolpe");
+for (const x of ['id="ticket-btn"','id="ticket-status"','id="ticket-reserva"','id="ticket-preview"',"Não funcionou? Clique aqui","Nada é gravado antes do toque","relay_not_configured","sendTicketRelay"])
+  ok(html.includes(x), "ticket um toque: "+x);
+ok(!html.includes("carrodogolpe-sem-gravar"), "sem flag sem-gravar morta (nada gravado, declarado)");
+const sw = readFileSync(join(root,"sw.js"),"utf8");
+ok(sw.includes('"carrodogolpe-1.11.2"'), "SW cache 1.11.2");
+ok(sw.includes('"ticket-relay.js"'), "SW precache ticket-relay.js");
+ok(html.includes("v1.11.2") && !html.includes("v1.11.1"), "versão 1.11.2 no index");
 console.log(fail ? "\n"+fail+" falha(s)" : "\nci-local verde");
 process.exit(fail ? 1 : 0);
