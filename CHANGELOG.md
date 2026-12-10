@@ -1,3 +1,8 @@
+## 1.11.4 — 10/12/2026
+
+- Rodapé avisa: tickets vistos todo dia ~9h44 (Brasília), junto do botão direto. Bump 1.11.3→1.11.4, cache SW novo. Android por retestar.
+- EN: footer states tickets are checked daily around 9:44am Brasília time.
+
 ## 1.11.3 — 10/12/2026
 
 - Ticket direto pro GitHub (correção do Gustavo, 19:39–19:40, sobrepõe a reserva da 1.11.2): clicou em “Não funcionou? Clique aqui”, vai direto para a issue pré-preenchida e saneada — sem relay ficando na página, sem reserva separada, sem details/diálogo/preview/copiar/status. É só essa opção.

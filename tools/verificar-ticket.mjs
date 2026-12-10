@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Verifica a integridade de um ticket do botão "Não funcionou? Clique
-// aqui" (1.11.3): só se aceita o inalterado. Uso:
+// aqui" (1.11.4): só se aceita o inalterado. Uso:
 //   node tools/verificar-ticket.mjs --title "<título da issue>" corpo.md
 //   node tools/verificar-ticket.mjs --title "<título da issue>" - < corpo.md
 // Sai 0 se confere; 1 se alterado/inválido (não prova nada); 2 se uso errado.

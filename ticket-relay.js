@@ -1,4 +1,4 @@
-// 1.11.3: ticket direto pro GitHub, sem relay. Clicou em
+// 1.11.4: ticket direto pro GitHub, sem relay. Clicou em
 // "Não funcionou? Clique aqui", a página navega na hora para a issue
 // pré-preenchida. Nada sai sem o toque: o DIAG é montado no clique,
 // saneado aqui e vai invisível no corpo da issue — nunca chave,

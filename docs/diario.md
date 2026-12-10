@@ -1,3 +1,7 @@
+## Tickets vistos todo dia — 10/12/2026 (1.11.4)
+
+Problema: aviso visível da hora da verificação diária (~9h44 Brasília), pedido do Gustavo. Decisão: frase simples no rodapé junto do ticket, sem reabrir desenvolvimento. Testes: ci-local na rodada. Limites: Android não validado.
+
 ## 10/12/2026 — README diz a versão atual (conferência externa)
 
 Revisão externa (Gemini, 4 partes) leu "1.3.0" no README e achou contradição com o rollback 1.11.1. Conferido: 1.3.0 é entrada histórica (README:44, CHANGELOG), versão atual é 1.11.1 (CHANGELOG topo, index.html NEWSROOM v1.11.1). Correção só de doc: topo do README agora diz a versão atual e que 1.3.0 é histórico. Sem código, sem reabrir desenvolvimento (rollback final segue). Teste: ci-local.

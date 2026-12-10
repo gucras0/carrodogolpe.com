@@ -1,4 +1,4 @@
-// Teste do ticket direto (1.11.3): clicou, foi pro GitHub com a issue
+// Teste do ticket direto (1.11.4): clicou, foi pro GitHub com a issue
 // pré-preenchida e saneada. Sem relay, sem rede: só saneamento + URL.
 // Rodar: node tests/ticket-relay.test.mjs
 import assert from 'node:assert/strict';
@@ -16,7 +16,7 @@ assert(!clean.includes('a@b.com'), 'e-mail removido');
 assert(!clean.includes('livro.pdf'), 'arquivo removido');
 
 // Ticket saneado: só título/corpo, com teto; curto demais é recusado.
-const diag = 'DIAG: v=1.11.3|site=carrodogolpe|aparelho=celular|idioma=pt-BR|online=sim|sw=sim';
+const diag = 'DIAG: v=1.11.4|site=carrodogolpe|aparelho=celular|idioma=pt-BR|online=sim|sw=sim';
 const p = sanitizedTicket({ title: '[problema] Teste', body: diag + '\n' + 'x'.repeat(25) });
 assert.deepEqual(Object.keys(p).sort(), ['body', 'title']);
 assert.throws(() => sanitizedTicket({ title: 'x', body: 'curto' }), /vazio demais/);
