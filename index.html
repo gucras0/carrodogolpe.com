@@ -99,7 +99,7 @@ figure{margin:0 0 12px}figcaption{color:var(--mut);font-size:12px;margin-top:5px
 .mosaic figcaption{padding:8px 10px;line-height:1.35}
 .mosaic figcaption b{display:block;color:#fff;font-size:13px}
 
-/* NEWSROOM completo v1.11.2 — código próprio, layout de portal de notícias (sem copiar arquivos do template) */
+/* NEWSROOM completo v1.11.3 — código próprio, layout de portal de notícias (sem copiar arquivos do template) */
 main{max-width:1180px}
 .secnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:#161616;border-bottom:3px solid var(--ac);padding:0 12px}
 .secnav::-webkit-scrollbar{display:none}
@@ -119,6 +119,9 @@ main{max-width:1180px}
 .footgrid h3{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
 .footgrid ul{list-style:none;padding:0;margin:0}.footgrid li{margin:5px 0}
 .footgrid a{color:var(--mut);text-decoration:none}.footgrid a:hover{color:#fff;text-decoration:underline}
+.ticket-direto-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:10px;background:var(--ac);color:#111;font-weight:800;font-size:17px;text-decoration:none}
+.ticket-direto-btn:hover{text-decoration:underline}
+.ticket-direto-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media print{.secnav,.newsletter{display:none!important}}
 </style>
 </head>
@@ -247,9 +250,8 @@ main{max-width:1180px}
 <p>carrodogolpe.com — projeto aberto sob <a href="LICENSE">GNU AGPL-3.0</a>. Código-fonte: <a href="https://github.com/gucras0/carrodogolpe.com" target="_blank" rel="noopener">github.com/gucras0/carrodogolpe.com</a>. Sem garantia. As notícias e miniaturas são dos veículos citados (og:image/RSS da própria matéria, crédito na legenda); sem foto da fonte, arte própria. Este site só agrega links e thumbs. <a href="contrato-feed.html">Contrato do feed</a>.</p>
 <p>Créditos: Gustavo (guca0) · Rubik's Cube Human Rights. Obrigado às IAs que ajudaram a revisar: Muse (Meta), Gemini (Google), Claude (Anthropic), ChatGPT (OpenAI), Qwen (Alibaba). Padrões de layout adaptados do template NEWSROOM (news-portal, escolhido pelo Gustavo) e MERIDIAN da <a href="https://uiuxlabz.github.io/uiuxlabz/" target="_blank" rel="noopener">uiuxlabz</a> (MIT) — ver THIRD-PARTY.md.</p>
 <p><span data-visitas aria-live="polite"></span></p>
-<p><button id="ticket-btn" type="button">Não funcionou? Clique aqui</button> <span id="ticket-status" role="status" aria-live="polite"></span></p>
-<p class="meta">Um toque envia o ticket sozinho, sem conta e sem escrever nada. Nada é gravado antes do toque: ao clicar, sai só um diagnóstico simples (versão, tipo de aparelho, idioma, online/offline), sem nome, e-mail ou dado pessoal.</p>
-<details id="ticket-reserva" hidden><summary>Reserva: copiar o ticket ou abrir no GitHub</summary><textarea id="ticket-preview" rows="8" readonly style="width:100%"></textarea><p><button id="ticket-copiar" type="button">Copiar ticket</button> <a id="ticket-abrir" href="https://github.com/gucras0/carrodogolpe.com/issues/new?title=N%C3%A3o%20funcionou" target="_blank" rel="noopener">Abrir no GitHub</a></p></details>
+<p><a id="ticket-btn" class="ticket-direto-btn" href="https://github.com/gucras0/carrodogolpe.com/issues/new?title=%5Bproblema%5D%20carrodogolpe.com%20%E2%80%94%20n%C3%A3o%20funcionou" aria-label="Não funcionou? Clique aqui — abre o GitHub com o ticket já preenchido">Não funcionou? Clique aqui</a></p>
+<p class="meta">Um toque abre o GitHub com o ticket já preenchido. Nada sai sem o toque e nada é gravado antes dele: só no clique vai um diagnóstico simples no corpo do ticket (versão, tipo de aparelho, idioma, online/offline), sem nome, e-mail ou dado pessoal.</p>
 </footer>
 <nav class="bottomnav" aria-label="Navegação rápida"><a href="#ultimas">⚡<br>Últimas</a><a href="#temas">◉<br>Temas</a><button class="play" id="playNav" type="button">▶<br>Play</button><a href="#tradBox">🌍<br>Traduzir</a><a href="#proteger">🛡<br>Proteger</a></nav>
 </main>
@@ -474,49 +476,26 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 </script>
 <script type="module">
 import{contadorVisitas}from"./visitas.js";
-import{sendTicketRelay}from"./ticket-relay.js";
+import{ticketGithubUrl}from"./ticket-relay.js";
 contadorVisitas("carrodogolpe",document.querySelector("[data-visitas]"));
-// Ticket de um toque (1.11.2): nada é gravado antes do clique — sem
-// log de sessão, sem heatmap, sem flag "sem-gravar" morta. O DIAG é
-// montado na hora, só com estado grosso e não pessoal do aparelho.
-const tBtn=document.getElementById("ticket-btn"),tStatus=document.getElementById("ticket-status"),
-tReserva=document.getElementById("ticket-reserva"),tPreview=document.getElementById("ticket-preview");
+// Ticket direto (1.11.3): clicou, foi pro GitHub com a issue já
+// preenchida. Sem relay, sem reserva, sem status/preview/copiar.
+// Nada sai sem o toque: o DIAG (invisível na página) é montado só no
+// clique, saneado, e vai no corpo da issue. Sem JS, o href estático
+// do link ainda abre a issue com o título.
+const tBtn=document.getElementById("ticket-btn");
 function montarTicket(){
   const aparelho=innerWidth<700?"celular":innerWidth<1100?"tablet":"computador";
-  const diag=["v=1.11.2","site=carrodogolpe","aparelho="+aparelho,
+  const diag=["v=1.11.3","site=carrodogolpe","aparelho="+aparelho,
     "idioma="+(navigator.language||"?"),"online="+(navigator.onLine?"sim":"nao"),
     "sw="+("serviceWorker" in navigator?"sim":"nao")].join("|");
   return{title:"[problema] carrodogolpe.com — não funcionou",
     body:"Ticket de um toque do botão \"Não funcionou? Clique aqui\".\nDIAG: "+diag+
     "\nSem texto da pessoa (escrever é opcional e não foi pedido)."};
 }
-tBtn.addEventListener("click",async()=>{
-  const ticket=montarTicket();
-  tBtn.disabled=true;tStatus.textContent="Enviando ticket…";
-  try{
-    const r=await sendTicketRelay(ticket,{site:"carrodogolpe"});
-    tStatus.textContent="Ticket enviado. Obrigado! ";
-    const a=document.createElement("a");a.href=r.url;a.target="_blank";a.rel="noopener";
-    a.textContent="Ver ticket #"+r.number;tStatus.appendChild(a);
-    tReserva.hidden=true;
-  }catch(e){
-    // Reserva honesta: nunca fingir envio. configured:false/503 =
-    // relay ainda sem segredo no Worker; resto = rede/offline.
-    const semRelay=e&&(e.code==="relay_not_configured"||e.status===503);
-    tStatus.textContent=semRelay
-      ?"O envio automático ainda não está ligado (relay sem configuração). Nada foi enviado — use a reserva abaixo."
-      :"Não consegui enviar agora (rede/offline). Nada foi enviado — use a reserva abaixo.";
-    tPreview.value=ticket.title+"\n\n"+ticket.body;
-    document.getElementById("ticket-abrir").href=
-      "https://github.com/gucras0/carrodogolpe.com/issues/new?title="+
-      encodeURIComponent(ticket.title)+"&body="+encodeURIComponent(ticket.body);
-    tReserva.hidden=false;tReserva.open=true;
-  }finally{tBtn.disabled=false}
-});
-document.getElementById("ticket-copiar").addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(tPreview.value);
-    tStatus.textContent="Ticket copiado. Cole onde quiser enviar.";}
-  catch{tPreview.select();tStatus.textContent="Selecione e copie o texto do ticket.";}
+tBtn.addEventListener("click",async e=>{
+  e.preventDefault();
+  location.href=await ticketGithubUrl(montarTicket());
 });
 </script>
 </body>

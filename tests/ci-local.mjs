@@ -41,17 +41,31 @@ ok(!cf.includes("cdn.jsdelivr.net"), "contrato-feed sem fonte CDN (CSP)");
 ok(html.includes('href="contrato-feed.html"'), "rodapé linka contrato-feed");
 ok(existsSync(join(root,"fixtures/feed-caps.json")), "feed-caps.json existe");
 for (const x of ["secnav",'class="front"','class="side"',"Em alta","Mais lidas","newsletter","sem cadastro, sem servidor","footgrid",'id="copySite"','id="historico"','id="cd"']) ok(html.includes(x), "NEWSROOM completo: "+x);
-// 1.11.2: ticket de um toque (relay + botão + reserva honesta)
-ok(existsSync(join(root,"ticket-relay.js")), "ticket-relay.js existe");
+// 1.11.3: ticket direto pro GitHub (sem relay/reserva/status/preview/copiar)
+ok(existsSync(join(root,"ticket-relay.js")), "ticket-relay.js existe (só saneamento+URL)");
 const relay = readFileSync(join(root,"ticket-relay.js"),"utf8");
-ok(relay.includes("tradutor-livros-rpg-api.guca0.workers.dev/v1/ticket"), "relay aponta p/ Worker /v1/ticket");
-ok(relay.includes("site = 'carrodogolpe'"), "relay site padrão carrodogolpe");
-for (const x of ['id="ticket-btn"','id="ticket-status"','id="ticket-reserva"','id="ticket-preview"',"Não funcionou? Clique aqui","Nada é gravado antes do toque","relay_not_configured","sendTicketRelay"])
-  ok(html.includes(x), "ticket um toque: "+x);
+ok(relay.includes("ticketGithubUrl") && relay.includes("sanitizeTicketText"), "módulo saneia e monta URL da issue");
+ok(relay.includes("verifyTicketIntegrity") && relay.includes("crypto.subtle.digest('SHA-256'") && relay.includes("integridade: sha256:"), "integridade SHA-256 truncado no corpo");
+ok(!html.includes("integridade: sha256:"), "hash invisível na página (só no corpo da issue)");
+ok(existsSync(join(root,"tools/verificar-ticket.mjs")), "script de verificação do ticket existe");
+for (const x of ["sendTicketRelay","TICKET_RELAY_URL","workers.dev","fetch("])
+  ok(!relay.includes(x), "sem relay no módulo: "+x);
+for (const x of ['id="ticket-btn"','class="ticket-direto-btn"',"Não funcionou? Clique aqui","Nada sai sem o toque","await ticketGithubUrl(montarTicket())","location.href=",'"v=1.11.3"',"issues/new?title="])
+  ok(html.includes(x), "ticket direto: "+x);
+for (const x of ['id="ticket-status"','id="ticket-reserva"','id="ticket-preview"','id="ticket-copiar"',"ticket-abrir","sendTicketRelay","relay_not_configured","workers.dev/v1/ticket","Abrir no GitHub","Copiar ticket"])
+  ok(!html.includes(x), "sem reserva/status/copiar/relay: "+x);
+// No trecho do ticket (rodapé) é um link só: sem button/details/textarea.
+const trecho = html.slice(html.indexOf('<p><a id="ticket-btn"'), html.indexOf("</footer>"));
+ok((trecho.match(/<a /g)||[]).length===1 && !/<button|<details|<textarea/.test(trecho), "ticket é um link-botão só");
+ok(/\.ticket-direto-btn\{[^}]*min-height:52px/.test(html), "alvo do polegar >=52px");
+ok(html.includes(".ticket-direto-btn:focus-visible"), "foco visível do ticket");
+// IDs únicos na página inteira.
+const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+ok(new Set(ids).size===ids.length, "sem IDs duplicados ("+ids.length+" ids)");
 ok(!html.includes("carrodogolpe-sem-gravar"), "sem flag sem-gravar morta (nada gravado, declarado)");
 const sw = readFileSync(join(root,"sw.js"),"utf8");
-ok(sw.includes('"carrodogolpe-1.11.2"'), "SW cache 1.11.2");
+ok(sw.includes('"carrodogolpe-1.11.3"'), "SW cache 1.11.3");
 ok(sw.includes('"ticket-relay.js"'), "SW precache ticket-relay.js");
-ok(html.includes("v1.11.2") && !html.includes("v1.11.1"), "versão 1.11.2 no index");
+ok(html.includes("v1.11.3") && !html.includes("1.11.2"), "versão 1.11.3 no index");
 console.log(fail ? "\n"+fail+" falha(s)" : "\nci-local verde");
 process.exit(fail ? 1 : 0);

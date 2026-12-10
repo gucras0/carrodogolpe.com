@@ -4,12 +4,15 @@ News aggregator about Brazil's **"carro do golpe"** (scam car): a vehicle fitted
 
 Site: https://gucras0.github.io/carrodogolpe.com/
 
+**Current version: 1.11.3** (final 1.11.0 rollback + visit counter + direct-to-GitHub ticket).
+
 ## What's inside
 
 - Verified curated news (Agência SP/SSP-SP, Anatel, TecMundo, Viva, Tecnoblog) with source, date and link — no invented stories.
 - Search plus filter by source and year.
 - Live Google News RSS lookup in the browser, with an honest failure notice (CORS/network) and search links as fallback.
 - Plain-language explainer: how it works, how to protect yourself (turn off 2G), what to do if you got the SMS.
+- “Não funcionou? Clique aqui” (“It didn't work? Click here”) one-touch button: one tap goes straight to GitHub with the issue pre-filled — no relay, no fallback panel, no preview/copy/status. Nothing leaves before the tap; only on tap does a simple sanitized diagnostic go in the issue body, with no personal data.
 - Optional background music by Rubik's Cube Human Rights, off by default; loads only if you switch it on.
 
 ## Principles
@@ -24,7 +27,7 @@ Open `index.html`, or `python3 -m http.server` in this folder.
 
 ## Tests
 
-`node tests/ci-local.mjs`
+`node tests/ci-local.mjs` and `node tests/ticket-relay.test.mjs`
 
 ## Credits
 
