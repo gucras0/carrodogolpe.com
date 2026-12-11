@@ -99,7 +99,7 @@ figure{margin:0 0 12px}figcaption{color:var(--mut);font-size:12px;margin-top:5px
 .mosaic figcaption{padding:8px 10px;line-height:1.35}
 .mosaic figcaption b{display:block;color:#fff;font-size:13px}
 
-/* NEWSROOM completo v1.11.4 — código próprio, layout de portal de notícias (sem copiar arquivos do template) */
+/* NEWSROOM completo v1.11.6 — código próprio, layout de portal de notícias (sem copiar arquivos do template) */
 main{max-width:1180px}
 .secnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:#161616;border-bottom:3px solid var(--ac);padding:0 12px}
 .secnav::-webkit-scrollbar{display:none}
@@ -149,6 +149,16 @@ main{max-width:1180px}
 <div class="filters"><input id="langQ" list="langList" placeholder="Buscar língua ou código ISO…" aria-label="Buscar língua"><datalist id="langList"></datalist>
 <input id="langKey" type="password" placeholder="Chave da sua IA (opcional)" aria-label="Chave da sua IA, opcional" autocomplete="off"></div>
 <button id="langBtn" type="button">Traduzir página</button> <button id="langBack" type="button" class="ghost">Voltar ao português</button>
+<details id="tutorial-chaves-google"><summary><b>🔑 Tutorial: chave grátis do Google</b></summary>
+<ol>
+<li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> no navegador.</li>
+<li>Entre com sua conta Google (a mesma do Gmail). Sem cartão.</li>
+<li>Toque em <b>Get API key</b> e depois <b>Create API key</b>. Se pedir projeto, aceite o que ele sugerir.</li>
+<li>Copie a chave: começa com <b>AIza</b> ou <b>AQ.</b> — as duas servem.</li>
+<li>Volte aqui e cole no campo “Chave da sua IA (opcional)” acima. Ela fica só nesta aba e vai direto do seu aparelho pro Google.</li>
+<li>A mesma chave serve no Tradutor e na Sala de Agentes do grupo, onde dá pra colar <b>várias chaves grátis ao mesmo tempo</b> (Google, Groq, SambaNova, OpenRouter, Cerebras — cada uma no site oficial dela): trabalham juntas e, se uma bater no limite, outra assume. Confira limite/termos de cada uma; nada de criar conta pra burlar limite.</li>
+<li><b>Nunca</b> cole chave em ticket, chat ou mande pra ninguém.</li>
+</ol></details>
 <p class="meta" id="langStatus">Sem chave: tenta o tradutor embutido do navegador, se ele tiver. Com sua chave Gemini/OpenAI: ela vai só do seu aparelho direto ao provedor, não é guardada nem passa por servidor nosso. Qualidade varia por língua; sem revisão de falante é experimental.</p></details>
 <h2 id="ultimas">Últimas notícias</h2>
 <div class="filters">
@@ -252,6 +262,7 @@ main{max-width:1180px}
 <p><span data-visitas aria-live="polite"></span></p>
 <p><a id="ticket-btn" class="ticket-direto-btn" href="https://github.com/gucras0/carrodogolpe.com/issues/new?title=%5Bproblema%5D%20carrodogolpe.com%20%E2%80%94%20n%C3%A3o%20funcionou" aria-label="Não funcionou? Clique aqui — abre o GitHub com o ticket já preenchido">Não funcionou? Clique aqui</a></p>
 <p class="meta">Um toque abre o GitHub com o ticket já preenchido. Nada sai sem o toque e nada é gravado antes dele: só no clique vai um diagnóstico simples no corpo do ticket (versão, tipo de aparelho, idioma, online/offline), sem nome, e-mail ou dado pessoal. Tickets vistos todo dia ~9h44 (Brasília).</p>
+<p class="meta">promo code muse inscreva assim até quarenta e oito horas: LIEYSY</p>
 </footer>
 <nav class="bottomnav" aria-label="Navegação rápida"><a href="#ultimas">⚡<br>Últimas</a><a href="#temas">◉<br>Temas</a><button class="play" id="playNav" type="button">▶<br>Play</button><a href="#tradBox">🌍<br>Traduzir</a><a href="#proteger">🛡<br>Proteger</a></nav>
 </main>
@@ -478,7 +489,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 import{contadorVisitas}from"./visitas.js";
 import{ticketGithubUrl}from"./ticket-relay.js";
 contadorVisitas("carrodogolpe",document.querySelector("[data-visitas]"));
-// Ticket direto (1.11.4): clicou, foi pro GitHub com a issue já
+// Ticket direto (1.11.6): clicou, foi pro GitHub com a issue já
 // preenchida. Sem relay, sem reserva, sem status/preview/copiar.
 // Nada sai sem o toque: o DIAG (invisível na página) é montado só no
 // clique, saneado, e vai no corpo da issue. Sem JS, o href estático
@@ -486,7 +497,7 @@ contadorVisitas("carrodogolpe",document.querySelector("[data-visitas]"));
 const tBtn=document.getElementById("ticket-btn");
 function montarTicket(){
   const aparelho=innerWidth<700?"celular":innerWidth<1100?"tablet":"computador";
-  const diag=["v=1.11.4","site=carrodogolpe","aparelho="+aparelho,
+  const diag=["v=1.11.6","site=carrodogolpe","aparelho="+aparelho,
     "idioma="+(navigator.language||"?"),"online="+(navigator.onLine?"sim":"nao"),
     "sw="+("serviceWorker" in navigator?"sim":"nao")].join("|");
   return{title:"[problema] carrodogolpe.com — não funcionou",

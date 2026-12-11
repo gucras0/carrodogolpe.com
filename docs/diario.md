@@ -1,3 +1,15 @@
+## Promo code Muse discreto no rodapé — 11/12/2026 (1.11.6)
+
+Problema/pedido: Gustavo autorizou promo code Muse discreto no rodapé, texto “promo code muse inscreva assim até quarenta e oito horas”, código LIEYSY. Conferência antes: tickets abertos no repo = nenhum; local em 1.11.5, mas remoto/main e live ainda em 1.11.4 (commit 3fd510f) — a 1.11.5 (tutorial de chave grátis do Google) não tinha sido publicada, então esta publicação leva 1.11.5+1.11.6 juntas. Decisão: uma linha só, texto miúdo (`class="meta"`) no fim do rodapé, sem link/banner/pop-up, sem nome/chave; bump 1.11.5→1.11.6 (index/DIAG, SW cache, README pt/en, testes) + CHANGELOG e este diário. Backup pré-mudança em `~/workspace/backups/carrodogolpe-pre-1.11.6-2026-12-11.tar.gz`. Testes: ci-local (com checagem nova do texto exato no rodapé) e ticket-relay na rodada. Limites: Android não validado; validade do código é do programa Muse, não deste site.
+
+## Tutorial chave grátis do Google em todas as páginas do grupo — 10/12/2026 (1.11.5)
+
+Gustavo 23:49: várias chaves gratuitas ao mesmo tempo e o tutorial do Google em todas as outras páginas do grupo. Aqui entrou dentro de “Traduzir esta página”, junto do campo de chave: passo a passo simples, sem cartão, AIza/AQ., mesma chave no Tradutor/Sala onde várias trabalham juntas, limite/termos conferidos, nunca em ticket. Testes na rodada; Android não validado.
+
+## Licença AGPL-3.0 (FSF) conferida em tudo — 10/12/2026
+
+Gustavo 21:22: pôr a licença da Free Software Foundation em tudo. Conferência nos 4 sites/repos (Tradutor, Sala, carrodogolpe, Fix My Code): arquivo `LICENSE` com o texto completo da GNU Affero General Public License v3 (FSF, 2007; 661 linhas, idêntico nos 4), AGPL citada no README e no rodapé/link de licença de cada site. Nada faltando, nenhuma correção necessária. Limites: conferência local dos arquivos; Fix My Code segue sem repo publicado.
+
 ## Tickets vistos todo dia — 10/12/2026 (1.11.4)
 
 Problema: aviso visível da hora da verificação diária (~9h44 Brasília), pedido do Gustavo. Decisão: frase simples no rodapé junto do ticket, sem reabrir desenvolvimento. Testes: ci-local na rodada. Limites: Android não validado.

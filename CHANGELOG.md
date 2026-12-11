@@ -1,3 +1,13 @@
+## 1.11.6 — 11/12/2026
+
+- Promo code Muse discreto no rodapé (autorizado pelo Gustavo): linha simples em texto miúdo no fim do rodapé — “promo code muse inscreva assim até quarenta e oito horas: LIEYSY” — sem link, sem banner, sem nome/chave. Bump 1.11.5→1.11.6, cache SW novo. Publicação inclui também a 1.11.5 local (tutorial de chave grátis do Google), que ainda não estava no ar: o remoto/live estava na 1.11.4. Android por retestar.
+- EN: discreet Muse promo code line in the footer, plain small text, no link/banner. This publish also ships the previously unpublished local 1.11.5 (live was 1.11.4).
+
+## 1.11.5 — 10/12/2026
+
+- Tutorial de chave grátis do Google dentro de “Traduzir esta página” (Gustavo 23:49: o tutorial tem que estar em todas as páginas do grupo): aistudio.google.com/apikey → conta Google → Get API key → Create API key → copiar AIza/AQ. → colar no campo; mesma chave no Tradutor/Sala, onde várias chaves grátis trabalham ao mesmo tempo. Nunca em ticket/chat. Bump 1.11.4→1.11.5, cache SW novo. Android por retestar.
+- EN: free Google key tutorial inside “Translate this page”, same key across the group's pages.
+
 ## 1.11.4 — 10/12/2026
 
 - Rodapé avisa: tickets vistos todo dia ~9h44 (Brasília), junto do botão direto. Bump 1.11.3→1.11.4, cache SW novo. Android por retestar.

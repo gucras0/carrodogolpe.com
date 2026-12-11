@@ -4,7 +4,7 @@ News aggregator about Brazil's **"carro do golpe"** (scam car): a vehicle fitted
 
 Site: https://gucras0.github.io/carrodogolpe.com/
 
-**Current version: 1.11.4** (final 1.11.0 rollback + visit counter + direct-to-GitHub ticket).
+**Current version: 1.11.6** (final 1.11.0 rollback + visit counter + direct-to-GitHub ticket).
 
 ## What's inside
 
