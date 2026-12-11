@@ -4,7 +4,7 @@ Agregador de notícias sobre o **carro do golpe**: veículo com antena falsa de 
 
 Site: https://gucras0.github.io/carrodogolpe.com/
 
-**Versão atual: 1.11.6** (rollback final 1.11.0 + contador de visitas + ticket direto pro GitHub; entradas 1.3.0 abaixo são histórico, não a versão do site).
+**Versão atual: 1.11.7 estável** — se der alguma coisa, submeta o ticket em “Não funcionou? Clique aqui”. (rollback final 1.11.0 + contador de visitas + ticket direto pro GitHub; entradas 1.3.0 abaixo são histórico, não a versão do site).
 
 ## O que tem
 

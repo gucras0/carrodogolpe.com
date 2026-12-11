@@ -1,3 +1,8 @@
+## 1.11.7 — 11/12/2026 — estável
+
+- 1.11.7 estável (decisão do Gustavo 15:58 -03: todos os sites vão pra estável; se der alguma coisa, submeter o ticket). Rodapé diz “Versão estável 1.11.7” e aponta o botão “Não funcionou? Clique aqui”. Tickets vistos antes da versão: 0 abertos. Limite honesto: estável é o canal decidido pelo Gustavo; Android segue por retestar em campo.
+- EN: 1.11.7 stable channel; if anything happens, submit the ticket.
+
 ## 1.11.6 — 11/12/2026
 
 - Promo code Muse discreto no rodapé (autorizado pelo Gustavo): linha simples em texto miúdo no fim do rodapé — “promo code muse inscreva assim até quarenta e oito horas: LIEYSY” — sem link, sem banner, sem nome/chave. Bump 1.11.5→1.11.6, cache SW novo. Publicação inclui também a 1.11.5 local (tutorial de chave grátis do Google), que ainda não estava no ar: o remoto/live estava na 1.11.4. Android por retestar.
