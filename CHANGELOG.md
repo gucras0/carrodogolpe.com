@@ -1,3 +1,12 @@
+## 1.11.8 — 12/12/2026 — estável (auditoria, site congelado)
+
+- Só defeito real provado com mock, sem novidade: **contador** com estatística desligada/DNT/GPC ainda lia o total (chamada saía) — agora nenhuma chamada sai; sessão só marca contada depois do POST dar certo.
+- **Service worker** apagava **todos** os caches da origem (dividida com Tradutor/Sala/Fix) e cacheava resposta de erro — agora só apaga cache `carrodogolpe-*` velho, erro 404/500 não cacheia, navegação offline cai no `index.html` e `visitas.js` entrou no precache (sem ele o módulo do ticket quebrava offline).
+- Registro com `updateViaCache:'none'` (versão nova nunca vem do cache HTTP velho) e sem `skipWaiting`: versão nova espera fechar/reabrir, nunca ativa no meio do uso.
+- Aviso simples no rodapé: use sempre o mesmo navegador/atalho — em alguns aparelhos o atalho instalado guarda separado da aba; se não achar, abra do mesmo jeito de antes, nada se perde.
+- Teste novo `tests/auditoria.test.mjs` (mock fetch/storage/SW) no CI local. Backup `backups/carrodogolpe-1.11.7-pre-1.11.8.tar.gz`. Android segue por retestar em campo.
+- EN: 1.11.8 stable — audit fixes only: counter fully off when opted out, SW keeps sibling caches and never caches errors, `updateViaCache:'none'`, update waits for reopen, same-browser/shortcut tip.
+
 ## 1.11.7 — 11/12/2026 — estável
 
 - 1.11.7 estável (decisão do Gustavo 15:58 -03: todos os sites vão pra estável; se der alguma coisa, submeter o ticket). Rodapé diz “Versão estável 1.11.7” e aponta o botão “Não funcionou? Clique aqui”. Tickets vistos antes da versão: 0 abertos. Limite honesto: estável é o canal decidido pelo Gustavo; Android segue por retestar em campo.

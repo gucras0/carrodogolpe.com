@@ -11,7 +11,7 @@ export function contadorVisitas(site, el) {
       if (localStorage.getItem(site + '-sem-estatisticas') === '1') return true;
       if (localStorage.getItem('tradutor-sem-estatisticas') === '1') return true;
     } catch {}
-    return navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+    return navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' || navigator.globalPrivacyControl === true;
   };
   const mostrar = n => {
     if (typeof n !== 'number' || !isFinite(n)) return;
@@ -22,14 +22,16 @@ export function contadorVisitas(site, el) {
     .then(r => r.ok ? r.json() : null)
     .then(j => mostrar(j?.porSite?.[site]?.visitas))
     .catch(() => {});
+  // Desligado/DNT/GPC: nenhuma chamada sai — nem a leitura do total
+  // (antes ela saía mesmo com a estatística desligada).
+  if (desligado()) return;
   try {
-    if (!desligado() && !sessionStorage.getItem(site + '-visita-contada')) {
-      sessionStorage.setItem(site + '-visita-contada', '1');
+    if (!sessionStorage.getItem(site + '-visita-contada')) {
       const aparelho = innerWidth < 700 ? 'celular' : innerWidth < 1100 ? 'tablet' : 'computador';
       fetch(API + '/v1/stats/event', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
         body: JSON.stringify({ events: [{ event: 'visita', site, dia: new Date().toISOString().slice(0, 10), aparelho }] })
-      }).then(() => setTimeout(ler, 25000)).catch(() => {});
+      }).then(r => { if (r.ok) { try { sessionStorage.setItem(site + '-visita-contada', '1'); } catch {} } setTimeout(ler, 25000); }).catch(() => {});
     }
   } catch {}
   ler();
