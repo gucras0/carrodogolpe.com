@@ -1,3 +1,7 @@
+## 1.11.18 — 2026-12-19
+
+- Atribuição documental por órgão/médico/autoridade/pessoa/circunstância: CIA OMS, sede/CTC, Tenet, Bush no limite do MON, OLC/DOJ, BOP/DOJ, DoD, Brennan; nota sem evidência seguranças Hillary Clinton/Roger Stone administrarem Haldol; sem inventar doador.
+
 ## 1.11.17 — 19/12/2026 — Haldol emergência, p.25, BOP força e transparência sem acusação
 - PT: reportagem CIA/Haldol ganhou foco emergência versus alteração de estado para interrogatório, tabela perguntas/resultado com relação comprovada/possível/não demonstrada, etapas da página 25 e imobilização, BOP use-of-force separado da CIA, precedente histórico de drogas separado, variantes antipsychotic/neuroleptic/etc. e ligação editorial Fernando doando/Haldol como pergunta de direitos humanos/transparência, explícito sem prova de ligação doador/União Química com CIA/tortura e sem acusar.
 - EN: 1.11.17 CIA/Haldol report adds emergency-versus-interrogation-state focus, Q/result table, page-25 steps, separate BOP use-of-force, historical drug precedent kept separate, terminology variants, and Fernando donation/Haldol transparency framing with no accusation or proven link.
