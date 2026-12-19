@@ -10,3 +10,8 @@
 - `imagens-noticia/urna.svg` — Vinicius Depizzol, CC BY-SA 4.0, Wikimedia Commons.
 - `imagens-noticia/paulista.svg` — Caiodovalle, domínio público, Wikimedia Commons.
 - `imagens-noticia/ampola.svg` — F5ZV, CC BY-SA 3.0, Wikimedia Commons (ilustrativa, genérica).
+
+## Imagens da reportagem CIA/Haldol (1.11.14)
+- `imagens-noticia/cia-langley.svg` — Carol M. Highsmith, Biblioteca do Congresso dos EUA, sem restrições conhecidas de publicação, Wikimedia Commons.
+- `imagens-noticia/guantanamo-camp-delta.svg` — Departamento de Defesa dos EUA, domínio público, Wikimedia Commons.
+- `imagens-noticia/ampola.svg` reutilizada como ilustração genérica, F5ZV, CC BY-SA 3.0.

@@ -1,3 +1,10 @@
+## 1.11.14 — 19/12/2026 — Reportagem CIA/Haldol completa
+
+- Nova reportagem em pt-BR: CIA, EIT, OMS, haloperidol/Haldol, medicação involuntária, BOP/DOJ, DoD IG, Guantánamo, cronologia, direitos humanos, lacunas e referências primárias com data, página, link e LIDO/NÃO LIDO.
+- Imagens livres creditadas: sede da CIA, Camp Delta e ampola genérica ilustrativa.
+- RSS: Guantánamo/direitos humanos e Bureau of Prisons/medicação psiquiátrica, somados a CIA/EIT e medicação involuntária.
+- EN: 1.11.14 complete CIA/Haldol report in Portuguese with primary references.
+
 ## 1.11.13 — 19/12/2026 — CIA/OMS, haloperidol e RSS
 
 - Matéria principal ganhou seção verificada CIA OMS dez/2004 C06541536 p.4/p.25: sedação em rendition, medicação involuntária com haloperidol, regime BOP, distinção EIT formal × suporte médico e DoD IG 2009. Sem afirmar ligação União Química–CIA.
