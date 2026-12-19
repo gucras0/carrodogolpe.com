@@ -1,10 +1,12 @@
 // Service worker: guarda a página pra abrir offline. Versão no nome
 // do cache. Sem skipWaiting: versão nova espera fechar/reabrir,
 // nunca ativa por cima de quem está usando agora.
-const C = "carrodogolpe-1.11.8";
+const C = "carrodogolpe-1.11.9";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg",
   "hero.svg", "thumb-fallback.svg", "contrato-feed.html",
-  "ticket-relay.js", "visitas.js"];
+  "ticket-relay.js", "visitas.js", "noticia-doadores-2026.html",
+  "imagens-noticia/congresso.svg", "imagens-noticia/urna.svg",
+  "imagens-noticia/paulista.svg", "imagens-noticia/ampola.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)));
 });

@@ -99,7 +99,7 @@ figure{margin:0 0 12px}figcaption{color:var(--mut);font-size:12px;margin-top:5px
 .mosaic figcaption{padding:8px 10px;line-height:1.35}
 .mosaic figcaption b{display:block;color:#fff;font-size:13px}
 
-/* NEWSROOM completo v1.11.8 — código próprio, layout de portal de notícias (sem copiar arquivos do template) */
+/* NEWSROOM completo v1.11.9 — código próprio, layout de portal de notícias (sem copiar arquivos do template) */
 main{max-width:1180px}
 .secnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:#161616;border-bottom:3px solid var(--ac);padding:0 12px}
 .secnav::-webkit-scrollbar{display:none}
@@ -138,6 +138,14 @@ main{max-width:1180px}
 <img class="heroimg" src="hero.svg" width="1200" height="630" alt="Ilustração própria: carro com antena falsa enviando SMS falso" fetchpriority="high"><div class="playrow"><button id="playBtn" type="button">▶ Play — música da banda</button><a href="#live"><button class="ghost" type="button">Últimas notícias ↓</button></a></div>
 <p class="sub">Agregador RSS processado no seu aparelho: carro do golpe, IMSI catcher, Defcon, cibersegurança e São Paulo. Curadoria com fonte e data, 7.000 línguas, código aberto AGPL.</p>
 </header>
+<article class="card alert" id="noticia-principal" aria-label="Notícia principal">
+<p class="kicker">Notícia principal · direitos humanos</p>
+<h2 style="font-size:clamp(24px,6vw,36px);line-height:1.15;margin:10px 0"><a href="noticia-doadores-2026.html">Quem financia as campanhas de 2026: maiores doadores por esfera</a></h2>
+<img src="imagens-noticia/congresso.svg" alt="Congresso Nacional em Brasília ao entardecer, com espelho d'água" loading="lazy" style="width:100%;height:auto;border-radius:12px">
+<p class="meta">Foto: Beduschiguilherme, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Congresso_nacional.jpg" rel="noopener">Wikimedia Commons</a>.</p>
+<p>Fundos públicos pagaram cerca de 80% das campanhas e pessoas físicas cerca de 15%. A matéria completa traz os maiores doadores, São Paulo, União Química e o Haldol nas atas públicas, a investigação da PF sobre financiamento estrangeiro e as implicações para democracia e direitos humanos — com fontes, contraditório e o que ainda falta conferir.</p>
+<p><a href="noticia-doadores-2026.html"><strong>Ler a matéria completa →</strong></a></p>
+</article>
 <aside class="side" aria-label="Destaques e mais lidas">
 <div class="card alert"><b>Recebeu SMS de banco com link ou telefone de “central”?</b> Não clique, não ligue para o número da mensagem. Abra o app do seu banco ou ligue para o número atrás do cartão. Banco não pede senha nem código por SMS.</div>
 
@@ -263,7 +271,7 @@ main{max-width:1180px}
 <p><a id="ticket-btn" class="ticket-direto-btn" href="https://github.com/gucras0/carrodogolpe.com/issues/new?title=%5Bproblema%5D%20carrodogolpe.com%20%E2%80%94%20n%C3%A3o%20funcionou" aria-label="Não funcionou? Clique aqui — abre o GitHub com o ticket já preenchido">Não funcionou? Clique aqui</a></p>
 <p class="meta">Um toque abre o GitHub com o ticket já preenchido. Nada sai sem o toque e nada é gravado antes dele: só no clique vai um diagnóstico simples no corpo do ticket (versão, tipo de aparelho, idioma, online/offline), sem nome, e-mail ou dado pessoal. Tickets vistos todo dia ~9h44 (Brasília).</p>
 <p class="meta">Dica simples: use sempre o mesmo navegador ou o mesmo atalho. Em alguns aparelhos, o atalho instalado guarda as coisas separado da aba do navegador — se não achar o que guardou, abra do mesmo jeito que usou antes. Nada se perde.</p>
-<p class="meta"><b>Versão estável 1.11.8.</b> Se der alguma coisa, submeta o ticket no botão “Não funcionou? Clique aqui”.</p><p class="meta">promo code muse inscreva assim até quarenta e oito horas: LIEYSY</p>
+<p class="meta"><b>Versão estável 1.11.9.</b> Se der alguma coisa, submeta o ticket no botão “Não funcionou? Clique aqui”.</p><p class="meta">promo code muse inscreva assim até quarenta e oito horas: LIEYSY</p>
 </footer>
 <nav class="bottomnav" aria-label="Navegação rápida"><a href="#ultimas">⚡<br>Últimas</a><a href="#temas">◉<br>Temas</a><button class="play" id="playNav" type="button">▶<br>Play</button><a href="#tradBox">🌍<br>Traduzir</a><a href="#proteger">🛡<br>Proteger</a></nav>
 </main>
@@ -490,7 +498,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 import{contadorVisitas}from"./visitas.js";
 import{ticketGithubUrl}from"./ticket-relay.js";
 contadorVisitas("carrodogolpe",document.querySelector("[data-visitas]"));
-// Ticket direto (1.11.8): clicou, foi pro GitHub com a issue já
+// Ticket direto (1.11.9): clicou, foi pro GitHub com a issue já
 // preenchida. Sem relay, sem reserva, sem status/preview/copiar.
 // Nada sai sem o toque: o DIAG (invisível na página) é montado só no
 // clique, saneado, e vai no corpo da issue. Sem JS, o href estático
@@ -498,7 +506,7 @@ contadorVisitas("carrodogolpe",document.querySelector("[data-visitas]"));
 const tBtn=document.getElementById("ticket-btn");
 function montarTicket(){
   const aparelho=innerWidth<700?"celular":innerWidth<1100?"tablet":"computador";
-  const diag=["v=1.11.8","site=carrodogolpe","aparelho="+aparelho,
+  const diag=["v=1.11.9","site=carrodogolpe","aparelho="+aparelho,
     "idioma="+(navigator.language||"?"),"online="+(navigator.onLine?"sim":"nao"),
     "sw="+("serviceWorker" in navigator?"sim":"nao")].join("|");
   return{title:"[problema] carrodogolpe.com — não funcionou",

@@ -1,3 +1,8 @@
+## 1.11.9 — 19/12/2026 — notícia principal: quem financia as campanhas de 2026
+
+- Matéria completa `noticia-doadores-2026.html` como notícia principal na primeira página: maiores doadores por esfera, São Paulo, União Química/Haldol nas atas públicas, PF/Rockbridge, EC 143/2026 e direitos humanos, com fontes, contraditório e lacunas. Imagens Wikimedia Commons locais com crédito/licença/alt (Congresso CC BY-SA 4.0, urna CC BY-SA 4.0, Paulista domínio público, ampola genérica ilustrativa CC BY-SA 3.0). Site preservado; SW precache da matéria e imagens.
+- EN: 1.11.9 main story — who funds Brazil's 2026 campaigns, with credited Wikimedia images.
+
 ## 1.11.8 — 12/12/2026 — estável (auditoria, site congelado)
 
 - Só defeito real provado com mock, sem novidade: **contador** com estatística desligada/DNT/GPC ainda lia o total (chamada saía) — agora nenhuma chamada sai; sessão só marca contada depois do POST dar certo.

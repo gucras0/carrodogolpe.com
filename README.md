@@ -4,11 +4,11 @@ Agregador de notícias sobre o **carro do golpe**: veículo com antena falsa de 
 
 Site: https://gucras0.github.io/carrodogolpe.com/
 
-**Versão atual: 1.11.8 estável** — se der alguma coisa, submeta o ticket em “Não funcionou? Clique aqui”. (rollback final 1.11.0 + contador de visitas + ticket direto pro GitHub; entradas 1.3.0 abaixo são histórico, não a versão do site).
+**Versão atual: 1.11.9 estável** — se der alguma coisa, submeta o ticket em “Não funcionou? Clique aqui”. (rollback final 1.11.0 + contador de visitas + ticket direto pro GitHub; entradas 1.3.0 abaixo são histórico, não a versão do site).
 
 ## O que tem
 
-- 1.11.8 (auditoria, site congelado — só defeito provado): contador desligado/DNT/GPC não faz chamada nenhuma; service worker não apaga cache dos outros sites do grupo nem cacheia erro, `visitas.js` entrou no precache offline, registro com `updateViaCache:'none'` e versão nova espera fechar/reabrir. Dica no rodapé: use sempre o mesmo navegador/atalho, em alguns aparelhos o atalho guarda separado da aba.
+- 1.11.9 (auditoria, site congelado — só defeito provado): contador desligado/DNT/GPC não faz chamada nenhuma; service worker não apaga cache dos outros sites do grupo nem cacheia erro, `visitas.js` entrou no precache offline, registro com `updateViaCache:'none'` e versão nova espera fechar/reabrir. Dica no rodapé: use sempre o mesmo navegador/atalho, em alguns aparelhos o atalho guarda separado da aba.
 
 - Curadoria verificada de notícias (Agência SP/SSP-SP, Anatel, TecMundo, Viva, Tecnoblog), com fonte, data e link — nenhuma notícia inventada.
 - Busca e filtro por fonte e ano.
