@@ -1,3 +1,8 @@
+## 1.11.12 — 19/12/2026 — RSS Garantia da Lei e da Ordem
+
+- Novos temas ao vivo: Garantia da Lei e da Ordem (GLO); Forças Armadas; operações GLO. Busca neutra em notícias e fontes oficiais sobre decretos e emprego das Forças Armadas.
+- EN: 1.11.12 RSS topics — Law and Order Guarantee (GLO), Armed Forces, GLO operations.
+
 ## 1.11.11 — 19/12/2026 — RSS Lava Jato, corrupção e soberania
 
 - Novos temas ao vivo: Lava Jato; corrupção; Odebrecht/Novonor; Petrobras; Justiça Federal; guerra do Brasil (monitorar notícias); invasão americana (monitorar notícias). Termos neutros de busca em fontes jornalísticas/oficiais; guerra/invasão não são afirmadas como fato.
