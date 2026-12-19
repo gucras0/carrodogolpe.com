@@ -1,3 +1,7 @@
+## 1.11.15 — 19/12/2026 — Tabela-mestra CIA Reading Room 26 termos
+- PT: reportagem CIA/Haldol ganhou método termo a termo e tabela-mestra de 26 termos com colunas expandidas: classificação verde/amarelo/laranja/vermelho em texto acessível, documento, data, página, programa, finalidade, prova, limite, fonte e LIDO/NÃO LIDO. Inclui mais de 50 documentos de 2016, Guidelines, Assessment 2005, Gul Rahman, rough/hard takedown, electroshock 1955 separado em ARTICHOKE/MKULTRA e succinylcholine como menção sem prova de EIT/RDI.
+- EN: 1.11.15 CIA/Haldol report adds a 26-term CIA Reading Room master table with accessible color-plus-text classification and explicit reading states.
+
 ## 1.11.14 — 19/12/2026 — Reportagem CIA/Haldol completa
 
 - Nova reportagem em pt-BR: CIA, EIT, OMS, haloperidol/Haldol, medicação involuntária, BOP/DOJ, DoD IG, Guantánamo, cronologia, direitos humanos, lacunas e referências primárias com data, página, link e LIDO/NÃO LIDO.

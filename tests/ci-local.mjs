@@ -41,7 +41,7 @@ ok(!cf.includes("cdn.jsdelivr.net"), "contrato-feed sem fonte CDN (CSP)");
 ok(html.includes('href="contrato-feed.html"'), "rodapé linka contrato-feed");
 ok(existsSync(join(root,"fixtures/feed-caps.json")), "feed-caps.json existe");
 for (const x of ["secnav",'class="front"','class="side"',"Em alta","Mais lidas","newsletter","sem cadastro, sem servidor","footgrid",'id="copySite"','id="historico"','id="cd"']) ok(html.includes(x), "NEWSROOM completo: "+x);
-// 1.11.14: ticket direto pro GitHub (sem relay/reserva/status/preview/copiar)
+// 1.11.15: ticket direto pro GitHub (sem relay/reserva/status/preview/copiar)
 ok(existsSync(join(root,"ticket-relay.js")), "ticket-relay.js existe (só saneamento+URL)");
 const relay = readFileSync(join(root,"ticket-relay.js"),"utf8");
 ok(relay.includes("ticketGithubUrl") && relay.includes("sanitizeTicketText"), "módulo saneia e monta URL da issue");
@@ -50,7 +50,7 @@ ok(!html.includes("integridade: sha256:"), "hash invisível na página (só no c
 ok(existsSync(join(root,"tools/verificar-ticket.mjs")), "script de verificação do ticket existe");
 for (const x of ["sendTicketRelay","TICKET_RELAY_URL","workers.dev","fetch("])
   ok(!relay.includes(x), "sem relay no módulo: "+x);
-for (const x of ['id="ticket-btn"','class="ticket-direto-btn"',"Não funcionou? Clique aqui","Nada sai sem o toque","await ticketGithubUrl(montarTicket())","location.href=",'"v=1.11.14"',"issues/new?title="])
+for (const x of ['id="ticket-btn"','class="ticket-direto-btn"',"Não funcionou? Clique aqui","Nada sai sem o toque","await ticketGithubUrl(montarTicket())","location.href=",'"v=1.11.15"',"issues/new?title="])
   ok(html.includes(x), "ticket direto: "+x);
 for (const x of ['id="ticket-status"','id="ticket-reserva"','id="ticket-preview"','id="ticket-copiar"',"ticket-abrir","sendTicketRelay","relay_not_configured","workers.dev/v1/ticket","Abrir no GitHub","Copiar ticket"])
   ok(!html.includes(x), "sem reserva/status/copiar/relay: "+x);
@@ -64,10 +64,10 @@ const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
 ok(new Set(ids).size===ids.length, "sem IDs duplicados ("+ids.length+" ids)");
 ok(!html.includes("carrodogolpe-sem-gravar"), "sem flag sem-gravar morta (nada gravado, declarado)");
 const sw = readFileSync(join(root,"sw.js"),"utf8");
-ok(sw.includes('"carrodogolpe-1.11.14"'), "SW cache 1.11.14");
+ok(sw.includes('"carrodogolpe-1.11.15"'), "SW cache 1.11.15");
 ok(sw.includes('"ticket-relay.js"'), "SW precache ticket-relay.js");
-ok(html.includes("v1.11.14") && !html.includes("1.11.2"), "versão 1.11.14 no index");
-// 1.11.14: promo code Muse discreto no rodapé (texto exato, sem link)
+ok(html.includes("v1.11.15") && !html.includes("1.11.2"), "versão 1.11.15 no index");
+// 1.11.15: promo code Muse discreto no rodapé (texto exato, sem link)
 ok(html.includes('<p class="meta">promo code muse inscreva assim até quarenta e oito horas: LIEYSY</p>'), "promo code muse discreto no rodapé");
 ok(sw.includes('"visitas.js"'), "SW precache visitas.js (módulo offline)");
 ok(html.includes('updateViaCache:"none"'), "SW registro sem cache HTTP velho");
@@ -92,5 +92,7 @@ const cia = readFileSync(join(root,"noticia-cia-haldol.html"),"utf8");
 for (const x of ["C06541536","página 25","Bureau of Prisons","Guantánamo","LIDO","NÃO LIDO","Wikimedia Commons"]) ok(cia.includes(x), "CIA/Haldol: "+x);
 ok((cia.match(/<figure>/g)||[]).length>=3, "CIA/Haldol com imagens creditadas");
 for (const tema of ["Guantánamo / direitos humanos","Bureau of Prisons / medicação psiquiátrica"]) ok(html.includes(tema), "tema RSS CIA completo: "+tema);
+for (const x of ["tabela-mestra de 26 termos","VERDE — provado","AMARELO — provado parcialmente","LARANJA — alegação","VERMELHO — não provado","mais de 50 documentos","Assessment of EITs Effectiveness","electroshock 1955","succinylcholine","Gul Rahman","rough takedown","BLUEBIRD","ARTICHOKE","C06541718","C06541713"]) ok(cia.includes(x), "matriz CIA 26 termos: "+x);
+ok((cia.match(/<tr>/g)||[]).length>=27, "matriz CIA com cabecalho + 26 linhas");
 console.log(fail ? "\n"+fail+" falha(s)" : "\nci-local verde");
 process.exit(fail ? 1 : 0);
