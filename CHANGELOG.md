@@ -1,3 +1,7 @@
+## 1.11.19 — 2026-12-19
+
+- Origem dos rumores Hillary seringa/lanterna, tranquilizantes alegação russa não comprovada, Stone segurança sem Haldol; sem evidência DSS/Secret Service.
+
 ## 1.11.18 — 2026-12-19
 
 - Atribuição documental por órgão/médico/autoridade/pessoa/circunstância: CIA OMS, sede/CTC, Tenet, Bush no limite do MON, OLC/DOJ, BOP/DOJ, DoD, Brennan; nota sem evidência seguranças Hillary Clinton/Roger Stone administrarem Haldol; sem inventar doador.
