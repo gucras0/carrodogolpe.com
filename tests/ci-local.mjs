@@ -41,7 +41,7 @@ ok(!cf.includes("cdn.jsdelivr.net"), "contrato-feed sem fonte CDN (CSP)");
 ok(html.includes('href="contrato-feed.html"'), "rodapé linka contrato-feed");
 ok(existsSync(join(root,"fixtures/feed-caps.json")), "feed-caps.json existe");
 for (const x of ["secnav",'class="front"','class="side"',"Em alta","Mais lidas","newsletter","sem cadastro, sem servidor","footgrid",'id="copySite"','id="historico"','id="cd"']) ok(html.includes(x), "NEWSROOM completo: "+x);
-// 1.11.12: ticket direto pro GitHub (sem relay/reserva/status/preview/copiar)
+// 1.11.13: ticket direto pro GitHub (sem relay/reserva/status/preview/copiar)
 ok(existsSync(join(root,"ticket-relay.js")), "ticket-relay.js existe (só saneamento+URL)");
 const relay = readFileSync(join(root,"ticket-relay.js"),"utf8");
 ok(relay.includes("ticketGithubUrl") && relay.includes("sanitizeTicketText"), "módulo saneia e monta URL da issue");
@@ -50,7 +50,7 @@ ok(!html.includes("integridade: sha256:"), "hash invisível na página (só no c
 ok(existsSync(join(root,"tools/verificar-ticket.mjs")), "script de verificação do ticket existe");
 for (const x of ["sendTicketRelay","TICKET_RELAY_URL","workers.dev","fetch("])
   ok(!relay.includes(x), "sem relay no módulo: "+x);
-for (const x of ['id="ticket-btn"','class="ticket-direto-btn"',"Não funcionou? Clique aqui","Nada sai sem o toque","await ticketGithubUrl(montarTicket())","location.href=",'"v=1.11.12"',"issues/new?title="])
+for (const x of ['id="ticket-btn"','class="ticket-direto-btn"',"Não funcionou? Clique aqui","Nada sai sem o toque","await ticketGithubUrl(montarTicket())","location.href=",'"v=1.11.13"',"issues/new?title="])
   ok(html.includes(x), "ticket direto: "+x);
 for (const x of ['id="ticket-status"','id="ticket-reserva"','id="ticket-preview"','id="ticket-copiar"',"ticket-abrir","sendTicketRelay","relay_not_configured","workers.dev/v1/ticket","Abrir no GitHub","Copiar ticket"])
   ok(!html.includes(x), "sem reserva/status/copiar/relay: "+x);
@@ -64,10 +64,10 @@ const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
 ok(new Set(ids).size===ids.length, "sem IDs duplicados ("+ids.length+" ids)");
 ok(!html.includes("carrodogolpe-sem-gravar"), "sem flag sem-gravar morta (nada gravado, declarado)");
 const sw = readFileSync(join(root,"sw.js"),"utf8");
-ok(sw.includes('"carrodogolpe-1.11.12"'), "SW cache 1.11.12");
+ok(sw.includes('"carrodogolpe-1.11.13"'), "SW cache 1.11.13");
 ok(sw.includes('"ticket-relay.js"'), "SW precache ticket-relay.js");
-ok(html.includes("v1.11.12") && !html.includes("1.11.2"), "versão 1.11.12 no index");
-// 1.11.12: promo code Muse discreto no rodapé (texto exato, sem link)
+ok(html.includes("v1.11.13") && !html.includes("1.11.2"), "versão 1.11.13 no index");
+// 1.11.13: promo code Muse discreto no rodapé (texto exato, sem link)
 ok(html.includes('<p class="meta">promo code muse inscreva assim até quarenta e oito horas: LIEYSY</p>'), "promo code muse discreto no rodapé");
 ok(sw.includes('"visitas.js"'), "SW precache visitas.js (módulo offline)");
 ok(html.includes('updateViaCache:"none"'), "SW registro sem cache HTTP velho");
@@ -84,5 +84,7 @@ ok(mat.includes("União Química") && mat.includes("Wikimedia Commons") && (mat.
 for (const tema of ["Doadores de campanha","Financiamento eleitoral / TSE","União Química / Haldol / contratos saúde","Licitações e atas de saúde","EC 143 / doação de empresas","PF / financiamento estrangeiro","Direitos humanos e transparência"]) ok(html.includes(tema), "tema RSS reportagem: "+tema);
 for (const tema of ["Garantia da Lei e da Ordem (GLO)","Forças Armadas","Operações GLO"]) ok(html.includes(tema), "tema RSS GLO: "+tema);
 for (const tema of ["Lava Jato","Corrupção","Odebrecht / Novonor","Petrobras","Justiça Federal","Guerra do Brasil (monitorar notícias)","Invasão americana (monitorar notícias)"]) ok(html.includes(tema), "tema RSS soberania: "+tema);
+for (const tema of ["CIA / EIT / tortura","Medicação involuntária / haloperidol"]) ok(html.includes(tema), "tema RSS CIA: "+tema);
+ok(mat.includes("C06541536") && mat.includes("Bureau of Prisons") && mat.includes("Não há prova"), "seção CIA OMS verificada sem ligar União Química");
 console.log(fail ? "\n"+fail+" falha(s)" : "\nci-local verde");
 process.exit(fail ? 1 : 0);

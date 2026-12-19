@@ -1,3 +1,9 @@
+## 1.11.13 — 19/12/2026 — CIA/OMS, haloperidol e RSS
+
+- Matéria principal ganhou seção verificada CIA OMS dez/2004 C06541536 p.4/p.25: sedação em rendition, medicação involuntária com haloperidol, regime BOP, distinção EIT formal × suporte médico e DoD IG 2009. Sem afirmar ligação União Química–CIA.
+- RSS: CIA/EIT/tortura e medicação involuntária/haloperidol.
+- EN: 1.11.13 verified CIA/OMS haloperidol section and RSS topics.
+
 ## 1.11.12 — 19/12/2026 — RSS Garantia da Lei e da Ordem
 
 - Novos temas ao vivo: Garantia da Lei e da Ordem (GLO); Forças Armadas; operações GLO. Busca neutra em notícias e fontes oficiais sobre decretos e emprego das Forças Armadas.
