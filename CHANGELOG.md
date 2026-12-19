@@ -1,3 +1,7 @@
+## 1.11.17 — 19/12/2026 — Haldol emergência, p.25, BOP força e transparência sem acusação
+- PT: reportagem CIA/Haldol ganhou foco emergência versus alteração de estado para interrogatório, tabela perguntas/resultado com relação comprovada/possível/não demonstrada, etapas da página 25 e imobilização, BOP use-of-force separado da CIA, precedente histórico de drogas separado, variantes antipsychotic/neuroleptic/etc. e ligação editorial Fernando doando/Haldol como pergunta de direitos humanos/transparência, explícito sem prova de ligação doador/União Química com CIA/tortura e sem acusar.
+- EN: 1.11.17 CIA/Haldol report adds emergency-versus-interrogation-state focus, Q/result table, page-25 steps, separate BOP use-of-force, historical drug precedent kept separate, terminology variants, and Fernando donation/Haldol transparency framing with no accusation or proven link.
+
 ## 1.11.16 — 19/12/2026 — Haldol variações, circuito, resposta CIA 2013 e categorias
 - PT: reportagem CIA/Haldol ganhou tabela de variações do Haldol, circuito ASCII completo dos grupos de termos, resposta da CIA ao estudo do Senado em 2013, tabela de categorias documentadas de tortura/maus-tratos sem descrição gráfica instrucional e conclusão provisória verde/amarelo/vermelho.
 - EN: 1.11.16 CIA/Haldol report adds Haldol variations, complete term-group circuit, CIA 2013 Senate response, documented torture/ill-treatment categories, and provisional green/yellow/red conclusion.
