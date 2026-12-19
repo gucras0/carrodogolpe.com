@@ -4,7 +4,7 @@ News aggregator about Brazil's **"carro do golpe"** (scam car): a vehicle fitted
 
 Site: https://gucras0.github.io/carrodogolpe.com/
 
-**Current version: 1.11.9 stable** — audit fix only (frozen site): counter off/DNT/GPC makes no call, SW never deletes sibling sites' caches or caches errors, `updateViaCache:'none'`, new version waits for reopen; footer tip to always use the same browser/shortcut. — if anything happens, submit the ticket via “Não funcionou? Clique aqui”. (final 1.11.0 rollback + visit counter + direct-to-GitHub ticket).
+**Current version: 1.11.10 stable** — audit fix only (frozen site): counter off/DNT/GPC makes no call, SW never deletes sibling sites' caches or caches errors, `updateViaCache:'none'`, new version waits for reopen; footer tip to always use the same browser/shortcut. — if anything happens, submit the ticket via “Não funcionou? Clique aqui”. (final 1.11.0 rollback + visit counter + direct-to-GitHub ticket).
 
 ## What's inside
 

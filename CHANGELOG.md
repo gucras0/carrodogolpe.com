@@ -1,3 +1,8 @@
+## 1.11.10 — 19/12/2026 — RSS da reportagem de doadores
+
+- Novos temas ao vivo no RSS: doadores de campanha; financiamento eleitoral/TSE/prestação de contas; União Química/Haldol/contratos de saúde; licitações e atas; EC 143/doação de empresas; PF/financiamento estrangeiro; direitos humanos e transparência. Temas antigos preservados.
+- EN: 1.11.10 RSS topics for the campaign-donors report.
+
 ## 1.11.9 — 19/12/2026 — notícia principal: quem financia as campanhas de 2026
 
 - Matéria completa `noticia-doadores-2026.html` como notícia principal na primeira página: maiores doadores por esfera, São Paulo, União Química/Haldol nas atas públicas, PF/Rockbridge, EC 143/2026 e direitos humanos, com fontes, contraditório e lacunas. Imagens Wikimedia Commons locais com crédito/licença/alt (Congresso CC BY-SA 4.0, urna CC BY-SA 4.0, Paulista domínio público, ampola genérica ilustrativa CC BY-SA 3.0). Site preservado; SW precache da matéria e imagens.
