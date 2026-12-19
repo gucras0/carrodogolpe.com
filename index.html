@@ -99,7 +99,7 @@ figure{margin:0 0 12px}figcaption{color:var(--mut);font-size:12px;margin-top:5px
 .mosaic figcaption{padding:8px 10px;line-height:1.35}
 .mosaic figcaption b{display:block;color:#fff;font-size:13px}
 
-/* NEWSROOM completo v1.11.19 — código próprio, layout de portal de notícias (sem copiar arquivos do template) */
+/* NEWSROOM completo v1.11.20 — código próprio, layout de portal de notícias (sem copiar arquivos do template) */
 main{max-width:1180px}
 .secnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:#161616;border-bottom:3px solid var(--ac);padding:0 12px}
 .secnav::-webkit-scrollbar{display:none}
@@ -186,7 +186,7 @@ main{max-width:1180px}
 <p class="meta" id="count"></p>
 
 <h2 id="temas">Notícias ao vivo por tema</h2>
-<p>Temas acompanhados automaticamente por RSS: carro do golpe, IMSI catcher, Defcon, terrorismo ligado a antena falsa, cibersegurança, golpes SMS/banco, Rauls/Tropa do Raul, São Paulo golpes/central móvel, SP crime eletrônico/cibernético e os temas da notícia principal: doadores de campanha, financiamento eleitoral/TSE, União Química/Haldol e contratos de saúde, licitações e atas, EC 143, PF/financiamento estrangeiro e direitos humanos/transparência, Lava Jato, corrupção, Odebrecht/Novonor, Petrobras, Justiça Federal e monitoramento de notícias sobre guerra do Brasil e invasão americana (termos de busca, sem afirmar guerra ou invasão como fato), Garantia da Lei e da Ordem (GLO), Forças Armadas e operações GLO, CIA/EIT/tortura, medicação involuntária/haloperidol, Guantánamo/direitos humanos e Bureau of Prisons/medicação psiquiátrica — só notícia e defesa, nada de instrução, sem glorificar golpista.</p>
+<p>Temas acompanhados automaticamente por RSS: carro do golpe, IMSI catcher, Defcon, terrorismo ligado a antena falsa, cibersegurança, golpes SMS/banco, Rauls/Tropa do Raul, São Paulo golpes/central móvel, SP crime eletrônico/cibernético e os temas da notícia principal: doadores de campanha, financiamento eleitoral/TSE, União Química/Haldol e contratos de saúde, licitações e atas, EC 143, PF/financiamento estrangeiro e direitos humanos/transparência, Lava Jato, corrupção, Odebrecht/Novonor, Petrobras, Justiça Federal e monitoramento de notícias sobre guerra do Brasil e invasão americana (termos de busca, sem afirmar guerra ou invasão como fato), Garantia da Lei e da Ordem (GLO), Forças Armadas e operações GLO, CIA/EIT/tortura, medicação involuntária/haloperidol, Guantánamo/direitos humanos e Bureau of Prisons/medicação psiquiátrica, FirstMile/Abin/vigilância, Cognyte/Verint/América Latina e NSA/Snowden — só notícia e defesa, nada de instrução, sem glorificar golpista.</p>
 <div class="chips" id="chips"></div>
 <p id="liveStatus">Buscando…</p>
 <button id="liveBtn">Atualizar agora</button>
@@ -279,7 +279,7 @@ main{max-width:1180px}
 <p><a id="ticket-btn" class="ticket-direto-btn" href="https://github.com/gucras0/carrodogolpe.com/issues/new?title=%5Bproblema%5D%20carrodogolpe.com%20%E2%80%94%20n%C3%A3o%20funcionou" aria-label="Não funcionou? Clique aqui — abre o GitHub com o ticket já preenchido">Não funcionou? Clique aqui</a></p>
 <p class="meta">Um toque abre o GitHub com o ticket já preenchido. Nada sai sem o toque e nada é gravado antes dele: só no clique vai um diagnóstico simples no corpo do ticket (versão, tipo de aparelho, idioma, online/offline), sem nome, e-mail ou dado pessoal. Tickets vistos todo dia ~9h44 (Brasília).</p>
 <p class="meta">Dica simples: use sempre o mesmo navegador ou o mesmo atalho. Em alguns aparelhos, o atalho instalado guarda as coisas separado da aba do navegador — se não achar o que guardou, abra do mesmo jeito que usou antes. Nada se perde.</p>
-<p class="meta"><b>Versão estável 1.11.19.</b> Se der alguma coisa, submeta o ticket no botão “Não funcionou? Clique aqui”.</p><p class="meta">promo code muse inscreva assim até quarenta e oito horas: LIEYSY</p>
+<p class="meta"><b>Versão estável 1.11.20.</b> Se der alguma coisa, submeta o ticket no botão “Não funcionou? Clique aqui”.</p><p class="meta">promo code muse inscreva assim até quarenta e oito horas: LIEYSY</p>
 </footer>
 <nav class="bottomnav" aria-label="Navegação rápida"><a href="#ultimas">⚡<br>Últimas</a><a href="#temas">◉<br>Temas</a><button class="play" id="playNav" type="button">▶<br>Play</button><a href="#tradBox">🌍<br>Traduzir</a><a href="#proteger">🛡<br>Proteger</a></nav>
 </main>
@@ -356,7 +356,10 @@ var TOPICS=[
  {id:"ciaeit",nome:"CIA / EIT / tortura",q:'CIA "enhanced interrogation" OR CIA tortura detentos OR "Office of Medical Services" CIA OR rendition CIA interrogatório'},
  {id:"medicacaoinvoluntaria",nome:"Medicação involuntária / haloperidol",q:'"medicação involuntária" haloperidol OR "involuntary medication" haloperidol detainee OR Haldol contenção química direitos humanos'},
  {id:"guantanamo",nome:"Guantánamo / direitos humanos",q:'Guantánamo prisioneiros direitos humanos OR Guantanamo detainees medication interrogation'},
- {id:"bop",nome:"Bureau of Prisons / medicação psiquiátrica",q:'"Bureau of Prisons" involuntary medication OR "Bureau of Prisons" psychiatric medication haloperidol'}
+ {id:"bop",nome:"Bureau of Prisons / medicação psiquiátrica",q:'"Bureau of Prisons" involuntary medication OR "Bureau of Prisons" psychiatric medication haloperidol'},
+ {id:"firstmile",nome:"FirstMile / Abin / vigilância",q:'FirstMile Cognyte Abin paralela vigilância geolocalização'},
+ {id:"cognyte",nome:"Cognyte / Verint / vigilância América Latina",q:'Cognyte Verint vigilância América Latina geolocalização'},
+ {id:"nsa",nome:"NSA / Snowden / vigilância",q:'NSA Snowden PRISM XKeyscore vigilância'}
 ];
 var topicAtivo="todos",liveItems=[],lastOk=null;
 function rssUrl(q){return "https://news.google.com/rss/search?q="+encodeURIComponent(q)+"&hl=pt-BR&gl=BR&ceid=BR:pt-419"}
@@ -527,7 +530,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 import{contadorVisitas}from"./visitas.js";
 import{ticketGithubUrl}from"./ticket-relay.js";
 contadorVisitas("carrodogolpe",document.querySelector("[data-visitas]"));
-// Ticket direto (1.11.19): clicou, foi pro GitHub com a issue já
+// Ticket direto (1.11.20): clicou, foi pro GitHub com a issue já
 // preenchida. Sem relay, sem reserva, sem status/preview/copiar.
 // Nada sai sem o toque: o DIAG (invisível na página) é montado só no
 // clique, saneado, e vai no corpo da issue. Sem JS, o href estático
@@ -535,7 +538,7 @@ contadorVisitas("carrodogolpe",document.querySelector("[data-visitas]"));
 const tBtn=document.getElementById("ticket-btn");
 function montarTicket(){
   const aparelho=innerWidth<700?"celular":innerWidth<1100?"tablet":"computador";
-  const diag=["v=1.11.19","site=carrodogolpe","aparelho="+aparelho,
+  const diag=["v=1.11.20","site=carrodogolpe","aparelho="+aparelho,
     "idioma="+(navigator.language||"?"),"online="+(navigator.onLine?"sim":"nao"),
     "sw="+("serviceWorker" in navigator?"sim":"nao")].join("|");
   return{title:"[problema] carrodogolpe.com — não funcionou",

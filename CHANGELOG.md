@@ -1,3 +1,7 @@
+## 1.11.20 — 2026-12-19
+
+- Seção FirstMile/Cognyte/Abin Paralela separada, sem ligação Hillary/Stone/DSS; Verint/Secret Service sem contrato inventado, Matthew O'Neill por cargo; América Latina; NSA/Snowden separado; RSS FirstMile Abin vigilância.
+
 ## 1.11.19 — 2026-12-19
 
 - Origem dos rumores Hillary seringa/lanterna, tranquilizantes alegação russa não comprovada, Stone segurança sem Haldol; sem evidência DSS/Secret Service.
