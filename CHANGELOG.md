@@ -1,3 +1,8 @@
+## 1.11.11 — 19/12/2026 — RSS Lava Jato, corrupção e soberania
+
+- Novos temas ao vivo: Lava Jato; corrupção; Odebrecht/Novonor; Petrobras; Justiça Federal; guerra do Brasil (monitorar notícias); invasão americana (monitorar notícias). Termos neutros de busca em fontes jornalísticas/oficiais; guerra/invasão não são afirmadas como fato.
+- EN: 1.11.11 RSS topics — Lava Jato, corruption, Odebrecht, Petrobras, Federal Justice, war/invasion news monitoring.
+
 ## 1.11.10 — 19/12/2026 — RSS da reportagem de doadores
 
 - Novos temas ao vivo no RSS: doadores de campanha; financiamento eleitoral/TSE/prestação de contas; União Química/Haldol/contratos de saúde; licitações e atas; EC 143/doação de empresas; PF/financiamento estrangeiro; direitos humanos e transparência. Temas antigos preservados.
