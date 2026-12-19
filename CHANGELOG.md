@@ -1,3 +1,7 @@
+## 1.11.16 — 19/12/2026 — Haldol variações, circuito, resposta CIA 2013 e categorias
+- PT: reportagem CIA/Haldol ganhou tabela de variações do Haldol, circuito ASCII completo dos grupos de termos, resposta da CIA ao estudo do Senado em 2013, tabela de categorias documentadas de tortura/maus-tratos sem descrição gráfica instrucional e conclusão provisória verde/amarelo/vermelho.
+- EN: 1.11.16 CIA/Haldol report adds Haldol variations, complete term-group circuit, CIA 2013 Senate response, documented torture/ill-treatment categories, and provisional green/yellow/red conclusion.
+
 ## 1.11.15 — 19/12/2026 — Tabela-mestra CIA Reading Room 26 termos
 - PT: reportagem CIA/Haldol ganhou método termo a termo e tabela-mestra de 26 termos com colunas expandidas: classificação verde/amarelo/laranja/vermelho em texto acessível, documento, data, página, programa, finalidade, prova, limite, fonte e LIDO/NÃO LIDO. Inclui mais de 50 documentos de 2016, Guidelines, Assessment 2005, Gul Rahman, rough/hard takedown, electroshock 1955 separado em ARTICHOKE/MKULTRA e succinylcholine como menção sem prova de EIT/RDI.
 - EN: 1.11.15 CIA/Haldol report adds a 26-term CIA Reading Room master table with accessible color-plus-text classification and explicit reading states.
